@@ -140,14 +140,14 @@ Where things live
       decisions/     the decision graph: one node per campaign
     setup/           shared datasets, models and metrics, one yaml file each
     src/
-      experiments/<name>/      the experiment's code, README and tests
-      utils/                   code shared between experiments
+      experiments/<campaign>/<name>/   the experiment's code, README and tests
+      utils/                           code shared between experiments
     scripts/
-      experiments/<name>/      script.sh and config.yaml
+      experiments/<campaign>/<name>/   script.sh and config.yaml
     assets/
-      experiments/<name>/      outputs, logs, the resolved config
+      experiments/<campaign>/<name>/   outputs, logs, the resolved config
 
-Every experiment has the same name under src/, scripts/ and assets/. To ship one, copy those three folders and the setup files its config names.
+Every experiment has the same name under src/, scripts/ and assets/, inside its campaign's folder. That folder is the campaign's codename and slug in lowercase, without the date: docs/campaigns/2026-11-28-C002_some_slug/ becomes c002_some_slug. To ship one, copy those three folders and the setup files its config names.
 
 There are no throwaway experiments. A quick check is a row in an existing campaign, or a small campaign of its own.
 

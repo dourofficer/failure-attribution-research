@@ -18,7 +18,7 @@ id: D007
 title: One line: the question, and after closing, its answer
 parents: [D005]        # nodes this followed from; [] for a root
 status: open           # open | worked | failed | superseded
-campaign: docs/campaigns/YYYY-MM-DD_slug
+campaign: docs/campaigns/YYYY-MM-DD-C0XX_slug
 ---
 
 ## Question      why this follows from its parents, and the kill bar

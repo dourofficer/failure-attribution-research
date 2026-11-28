@@ -25,14 +25,14 @@ def repo(tmp_path: Path) -> Path:
         ("exp_a", {"model": "lm_v1", "dataset": "dev_v1"}),
         ("exp_b", {"model": ["lm_v1", "lm_v2"], "dataset": "dev_v1"}),
     ]:
-        path = tmp_path / "scripts" / "experiments" / name / "config.yaml"
+        path = tmp_path / "scripts" / "experiments" / "c001_demo" / name / "config.yaml"
         path.parent.mkdir(parents=True)
         path.write_text(yaml.safe_dump({"setup": setup, "params": {"seed": 0}}))
     return tmp_path
 
 
 def config_of(repo: Path, name: str) -> Path:
-    return repo / "scripts" / "experiments" / name / "config.yaml"
+    return repo / "scripts" / "experiments" / "c001_demo" / name / "config.yaml"
 
 
 def test_resolve_expands_ids_and_keeps_params(repo):
@@ -73,13 +73,13 @@ def test_resolve_rejects_unknown_top_level_keys(repo):
 
 
 def test_uses_finds_single_and_list_references(repo):
-    assert uses("dataset", "dev_v1", repo) == ["exp_a", "exp_b"]
-    assert uses("model", "lm_v2", repo) == ["exp_b"]
+    assert uses("dataset", "dev_v1", repo) == ["c001_demo/exp_a", "c001_demo/exp_b"]
+    assert uses("model", "lm_v2", repo) == ["c001_demo/exp_b"]
     assert uses("model", "absent", repo) == []
 
 
 def test_check_flags_a_setup_file_edited_after_the_run(repo):
-    out = repo / "assets" / "experiments" / "exp_a"
+    out = repo / "assets" / "experiments" / "c001_demo" / "exp_a"
     out.mkdir(parents=True)
     (out / "config.resolved.yaml").write_text(yaml.safe_dump(resolve(config_of(repo, "exp_a"), repo)))
     assert check(repo) == []

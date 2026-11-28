@@ -3,7 +3,7 @@ id: D001
 title: EXAMPLE. Which layer should the probe read? Layer 16, not the final layer
 parents: []
 status: worked
-campaign: docs/campaigns/2026-01-15_probe_layer_sweep
+campaign: docs/campaigns/2026-01-15-C001_probe_layer_sweep
 ---
 
 > **Example of a decision node. Delete it once the project has real ones.**
@@ -29,7 +29,7 @@ Read the probe at layer 16 from here on. Across all 32 layers, 5-fold grouped by
 | 24 | 0.79 |
 | 32 (final) | 0.68 |
 
-Evidence: `assets/experiments/probe_layer_sweep/layer_auroc.csv`, worklog `worklogs/probe_layer_sweep.md` in the campaign folder.
+Evidence: `assets/experiments/c001_probe_layer_sweep/probe_layer_sweep/layer_auroc.csv`, worklog `worklogs/probe_layer_sweep.md` in the campaign folder.
 
 ## Rules out
 

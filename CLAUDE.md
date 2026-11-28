@@ -17,10 +17,10 @@ discuss → campaign → build + smoke → run cards → run → worklogs → cl
 
 - **Discuss first.** Sharpen the question, name the assumptions, say where the idea would break, propose experiments. Don't turn a discussion into a plan or code until [RESEARCHER] asks.
 - **Four items before any compute:** the **question** (the claim tested), the **decision** (what changes with the outcome), the **done condition** (the number or artifact that ends the work) and the **kill bar** (the result that ends the line with no rescue run). Done condition and kill bar may be `None`, but only when [RESEARCHER] says so. If an item is missing or the request has two materially different readings, push back once: name the readings and recommend one.
-- **Campaign** (`/campaign`): a research question and the experiments that answer it, in `docs/campaigns/YYYY-MM-DD_slug/README.md`. It opens one `open` node in the decision graph. Every experiment belongs to a campaign; there is no compute outside one. A new check is a new row in an existing campaign or a new campaign.
+- **Campaign** (`/campaign`): a research question and the experiments that answer it, in `docs/campaigns/YYYY-MM-DD-C0XX_slug/README.md`, where `C0XX` is its codename (next free number, like node ids). It opens one `open` node in the decision graph. Every experiment belongs to a campaign; there is no compute outside one. A new check is a new row in an existing campaign or a new campaign.
 - **Build + smoke.** Write the experiment's code, config and tests, then run `SMOKE=1`. No permission needed.
 - **Run cards.** Hand [RESEARCHER] the cards for every experiment ready to launch, then wait for "go". This applies to each batch, unless the campaign README says `Launch: auto`; then launch later batches yourself while they stay inside the campaign's cards and kill bar.
-- **Run.** Experiments with no unmet `after` dependency run in parallel: one tmux session each, on disjoint cards, each writing only to its own `assets/experiments/<name>/`.
+- **Run.** Experiments with no unmet `after` dependency run in parallel: one tmux session each, on disjoint cards, each writing only to its own `assets/experiments/<campaign>/<name>/`.
 - **Worklog.** Every run writes or appends to `worklogs/<experiment>.md` in its campaign, pass or fail: run card, what was run, result with its path, insight, **what it rules out**, and what it means for the campaign's question. Worklogs are append-only.
 - **Close** (`/close`, [RESEARCHER] only): closing summary in the campaign README, and the node set to `worked` or `failed` with its ruling.
 
@@ -43,15 +43,15 @@ Before writing a campaign or a closing, show a short overview and write only aft
 
 ## Layout
 
-Each experiment has the same name under three roots. Shipping an experiment means copying those three folders plus the setup files it names.
+Each experiment has the same name under three roots, inside its campaign's folder `<campaign>`: the codename and slug of the campaign's docs folder in lowercase, without the date (`docs/campaigns/2026-11-28-C002_some_slug/` → `c002_some_slug`; the date is dropped because a Python package name cannot start with a digit or contain a hyphen). Shipping an experiment means copying those three folders plus the setup files it names.
 
 | Path | Holds |
 | ---- | ----- |
-| `src/experiments/<name>/` | code, a five-minute `README.md`, `tests/` |
-| `scripts/experiments/<name>/` | `script.sh` and `config.yaml` |
-| `assets/experiments/<name>/` | outputs, logs, `config.resolved.yaml` |
+| `src/experiments/<campaign>/<name>/` | code, a five-minute `README.md`, `tests/` |
+| `scripts/experiments/<campaign>/<name>/` | `script.sh` and `config.yaml` |
+| `assets/experiments/<campaign>/<name>/` | outputs, logs, `config.resolved.yaml` |
 | `setup/<kind>/<id>.yaml` | shared setups: `dataset/`, `model/`, `metric/`, more kinds as needed |
-| `src/utils/` | shared code; experiments never import from each other |
+| `src/utils/` | shared code; experiments never import from each other, within a campaign or across campaigns |
 | `data/` | data shared by all campaigns and experiments, stored once; experiments read it and never copy it |
 | `docs/` | `STATE.md`, `campaigns/`, `decisions/`, `ideas/` |
 
@@ -96,9 +96,9 @@ Run card, written before every GPU run and kept at the top of the worklog entry:
 
 ```
 Run:      <what and why, one line>
-Command:  bash scripts/experiments/<name>/script.sh
+Command:  bash scripts/experiments/<campaign>/<name>/script.sh
 Needs:    <cards>, ~<hours>
-Writes:   assets/experiments/<name>/<...>
+Writes:   assets/experiments/<campaign>/<name>/<...>
 Smoke:    passed | failed, <n items>, <minutes>, <cards>
 Resume:   yes, skips finished items | partial (ckpt every N) | no, because <why>
 Decides:  <the number and threshold that settles pass / fail, or None>

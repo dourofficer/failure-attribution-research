@@ -3,7 +3,7 @@ id: D002
 title: Conformal training gives at most a small, unconfirmed set-size gain over same-data cross-entropy on first-error traces, and none over full-data cross-entropy; fix scorer overfitting first
 parents: []
 status: worked
-campaign: docs/campaigns/2026-11-28_conformal_training_first_error_proxy
+campaign: docs/campaigns/2026-11-28-C002_conformal_training_first_error_proxy
 ---
 
 ## Question

@@ -25,11 +25,13 @@ Done condition and kill bar may be `None`, but only if the researcher said so. N
 - Read `docs/decisions/index.md`. If a node already closed this line, say so and stop.
 - The new node id is the highest existing id plus one, zero-padded (`D041` → `D042`).
 - `parents` are the nodes whose rulings or open questions led here; `[]` for a root.
-- Campaign folder: `docs/campaigns/YYYY-MM-DD_snake_slug/`, with today's date and a 2–4 word slug naming the subject.
+- The new campaign codename is the highest existing `C0XX` under `docs/campaigns/` plus one, zero-padded (`C041` → `C042`). It counts separately from node ids.
+- Campaign folder: `docs/campaigns/YYYY-MM-DD-C0XX_snake_slug/`, with today's date, the codename, and a 2–4 word slug naming the subject.
+- Experiments folder: `c0xx_snake_slug`, the same codename and slug in lowercase without the date (a Python package name cannot start with a digit or contain a hyphen). It is created under each of `src/experiments/`, `scripts/experiments/` and `assets/experiments/`, and every experiment of the campaign lives inside it.
 
 ## 3. List the experiments
 
-One row per experiment. An experiment is one mirrored folder name under `src/experiments/`, `scripts/experiments/` and `assets/experiments/`, with one `script.sh` and one `config.yaml`.
+One row per experiment. An experiment is one mirrored folder name under `src/experiments/<campaign>/`, `scripts/experiments/<campaign>/` and `assets/experiments/<campaign>/`, where `<campaign>` is the campaign's experiments folder, with one `script.sh` and one `config.yaml`. An experiment that reads another campaign's outputs names that path in its `config.yaml`; it never copies them.
 
 For each row decide:
 
@@ -49,7 +51,9 @@ Show a short overview first and write nothing yet: folder name, node id and pare
 ```markdown
 # Campaign: <title>
 
-**Opened:** YYYY-MM-DD   **Node:** D0XX   **Launch:** ask   **Status:** active
+**Campaign:** C0XX   **Opened:** YYYY-MM-DD   **Node:** D0XX   **Launch:** ask   **Status:** active
+
+**Experiments folder:** `c0xx_snake_slug` under `src/experiments/`, `scripts/experiments/` and `assets/experiments/`
 
 ## Question
 ## Decision
@@ -75,6 +79,7 @@ Status values for a row: `planned`, `built` (smoke passed), `running`, `done →
 Then:
 
 - create an empty `worklogs/` folder in the campaign;
+- create the experiments folder, with a `.gitkeep`, under `src/experiments/`, `scripts/experiments/` and `assets/experiments/`;
 - run `bash scripts/decision-tracker/build.sh` so `index.md` lists the new node;
 - add the campaign to `docs/STATE.md` under "Active campaigns";
 - report the folder path and which experiments can be built first.

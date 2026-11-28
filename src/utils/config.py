@@ -1,7 +1,7 @@
 """Experiment configs that name shared setup files by id.
 
 Inputs
-    scripts/experiments/<name>/config.yaml   {"setup": {<kind>: <id> | [<id>, ...]}, "params": {...}}
+    scripts/experiments/<campaign>/<name>/config.yaml   {"setup": {<kind>: <id> | [<id>, ...]}, "params": {...}}
     setup/<kind>/<id>.yaml                   one shared setup (a dataset, a model, a metric, ...)
 
 Outputs
@@ -11,7 +11,7 @@ Outputs
     check()    the resolved configs whose setup file was edited after the run that cited it
 
 CLI (from the repo root)
-    uv run python -m src.utils.config resolve scripts/experiments/<name>/config.yaml --out assets/experiments/<name>
+    uv run python -m src.utils.config resolve scripts/experiments/<campaign>/<name>/config.yaml --out assets/experiments/<campaign>/<name>
     uv run python -m src.utils.config uses model example_lm_v1
     uv run python -m src.utils.config check
 """
@@ -58,12 +58,12 @@ def resolve(config_path: Path, repo: Path = REPO) -> dict:
 
 
 def uses(kind: str, setup_id: str, repo: Path = REPO) -> list[str]:
-    """Names of the experiments whose config.yaml references setup/<kind>/<setup_id>.yaml."""
+    """`<campaign>/<name>` of the experiments whose config.yaml references setup/<kind>/<setup_id>.yaml."""
     names = []
-    for config_path in sorted((repo / "scripts" / "experiments").glob("*/config.yaml")):
+    for config_path in sorted((repo / "scripts" / "experiments").glob("*/*/config.yaml")):
         setup = (yaml.safe_load(config_path.read_text()) or {}).get("setup") or {}
         if kind in setup and setup_id in _ids(setup[kind]):
-            names.append(config_path.parent.name)
+            names.append(f"{config_path.parent.parent.name}/{config_path.parent.name}")
     return names
 
 

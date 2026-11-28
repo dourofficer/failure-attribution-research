@@ -1,7 +1,7 @@
 """Load the step-embedding cache written by the cp_step_embeddings experiment.
 
 Inputs
-    <emb_dir>/chunk*.npz   see src/experiments/cp_step_embeddings/extract.py
+    <emb_dir>/chunk*.npz   see src/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/extract.py
     layer                  the hidden-state index to load (one of the cache's `layers`)
 
 Outputs

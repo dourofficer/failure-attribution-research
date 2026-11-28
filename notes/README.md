@@ -5,6 +5,7 @@ Everything [RESEARCHER] writes lives in this folder:
 - `datasets/`: the dataset survey (`main.tex` → `main.pdf`), described below.
 - `proposals/`: every research proposal, one document each as `pps[0-9][0-9]_<slug>.{tex,pdf}`, plus the conformal case studies; layout below.
 - `tutorial/`: the conformal prediction tutorial, cheatsheet and pipeline page.
+- `implementation/`: reference notes on how things are implemented and trained, one markdown file each with its figures in `figures/`; `conformal_training_first_error.md` (campaign C002: setting, algorithm, training curves) and `step_embedding_token_assignment.md` (how tokens are assigned to steps before pooling).
 - `multi_step_datasets.md`: datasets with several labelled error steps per trajectory, broken down by subset (source, system, backbone, label counts).
 
 `WRITER_GUIDE.md` and the tree below call the survey root `report/`, its name before earlier moves; read `report/` as `notes/datasets/`.
