@@ -1,0 +1,12 @@
+# Whitened PCA of the frozen step embeddings of both backbones, fitted on training steps only (campaign C003).
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: [qwen3_5_9b_frozen_v1, qwen3_embedding_8b_frozen_v1]
+params:
+  caches:                    # one embedding cache per backbone; every depth in a cache is reduced
+    qwen3_5_9b: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+    qwen3_emb8b: assets/experiments/c003_conformal_training_reduced_scorer/cp_step_embeddings_qwen3_emb8b/emb
+  splits_from: qwen3_emb8b   # this cache names the traces and carries the 8,000 / 2,000 split labels
+  fit_splits: [train_cls, train_size]   # PCA sees the steps of these splits only
+  k: 256                     # components written; the 64 and 128 inputs are the first columns
+  identity_tol: 0.02         # verify: largest entry of cov(fitting rows) - I, after float16 rounding

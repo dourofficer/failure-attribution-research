@@ -1,0 +1,62 @@
+{
+ "hp": {
+  "mode": "dpsm",
+  "arch": "transformer",
+  "cls_splits": [
+   "train_cls"
+  ],
+  "size_splits": [
+   "train_size"
+  ],
+  "batch_size": 8,
+  "epochs": 2,
+  "weight_decay": 0.1,
+  "dropout": 0.3,
+  "alpha": 0.1,
+  "q0": 0.5,
+  "log_every": 2,
+  "depth": 0,
+  "input": 4096,
+  "width": 64,
+  "backbone": "qwen3_emb8b",
+  "gamma": 0.02,
+  "lam": 0.5,
+  "lr": 0.001,
+  "tau": 0.1
+ },
+ "seed": 1,
+ "best_epoch": 0,
+ "best_val": {
+  "coverage": 1.0,
+  "size": 18.75,
+  "size_rel": 1.0,
+  "empty_rate": 0.0,
+  "top1": 0.0
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "cls": 2.9212191104888916,
+   "size": 0.013511420227587223,
+   "q": 0.536,
+   "val_coverage": 1.0,
+   "val_size": 18.75,
+   "val_size_rel": 1.0,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.0,
+   "q_exact_d1": 0.9400016774481864
+  },
+  {
+   "epoch": 1,
+   "cls": 2.324774384498596,
+   "size": 0.0192293431609869,
+   "q": 0.5720000000000001,
+   "val_coverage": 1.0,
+   "val_size": 18.75,
+   "val_size_rel": 1.0,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.0,
+   "q_exact_d1": 0.9301502970998655
+  }
+ ]
+}

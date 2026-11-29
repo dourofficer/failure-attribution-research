@@ -1,0 +1,10 @@
+# Caches frozen Qwen3-Embedding-8B step embeddings for campaign C003, on the same traces and in the same order
+# as the C002 Qwen3.5-9B cache, with the 8,000 / 2,000 training cut.
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: qwen3_embedding_8b_frozen_v1
+params:
+  chunk_size: 256          # traces per output file; the unit of resume
+  smoke_per_split: 16      # SMOKE=1 keeps this many tasks per split (32 training traces, over 500 steps: enough for the 256-component PCA smoke)
+  # the Qwen3.5-9B cache this one must line up with (same ids, lengths and labels, same order)
+  reference_cache: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb

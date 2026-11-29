@@ -1,0 +1,79 @@
+# Per backbone: picks depth, input and encoder width with a cross-entropy scorer, and yields the cross-entropy
+# baseline (3 seeds), the per-step MLP floor, the arms that need no retraining and the gradient-norm ratio of the
+# classification loss to the set-size loss (campaign C003).
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: [qwen3_5_9b_frozen_v1, qwen3_embedding_8b_frozen_v1]
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:                       # per backbone: reduced inputs, raw embeddings, and the layer of each depth
+    qwen3_5_9b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_5_9b_L{layer}.npz
+      full: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+      layers: [8, 16, 24, 32]
+    qwen3_emb8b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_emb8b_L{layer}.npz
+      full: assets/experiments/c003_conformal_training_reduced_scorer/cp_step_embeddings_qwen3_emb8b/emb
+      layers: [9, 18, 27, 36]
+  full_width: 4096              # this value of `input` means raw embeddings, no PCA
+  arms:
+    transformer:                # the scorer of the work package; its selection fixes depth, input and width for every later arm
+      fixed: &ce
+        mode: ce
+        arch: transformer
+        cls_splits: [train_cls, train_size]   # all 10,000 training tasks
+        size_splits: []
+        batch_size: 128
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        alpha: 0.1
+        log_every: 25           # steps between log lines (losses and gradient norms)
+        probe_taus: [0.05, 0.1] # the set-size loss is measured, not trained on, at these temperatures
+        epoch_exact_q: true
+      grid:
+        depth: [0, 1, 2, 3]     # 25 / 50 / 75 / 100 % of the layers
+        input: [64, 128, 256]   # only the reduced inputs can be selected
+        width: [64, 128]
+        lr: [0.0003, 0.001]
+    full_width:                 # reference only: the same scorer on raw 4,096-wide embeddings, selected on its own, never inherited
+      fixed:
+        <<: *ce
+        input: 4096
+      grid:
+        depth: [0, 1, 2, 3]
+        width: [64, 128]
+        lr: [0.0003, 0.001]
+    mlp:                        # floor: per-step MLP at the depth and input the Transformer selected
+      fixed:
+        <<: *ce
+        arch: mlp
+      grid:
+        width: [64, 128]
+        lr: [0.0003, 0.001]
+      inherit: {arm: transformer, keys: [depth, input]}
+  seeds: [0, 1, 2]
+  eval_splits: [val, cal, test, external]
+  posthoc:
+    temperatures: [0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 3.0, 4.0]
+    raps_lambda: [0.001, 0.01, 0.1]
+    raps_k_reg: [1, 2, 5]
+    position_bins: 10
+  smoke:                        # SMOKE=1: the smoke caches, small grids per backbone, 2 epochs
+    inputs:
+      qwen3_5_9b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_5_9b_L{layer}.npz
+      qwen3_emb8b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_emb8b_L{layer}.npz
+        full: assets/experiments/c003_conformal_training_reduced_scorer/cp_step_embeddings_qwen3_emb8b/smoke/emb
+    arms:
+      transformer:
+        fixed: {batch_size: 8, log_every: 2}
+        grid: {depth: [0, 3], input: [64, 256], width: [64], lr: [0.001]}
+      full_width:
+        fixed: {batch_size: 8, log_every: 2}
+        grid: {depth: [0, 3], width: [64], lr: [0.001]}
+      mlp:
+        fixed: {batch_size: 8, log_every: 2}
+        grid: {width: [64], lr: [0.001]}
+    epochs: 2

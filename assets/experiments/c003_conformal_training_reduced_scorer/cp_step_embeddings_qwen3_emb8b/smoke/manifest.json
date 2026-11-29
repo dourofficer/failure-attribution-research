@@ -1,0 +1,32 @@
+{
+  "traces": {
+    "actprm/test": 16,
+    "actprm/cal": 16,
+    "actprm/val": 16,
+    "actprm/train_cls": 16,
+    "actprm/train_size": 16,
+    "processbench/external": 16
+  },
+  "steps": {
+    "actprm/test": 275,
+    "actprm/cal": 332,
+    "actprm/val": 300,
+    "actprm/train_cls": 284,
+    "actprm/train_size": 272,
+    "processbench/external": 212
+  },
+  "total_traces": 96,
+  "layers": [
+    9,
+    18,
+    27,
+    36
+  ],
+  "width": 4096,
+  "n_tokens_q50_q99_max": [
+    1216,
+    3300,
+    4480
+  ],
+  "aligned_with": "assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb"
+}

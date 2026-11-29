@@ -1,0 +1,336 @@
+{
+ "qwen3_5_9b": {
+  "hp": {
+   "mode": "ce",
+   "arch": "mlp",
+   "cls_splits": [
+    "train_cls",
+    "train_size"
+   ],
+   "size_splits": [],
+   "batch_size": 128,
+   "epochs": 20,
+   "weight_decay": 0.1,
+   "dropout": 0.3,
+   "alpha": 0.1,
+   "log_every": 25,
+   "probe_taus": [
+    0.05,
+    0.1
+   ],
+   "epoch_exact_q": true,
+   "depth": 2,
+   "input": 128,
+   "backbone": "qwen3_5_9b",
+   "lr": 0.001,
+   "width": 64
+  },
+  "tag": "qwen3_5_9b_lr0.001_width64",
+  "n_runs": 4,
+  "table": [
+   {
+    "tag": "qwen3_5_9b_lr0.001_width64",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 128,
+     "backbone": "qwen3_5_9b",
+     "lr": 0.001,
+     "width": 64
+    },
+    "best_epoch": 7,
+    "coverage": 0.897,
+    "size": 8.302999999999999,
+    "size_rel": 0.4563759442701985,
+    "empty_rate": 0.0,
+    "top1": 0.356
+   },
+   {
+    "tag": "qwen3_5_9b_lr0.001_width128",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 128,
+     "backbone": "qwen3_5_9b",
+     "lr": 0.001,
+     "width": 128
+    },
+    "best_epoch": 16,
+    "coverage": 0.898,
+    "size": 8.378,
+    "size_rel": 0.45811618725998937,
+    "empty_rate": 0.0,
+    "top1": 0.372
+   },
+   {
+    "tag": "qwen3_5_9b_lr0.0003_width128",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 128,
+     "backbone": "qwen3_5_9b",
+     "lr": 0.0003,
+     "width": 128
+    },
+    "best_epoch": 12,
+    "coverage": 0.898,
+    "size": 8.504000000000001,
+    "size_rel": 0.4676101456209928,
+    "empty_rate": 0.0,
+    "top1": 0.358
+   },
+   {
+    "tag": "qwen3_5_9b_lr0.0003_width64",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 128,
+     "backbone": "qwen3_5_9b",
+     "lr": 0.0003,
+     "width": 64
+    },
+    "best_epoch": 15,
+    "coverage": 0.904,
+    "size": 8.908000000000001,
+    "size_rel": 0.48899798754383034,
+    "empty_rate": 0.0,
+    "top1": 0.353
+   }
+  ]
+ },
+ "qwen3_emb8b": {
+  "hp": {
+   "mode": "ce",
+   "arch": "mlp",
+   "cls_splits": [
+    "train_cls",
+    "train_size"
+   ],
+   "size_splits": [],
+   "batch_size": 128,
+   "epochs": 20,
+   "weight_decay": 0.1,
+   "dropout": 0.3,
+   "alpha": 0.1,
+   "log_every": 25,
+   "probe_taus": [
+    0.05,
+    0.1
+   ],
+   "epoch_exact_q": true,
+   "depth": 2,
+   "input": 64,
+   "backbone": "qwen3_emb8b",
+   "lr": 0.001,
+   "width": 128
+  },
+  "tag": "qwen3_emb8b_lr0.001_width128",
+  "n_runs": 4,
+  "table": [
+   {
+    "tag": "qwen3_emb8b_lr0.001_width128",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 64,
+     "backbone": "qwen3_emb8b",
+     "lr": 0.001,
+     "width": 128
+    },
+    "best_epoch": 4,
+    "coverage": 0.893,
+    "size": 9.654,
+    "size_rel": 0.5324873072012212,
+    "empty_rate": 0.0,
+    "top1": 0.259
+   },
+   {
+    "tag": "qwen3_emb8b_lr0.0003_width128",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 64,
+     "backbone": "qwen3_emb8b",
+     "lr": 0.0003,
+     "width": 128
+    },
+    "best_epoch": 17,
+    "coverage": 0.891,
+    "size": 9.77,
+    "size_rel": 0.5377031922325426,
+    "empty_rate": 0.0,
+    "top1": 0.256
+   },
+   {
+    "tag": "qwen3_emb8b_lr0.001_width64",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 64,
+     "backbone": "qwen3_emb8b",
+     "lr": 0.001,
+     "width": 64
+    },
+    "best_epoch": 13,
+    "coverage": 0.901,
+    "size": 9.869,
+    "size_rel": 0.5423565452579184,
+    "empty_rate": 0.0,
+    "top1": 0.266
+   },
+   {
+    "tag": "qwen3_emb8b_lr0.0003_width64",
+    "hp": {
+     "mode": "ce",
+     "arch": "mlp",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "batch_size": 128,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "alpha": 0.1,
+     "log_every": 25,
+     "probe_taus": [
+      0.05,
+      0.1
+     ],
+     "epoch_exact_q": true,
+     "depth": 2,
+     "input": 64,
+     "backbone": "qwen3_emb8b",
+     "lr": 0.0003,
+     "width": 64
+    },
+    "best_epoch": 12,
+    "coverage": 0.898,
+    "size": 10.375,
+    "size_rel": 0.5711917861937484,
+    "empty_rate": 0.0,
+    "top1": 0.258
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "traces": {
+    "actprm/test": 16,
+    "actprm/cal": 16,
+    "actprm/val": 16,
+    "actprm/train_cls": 16,
+    "actprm/train_size": 16,
+    "processbench/external": 16
+  },
+  "total_traces": 96,
+  "fit_splits": [
+    "train_cls",
+    "train_size"
+  ],
+  "inputs": {
+    "qwen3_5_9b_L16": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.7596,
+        "128": 0.867,
+        "256": 0.9501
+      },
+      "identity_gap_fit": 0.00011
+    },
+    "qwen3_5_9b_L24": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.7786,
+        "128": 0.8844,
+        "256": 0.9597
+      },
+      "identity_gap_fit": 0.00011
+    },
+    "qwen3_5_9b_L32": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.8042,
+        "128": 0.8973,
+        "256": 0.9642
+      },
+      "identity_gap_fit": 0.00012
+    },
+    "qwen3_5_9b_L8": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.7765,
+        "128": 0.885,
+        "256": 0.9618
+      },
+      "identity_gap_fit": 0.0001
+    },
+    "qwen3_emb8b_L18": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.9288,
+        "128": 0.9627,
+        "256": 0.9868
+      },
+      "identity_gap_fit": 0.00018
+    },
+    "qwen3_emb8b_L27": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.8055,
+        "128": 0.8991,
+        "256": 0.9641
+      },
+      "identity_gap_fit": 0.00011
+    },
+    "qwen3_emb8b_L36": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.8732,
+        "128": 0.9395,
+        "256": 0.9804
+      },
+      "identity_gap_fit": 0.00013
+    },
+    "qwen3_emb8b_L9": {
+      "steps": 1675,
+      "dims": 256,
+      "fit_steps": 556,
+      "variance_kept": {
+        "64": 0.7993,
+        "128": 0.9041,
+        "256": 0.9715
+      },
+      "identity_gap_fit": 0.00017
+    }
+  }
+}

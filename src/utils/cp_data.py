@@ -4,9 +4,14 @@ Inputs
     <emb_dir>/chunk*.npz   see src/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/extract.py
     layer                  the hidden-state index to load (one of the cache's `layers`)
 
+    <file>.npz             a reduced input written by the cp_pca_inputs experiment of campaign C003: ids, split,
+                           lengths, y and `emb` [sum(lengths), k], steps of all traces concatenated in order
+
 Outputs
     load_cache()   {split name: Split}, each Split holding one float16 array [T_i, d] per trace, the labelled
-                   error step y [n], the lengths [n] and the trace ids
+                   error step y [n], the lengths [n] and the trace ids. With `split_of` (trace id -> split name)
+                   the cache's own split labels are replaced and traces absent from the mapping are left out.
+    load_pca()     the same structure from a reduced-input file, keeping the first `dims` columns
     pad_batch()    a padded float32 batch [B, T_max, d] with its boolean mask, on the embeddings' device
 """
 
@@ -41,7 +46,7 @@ def available_layers(emb_dir: Path) -> list[int]:
     return np.load(first)["layers"].tolist()
 
 
-def load_cache(emb_dir: Path, layer: int) -> dict[str, Split]:
+def load_cache(emb_dir: Path, layer: int, split_of: dict[str, str] | None = None) -> dict[str, Split]:
     splits: dict[str, Split] = {}
     files = sorted(Path(emb_dir).glob("chunk*.npz"))
     if not files:
@@ -50,10 +55,35 @@ def load_cache(emb_dir: Path, layer: int) -> dict[str, Split]:
         z = np.load(path)
         emb, bounds = z[f"emb_L{layer}"], np.concatenate([[0], np.cumsum(z["lengths"])])
         for i, (name, y, tid) in enumerate(zip(z["split"], z["y"], z["ids"])):
+            if split_of is not None:
+                if str(tid) not in split_of:
+                    continue
+                name = split_of[str(tid)]
             s = splits.setdefault(str(name), Split())
             s.emb.append(emb[bounds[i] : bounds[i + 1]])
             s.y.append(int(y))
             s.ids.append(str(tid))
+    return splits
+
+
+def split_map(pca_file: Path) -> dict[str, str]:
+    """Trace id -> split name, as recorded in a reduced-input file."""
+    z = np.load(pca_file)
+    return {str(i): str(s) for i, s in zip(z["ids"], z["split"])}
+
+
+def load_pca(pca_file: Path, dims: int) -> dict[str, Split]:
+    z = np.load(pca_file)
+    emb, bounds = z["emb"], np.concatenate([[0], np.cumsum(z["lengths"])])
+    if dims > emb.shape[1]:
+        raise ValueError(f"{pca_file} has {emb.shape[1]} columns, {dims} requested")
+    emb = np.ascontiguousarray(emb[:, :dims])
+    splits: dict[str, Split] = {}
+    for i, (name, y, tid) in enumerate(zip(z["split"], z["y"], z["ids"])):
+        s = splits.setdefault(str(name), Split())
+        s.emb.append(emb[bounds[i] : bounds[i + 1]])
+        s.y.append(int(y))
+        s.ids.append(str(tid))
     return splits
 
 

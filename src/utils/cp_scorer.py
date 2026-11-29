@@ -9,6 +9,10 @@ Outputs
 
 Architecture: u_t = LayerNorm(W h_t); a bidirectional pre-norm Transformer encoder (default 2 layers, width 256,
 4 heads, feed-forward 1024, dropout 0.1) with rotary position encoding over step positions; a linear head w.
+
+StepMLP is the floor: the same input projection and head around a per-step MLP (2 hidden layers), so a step's
+logit depends on that step only. build_scorer() picks one from hyperparameters: `arch` ("transformer" | "mlp"),
+`width` (feed-forward = 4 x width) and `dropout`; the defaults give the scorer of campaign C002.
 """
 
 from __future__ import annotations
@@ -63,3 +67,23 @@ class StepScorer(nn.Module):
             x = layer(x, mask)
         logits = self.head(self.out_norm(x)).squeeze(-1)
         return logits.masked_fill(~mask, float("-inf"))
+
+
+class StepMLP(nn.Module):
+    def __init__(self, d_llm: int, d: int = 64, dropout: float = 0.3):
+        super().__init__()
+        self.inp = nn.Linear(d_llm, d)
+        self.inp_norm = nn.LayerNorm(d)
+        self.body = nn.Sequential(nn.Linear(d, d), nn.GELU(), nn.Dropout(dropout), nn.Linear(d, d), nn.GELU(), nn.Dropout(dropout))
+        self.head = nn.Linear(d, 1, bias=False)
+
+    def forward(self, h: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        logits = self.head(self.body(self.inp_norm(self.inp(h)))).squeeze(-1)
+        return logits.masked_fill(~mask, float("-inf"))
+
+
+def build_scorer(d_llm: int, hp: dict) -> nn.Module:
+    width, dropout = hp.get("width", 256), hp.get("dropout", 0.1)
+    if hp.get("arch", "transformer") == "mlp":
+        return StepMLP(d_llm, width, dropout)
+    return StepScorer(d_llm, d=width, ffn=4 * width, dropout=dropout)
