@@ -1,0 +1,66 @@
+{
+ "hp": {
+  "mode": "ce",
+  "arch": "linear",
+  "depth": 2,
+  "input": 4096,
+  "standardize": true,
+  "width": 64,
+  "dropout": 0.3,
+  "weight_decay": 0.1,
+  "lr": 0.001,
+  "batch_size": 8,
+  "schedule": "constant",
+  "warmup_epochs": 2,
+  "epochs": 2,
+  "alpha": 0.1,
+  "cls_splits": [
+   "train_cls",
+   "train_size"
+  ],
+  "size_splits": [],
+  "save_last": true,
+  "backbone": "qwen3_5_9b"
+ },
+ "seed": 0,
+ "best_epoch": 0,
+ "best_val": {
+  "coverage": 1.0,
+  "size": 18.75,
+  "size_rel": 1.0,
+  "empty_rate": 0.0,
+  "top1": 0.0625
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "cls": 2.9220815300941467,
+   "size": 0.0,
+   "q": null,
+   "val_coverage": 1.0,
+   "val_size": 18.75,
+   "val_size_rel": 1.0,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.0625
+  },
+  {
+   "epoch": 1,
+   "cls": 2.33914452791214,
+   "size": 0.0,
+   "q": null,
+   "val_coverage": 1.0,
+   "val_size": 18.75,
+   "val_size_rel": 1.0,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.1875
+  }
+ ],
+ "last_epoch": 1,
+ "last_val": {
+  "coverage": 1.0,
+  "size": 18.75,
+  "size_rel": 1.0,
+  "empty_rate": 0.0,
+  "top1": 0.1875
+ }
+}

@@ -1,0 +1,81 @@
+# Campaign C005, cp_learning_curve: how the cross-entropy baseline's set size depends on the number of training
+# traces. Nested subsets of 1,000, 2,000, 4,000 and 8,000 of the 10,000 training traces (train_subset: the first n of
+# one fixed permutation drawn with subset_seed 0, so 1k within 2k within 4k within 8k), for the per-step MLP, the
+# 1-layer Transformer and the linear probe, cross-entropy from scratch for 200 epochs. The standardisation statistics
+# come from the subset a run trains on. Validation, calibration and test splits are unchanged. Every run keeps the same
+# four checkpoints as cp_ce_converged. The 10,000-trace point is cp_ce_converged,
+# read by path for the figures and tables.
+# Regularisation per scorer, chosen from cp_regularisation: per-step MLP input dropout 0.3 (weight decay 0.1);
+# 1-layer Transformer weight decay 0.5 + input dropout 0.3; linear probe weight decay 0.1, no input dropout.
+# Constant learning rate 1e-3 after 2 warm-up epochs. The reported best epoch has the lowest validation cross-entropy
+# (best_val_loss); the epoch of highest validation top-1 and the best epoch by validation set size at each alpha are
+# kept as secondary checkpoints.
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: qwen3_5_9b_frozen_v1
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_5_9b_L{layer}.npz   # the split of each trace
+      full: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+      layers: [8, 16, 24, 32]
+  full_width: 4096                # this value of `input` means raw activations, no PCA
+  stages:
+    ce: [lc_mlp, lc_transformer, lc_linear]
+  arms:
+    lc_mlp:
+      fixed: &ce
+        input_dropout: 0.3        # per-step MLP; the Transformer and the linear probe set their own below
+        mode: ce
+        arch: mlp
+        depth: 2                  # layer 24
+        input: 4096
+        standardize: true
+        width: 64
+        dropout: 0.3
+        weight_decay: 0.1
+        lr: 0.001
+        batch_size: 256
+        schedule: constant
+        warmup_epochs: 2
+        epochs: 200
+        alpha: 0.1                # the default selection (best.json, <tag>.npz)
+        best_alphas: [0.05, 0.1, 0.2]
+        best_val_loss: true       # the reported best: lowest validation cross-entropy, <tag>.best_val_loss.{npz,pt}
+        best_top1: true           # secondary: highest validation top-1, <tag>.best_top1.{npz,pt}
+        log_val_loss: true        # mean validation classification loss per epoch
+        cls_splits: [train_cls, train_size]   # the 10,000 training traces the subsets are drawn from
+        size_splits: []
+        subset_seed: 0
+        save_last: true
+      grid: &subsets
+        train_subset: [1000, 2000, 4000, 8000]
+    lc_transformer:
+      fixed: {<<: *ce, arch: transformer, layers: 1, weight_decay: 0.5, input_dropout: 0.3}
+      grid: *subsets
+    lc_linear:
+      fixed: {<<: *ce, arch: linear, input_dropout: 0.0}
+      grid: *subsets
+  labels:
+    lc_mlp: "per-step MLP"
+    lc_transformer: "1-layer Transformer"
+    lc_linear: "linear probe"
+  full_data:                      # the 10,000-trace point: cp_ce_converged (read by path, optional)
+    results: assets/experiments/c005_conformal_training_to_convergence/cp_ce_converged/results.json
+    arms: {lc_mlp: ce_mlp, lc_transformer: ce_transformer, lc_linear: ce_linear}
+    n: 10000
+  seeds: [0]
+  eval_splits: [val, cal, test, external]
+  smoke:                          # SMOKE=1: the 96 smoke traces of C003 (16 per split; 32 training traces), batch 8, 12 epochs
+    inputs:
+      qwen3_5_9b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_5_9b_L{layer}.npz
+    arms:
+      lc_mlp: &sm {fixed: {batch_size: 8}, grid: {train_subset: [4, 8, 16, 24]}}
+      lc_transformer: *sm
+      lc_linear: *sm
+    full_data:
+      results: assets/experiments/c005_conformal_training_to_convergence/cp_ce_converged/smoke/results.json
+      n: 32
+    epochs: 12

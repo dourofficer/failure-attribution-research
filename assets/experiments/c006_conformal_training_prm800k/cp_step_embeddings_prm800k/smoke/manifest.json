@@ -1,0 +1,45 @@
+{
+  "traces": {
+    "prm800k/test": 9,
+    "prm800k/cal": 16,
+    "prm800k/val": 15,
+    "prm800k/train_size": 14,
+    "prm800k/train_cls": 16
+  },
+  "steps": {
+    "prm800k/test": 129,
+    "prm800k/cal": 216,
+    "prm800k/val": 268,
+    "prm800k/train_size": 247,
+    "prm800k/train_cls": 303
+  },
+  "total_traces": 70,
+  "layers": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "width": 4096,
+  "n_tokens_q50_q99_max": [
+    612,
+    1237,
+    1258
+  ],
+  "chunks": 1,
+  "bytes": 38122822,
+  "kernels": {
+    "causal_conv1d_fn": "torch",
+    "chunk_gated_delta_rule": "fla"
+  },
+  "load_cache_check": {
+    "layer": 24,
+    "splits": {
+      "test": 9,
+      "cal": 16,
+      "val": 15,
+      "train_size": 14,
+      "train_cls": 16
+    }
+  }
+}

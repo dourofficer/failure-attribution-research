@@ -11,8 +11,13 @@ Architecture: u_t = LayerNorm(W h_t); a bidirectional pre-norm Transformer encod
 4 heads, feed-forward 1024, dropout 0.1) with rotary position encoding over step positions; a linear head w.
 
 StepMLP is the floor: the same input projection and head around a per-step MLP (2 hidden layers), so a step's
-logit depends on that step only. build_scorer() picks one from hyperparameters: `arch` ("transformer" | "mlp"),
-`width` (feed-forward = 4 x width) and `dropout`; the defaults give the scorer of campaign C002.
+logit depends on that step only. StepLinear is a linear probe, Linear(d_llm -> 1) per step.
+
+build_scorer() picks one from hyperparameters: `arch` ("transformer" | "mlp" | "linear"), `width` (feed-forward =
+4 x width), `layers` (Transformer encoder layers, default 2) and `dropout`; the defaults give the scorer of campaign
+C002. With `standardize: true` the scorer is wrapped in Standardized, which maps every input dimension to
+(h - mean) / std before scoring; mean and std are buffers (so they are saved in, and restored from, the state dict)
+and are set by the trainer from the training traces (cp_train.input_stats).
 """
 
 from __future__ import annotations
@@ -82,8 +87,46 @@ class StepMLP(nn.Module):
         return logits.masked_fill(~mask, float("-inf"))
 
 
+class StepLinear(nn.Module):
+    def __init__(self, d_llm: int):
+        super().__init__()
+        self.head = nn.Linear(d_llm, 1)
+
+    def forward(self, h: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        return self.head(h).squeeze(-1).masked_fill(~mask, float("-inf"))
+
+
+class Standardized(nn.Module):
+    """A scorer reading (h - mean) / std per input dimension; padding stays zero. In training mode only, optionally
+    dropout of share `input_dropout` (rescaled by 1 / (1 - p)) or Gaussian noise of std `input_noise` on the
+    standardised inputs; neither is a parameter or a buffer, so the state dict is unchanged."""
+
+    def __init__(self, scorer: nn.Module, d_llm: int, input_dropout: float = 0.0, input_noise: float = 0.0):
+        super().__init__()
+        self.scorer = scorer
+        self.input_dropout, self.input_noise = input_dropout, input_noise
+        self.register_buffer("mean", torch.zeros(d_llm))
+        self.register_buffer("std", torch.ones(d_llm))
+
+    def forward(self, h: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        x = (h - self.mean) / self.std
+        if self.training and self.input_dropout:
+            x = F.dropout(x, self.input_dropout, training=True)
+        if self.training and self.input_noise:
+            x = x + self.input_noise * torch.randn_like(x)
+        return self.scorer(x.masked_fill(~mask[..., None], 0.0), mask)
+
+
 def build_scorer(d_llm: int, hp: dict) -> nn.Module:
-    width, dropout = hp.get("width", 256), hp.get("dropout", 0.1)
-    if hp.get("arch", "transformer") == "mlp":
-        return StepMLP(d_llm, width, dropout)
-    return StepScorer(d_llm, d=width, ffn=4 * width, dropout=dropout)
+    width, dropout, arch = hp.get("width", 256), hp.get("dropout", 0.1), hp.get("arch", "transformer")
+    if arch == "mlp":
+        model = StepMLP(d_llm, width, dropout)
+    elif arch == "linear":
+        model = StepLinear(d_llm)
+    else:
+        model = StepScorer(d_llm, d=width, layers=hp.get("layers", 2), ffn=4 * width, dropout=dropout)
+    if not hp.get("standardize"):
+        if hp.get("input_dropout") or hp.get("input_noise"):
+            raise ValueError("input_dropout and input_noise act on standardised inputs: set standardize")
+        return model
+    return Standardized(model, d_llm, hp.get("input_dropout", 0.0), hp.get("input_noise", 0.0))

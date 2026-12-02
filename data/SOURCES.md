@@ -14,4 +14,5 @@
 | attribution/trail/trail_github | https://github.com/patronus-ai/trail-benchmark | 0ffbed9db859b4a66250dc783fa4dccf86869595 |
 | attribution/trajerrbench/repo_TrajDebug | https://github.com/THU-KEG/TrajDebug | 5b04f98b1995ec758d9aba70940d17bb7d2d169b |
 | attribution/who_and_when_pro/code_ag2ai_whowhen_pro | https://github.com/ag2ai/whowhen_pro.git | 14369dcb079c7cdf86ed2924145d5a28ff5c73b2 |
+| lrm_traces/original/prm800k | https://github.com/openai/prm800k.git | 7ecc794703b2877f63226f2477a49b34f9b25163 |
 | ../assets/StepFinder | https://github.com/taiyu-zhu/StepFinder | 48d71c7090adca3667a31b043a78484f407b4a2f |

@@ -1,0 +1,98 @@
+# Campaign C004: conformal training with the soft set size on log-probabilities, sigmoid((log pi - log(1 - q)) / tau),
+# with the learned threshold and the in-batch quantile, each trained, selected and evaluated at alpha = 0.05, 0.1, 0.2.
+# Weights: r * {0.1, 0.3, 1}, with r the gradient-norm ratio after one epoch at tau = 0.5, rounded
+# (assets/experiments/c004_set_size_loss_revision/cp_grad_ratio_new_losses/results.md): threshold held constant
+# r = 1.0 (alpha 0.05), 1.2 (0.1), 2.1 (0.2); in-batch quantile r = 0.30, 0.29, 0.35.
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: qwen3_5_9b_frozen_v1
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_5_9b_L{layer}.npz
+      full: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+      layers: [8, 16, 24, 32]
+  arms:
+    dpsm_a005:
+      fixed: &dpsm
+        mode: dpsm
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss and threshold updates
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        gamma: 0.05                  # threshold step size, the C003 selection
+        q0: 0.5
+        log_every: 25
+        alpha: 0.05
+      grid: &dpsm_grid {lam: [0.1, 0.3, 1], tau: [0.25, 0.5, 1]}
+    dpsm_a01:
+      fixed: {<<: *dpsm, alpha: 0.1}
+      grid: *dpsm_grid
+    dpsm_a02:
+      fixed: {<<: *dpsm, alpha: 0.2}
+      grid: {lam: [0.2, 0.6, 2], tau: [0.25, 0.5, 1]}
+    inbatch_a005:
+      fixed: &inbatch
+        mode: inbatch
+        arch: transformer
+        depth: 2
+        input: 128
+        width: 64
+        lr: 0.001
+        cls_splits: [train_cls, train_size]   # all 10,000 training tasks; each batch: 128 give the quantile, 128 take both losses
+        size_splits: []
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        epoch_exact_q: true
+        alpha: 0.05
+      grid: &inbatch_grid {lam: [0.03, 0.1, 0.3], tau: [0.25, 0.5, 1]}
+    inbatch_a01:
+      fixed: {<<: *inbatch, alpha: 0.1}
+      grid: *inbatch_grid
+    inbatch_a02:
+      fixed: {<<: *inbatch, alpha: 0.2}
+      grid: *inbatch_grid
+  labels:
+    dpsm_a005: "log-probability set-size loss, learned threshold"
+    dpsm_a01: "log-probability set-size loss, learned threshold"
+    dpsm_a02: "log-probability set-size loss, learned threshold"
+    inbatch_a005: "log-probability set-size loss, in-batch quantile"
+    inbatch_a01: "log-probability set-size loss, in-batch quantile"
+    inbatch_a02: "log-probability set-size loss, in-batch quantile"
+  seeds: [0]
+  eval_splits: [val, cal, test, external]
+  reference:                    # the cross-entropy baseline of C003 (three seeds), shown beside every arm at its alpha
+    results: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/results.json
+    arms: ["cross-entropy, all training data"]
+    logits: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/transformer/final/{backbone}_seed{seed}.npz
+    seeds: [0, 1, 2]
+  smoke:                        # SMOKE=1: the smoke inputs of C003, 2 epochs, the first 2 runs of every arm
+    inputs:
+      qwen3_5_9b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_5_9b_L{layer}.npz
+    arms:
+      dpsm_a005: {fixed: {batch_size: 8, log_every: 2}}
+      dpsm_a01: {fixed: {batch_size: 8, log_every: 2}}
+      dpsm_a02: {fixed: {batch_size: 8, log_every: 2}}
+      inbatch_a005: {fixed: {batch_size: 8, log_every: 2}}
+      inbatch_a01: {fixed: {batch_size: 8, log_every: 2}}
+      inbatch_a02: {fixed: {batch_size: 8, log_every: 2}}
+    reference:
+      results: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/smoke/results.json
+      logits: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/smoke/transformer/final/{backbone}_seed{seed}.npz
+      seeds: [0]
+    limit: 2
+    epochs: 2

@@ -1,0 +1,8 @@
+# Campaign C006: problem-disjoint splits of PRM800K first-error traces and frozen Qwen3.5-9B step embeddings.
+setup:
+  dataset: prm800k_first_error_10to60_v1
+  model: qwen3_5_9b_frozen_v2
+params:
+  chunk_size: 256          # traces per output file; the unit of resume
+  smoke_per_split: 3       # SMOKE=1 keeps every trace of this many problems per split
+  check_layer: 24          # verify reads the cache back through src.utils.cp_data.load_cache at this layer

@@ -1,0 +1,263 @@
+setup:
+  dataset:
+    id: prm800k_first_error_10to60_v1
+    sha256: 6f3d9a1fb1189275a700b47818127369e18f1ce343c2e479f3793d335ca3db3d
+    content:
+      name: prm800k, failed traces with 10-60 steps, first-error label
+      path: data/lrm_traces/normalized/prm800k/data.jsonl
+      filter:
+        has_error: true
+        min_steps: 10
+        max_steps: 60
+        drop_empty_steps: true
+      exclude_prompts_of: data/lrm_traces/normalized/processbench/data.jsonl
+      label: first_error_step
+      group_key: task_id
+      one_trace_per_task: false
+      seed: 20261201
+      splits:
+        test: 1000
+        cal: 1000
+        val: 1000
+        train_size: 1200
+        train_cls: rest
+  model:
+    id: qwen3_5_9b_frozen_v2
+    sha256: acf4b03fee8443bb568472d4ec366f3514cef576d883f45a4a58f4bf8e079cfc
+    content:
+      hub_id: Qwen/Qwen3.5-9B
+      path: /export/home3/thanhdo/hub/Qwen/Qwen3.5-9B
+      text_submodule: language_model
+      dtype: bf16
+      layer_fractions:
+      - 0.25
+      - 0.5
+      - 0.75
+      - 1.0
+      pooling: mean
+      max_tokens: 16384
+      prompt_format: 'Problem:
+
+        {prompt}
+
+
+        '
+      step_format: 'Step {k}:
+
+        {step}
+
+
+        '
+  metric:
+    id: split_cp_cov_ineff_v1
+    sha256: 9abb25a60b50e4b788b8d67410d0d96799dcad62b0ebb161cafdd631e1c4a7ac
+    content:
+      score: hps
+      alphas:
+      - 0.05
+      - 0.1
+      - 0.2
+      selection:
+        split: val
+        metric: size_rel
+        alpha: 0.1
+        protocol: two fixed halves of val; calibrate on one, score the other, both
+          ways, averaged
+      test:
+        calibrate_on: cal
+        evaluate_on: test
+        coverage_check: Beta(k, m + 1 - k) 95% interval, k = ceil((1 - alpha)(m +
+          1))
+      external:
+        split: external
+        recalibrated: 200 random 50/50 calibration/test splits
+        zero_shot: threshold from cal applied to all of external
+      guardrails:
+      - empty_rate
+      - full_rate
+      - top1
+      - coverage_by_len_tercile
+      - coverage_by_pos_tercile
+params:
+  inputs:
+    qwen3_5_9b:
+      full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/emb
+      layers:
+      - 8
+      - 16
+      - 24
+      - 32
+  problems: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/splits/prm800k_first_error_10to60_v1.jsonl
+  full_width: 4096
+  common:
+    mode: ce
+    depth: 2
+    input: 4096
+    standardize: true
+    width: 64
+    layers: 1
+    dropout: 0.3
+    batch_size: 256
+    warmup_epochs: 2
+    lr_gamma: 0.1
+    alpha: 0.1
+    best_alphas: &id001
+    - 0.05
+    - 0.1
+    - 0.2
+    best_val_loss: true
+    best_top1: true
+    log_val_loss: true
+    cls_splits: &id002
+    - train_cls
+    - train_size
+    size_splits: &id003 []
+    save_last: true
+    subset_seed: 0
+  subset_grid: &id004
+    train_problems:
+    - 0.1
+    - 0.2
+    - 0.4
+    - 0.8
+  stages:
+    ce:
+    - lc_mlp
+    - lc_transformer
+    - lc_linear
+  arms:
+    lc_mlp:
+      fixed:
+        mode: ce
+        depth: 2
+        input: 4096
+        standardize: true
+        width: 64
+        layers: 1
+        dropout: 0.3
+        batch_size: 256
+        warmup_epochs: 2
+        lr_gamma: 0.1
+        alpha: 0.1
+        best_alphas: *id001
+        best_val_loss: true
+        best_top1: true
+        log_val_loss: true
+        cls_splits: *id002
+        size_splits: *id003
+        save_last: true
+        subset_seed: 0
+        arch: mlp
+        lr: 0.0001
+        schedule: step
+        lr_milestones:
+        - 250
+        - 375
+        weight_decay: 0.1
+        input_dropout: 0.3
+        epochs: 500
+      grid: *id004
+    lc_transformer:
+      fixed:
+        mode: ce
+        depth: 2
+        input: 4096
+        standardize: true
+        width: 64
+        layers: 1
+        dropout: 0.3
+        batch_size: 256
+        warmup_epochs: 2
+        lr_gamma: 0.1
+        alpha: 0.1
+        best_alphas: *id001
+        best_val_loss: true
+        best_top1: true
+        log_val_loss: true
+        cls_splits: *id002
+        size_splits: *id003
+        save_last: true
+        subset_seed: 0
+        arch: transformer
+        lr: 0.0001
+        schedule: step
+        lr_milestones:
+        - 250
+        - 375
+        weight_decay: 0.1
+        input_dropout: 0.3
+        epochs: 500
+      grid: *id004
+    lc_linear:
+      fixed:
+        mode: ce
+        depth: 2
+        input: 4096
+        standardize: true
+        width: 64
+        layers: 1
+        dropout: 0.3
+        batch_size: 256
+        warmup_epochs: 2
+        lr_gamma: 0.1
+        alpha: 0.1
+        best_alphas: *id001
+        best_val_loss: true
+        best_top1: true
+        log_val_loss: true
+        cls_splits: *id002
+        size_splits: *id003
+        save_last: true
+        subset_seed: 0
+        arch: linear
+        lr: 0.0001
+        schedule: step
+        lr_milestones:
+        - 250
+        - 375
+        weight_decay: 0.1
+        input_dropout: 0.3
+        epochs: 500
+      grid: *id004
+  labels:
+    lc_mlp: per-step MLP
+    lc_transformer: 1-layer Transformer
+    lc_linear: linear probe
+  full_data:
+    results: assets/experiments/c006_conformal_training_prm800k/cp_ce_converged/results.json
+    arms:
+      lc_mlp: ce_mlp
+      lc_transformer: ce_transformer
+      lc_linear: ce_linear
+  bootstrap:
+    n: 1000
+    seed: 0
+    level: 0.95
+  seeds:
+  - 0
+  eval_splits:
+  - val
+  - cal
+  - test
+  smoke:
+    inputs:
+      qwen3_5_9b:
+        full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/emb
+    problems: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/splits/prm800k_first_error_10to60_v1.jsonl
+    arms:
+      lc_mlp: &id005
+        fixed:
+          batch_size: 8
+          lr_milestones:
+          - 6
+          - 9
+        grid:
+          train_problems:
+          - 0.2
+          - 0.5
+          - 0.8
+      lc_transformer: *id005
+      lc_linear: *id005
+    full_data:
+      results: assets/experiments/c006_conformal_training_prm800k/cp_ce_converged/smoke/results.json
+    epochs: 12

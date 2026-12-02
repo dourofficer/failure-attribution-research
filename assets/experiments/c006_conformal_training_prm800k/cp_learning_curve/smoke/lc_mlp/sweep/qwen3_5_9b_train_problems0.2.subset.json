@@ -1,0 +1,11 @@
+{
+ "fraction": 0.2,
+ "seed": 0,
+ "n_problems": 1,
+ "n_traces": 2,
+ "pool_problems": 6,
+ "pool_traces": 30,
+ "problems": [
+  "prm800k:ae5546ef41920729"
+ ]
+}

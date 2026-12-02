@@ -13,6 +13,16 @@ Inputs
 Outputs under --out
     sweep/<tag>.json    hp, best validation metrics, best epoch, per-epoch history   (resume unit)
     sweep/<tag>.npz     logits at the best epoch: <split>_logits (concatenated), <split>_lengths, <split>_y
+    sweep/<tag>.last.npz, sweep/<tag>.last.pt   only for runs trained with save_last (cp_train): the logits of the
+                        last epoch (same layout) and the last-epoch model state dict (torch.load, for init_from);
+                        the .json then also holds last_epoch and last_val
+    sweep/<tag>.ep<NNNN>.pt   only for runs trained with save_every (cp_train): the weights after epoch NNNN (from 1)
+    sweep/<tag>.best_a<alpha>.npz, sweep/<tag>.best_a<alpha>.pt   only for runs trained with best_alphas (cp_train):
+                        per alpha, the logits and the model state dict of the best validation epoch at that alpha;
+                        the .json then also holds best_by_alpha {str(alpha): {epoch, val}}
+    sweep/<tag>.<name>.npz, sweep/<tag>.<name>.pt   for name in best_top1, best_val_loss, best_val_soft_size_<form>,
+                        only for runs trained with that option (cp_train): logits and state of the kept epoch; the
+                        .json then also holds <name> {epoch, val, value}
     best.json           the selected hp (lowest calibrated relative set size on validation at alpha) and the
                         validation table of every run
     final/seed<s>.json and .npz   the same two files for each final seed
@@ -50,17 +60,45 @@ def grid_runs(params: dict, limit: int = 0) -> list[dict]:
     return runs[:limit] if limit else runs
 
 
-def save_run(out_stem: Path, hp: dict, seed: int, result: dict, splits: dict) -> None:
+def save_logits(path: Path, logits: dict, splits: dict) -> None:
     arrays = {}
-    for name, logits in result["logits"].items():
-        arrays[f"{name}_logits"] = np.concatenate(logits).astype(np.float32)
-        arrays[f"{name}_lengths"] = np.array([len(l) for l in logits], dtype=np.int32)
+    for name, ls in logits.items():
+        arrays[f"{name}_logits"] = np.concatenate(ls).astype(np.float32)
+        arrays[f"{name}_lengths"] = np.array([len(l) for l in ls], dtype=np.int32)
         arrays[f"{name}_y"] = np.array(splits[name].y, dtype=np.int32)
-    # tags contain dots (lr0.0001), so suffixes are appended by hand and never via with_suffix
-    tmp = out_stem.with_name("." + out_stem.name + ".tmp.npz")
+    tmp = path.with_name("." + path.name + ".tmp.npz")
     np.savez(tmp, **arrays)
-    tmp.rename(out_stem.with_name(out_stem.name + ".npz"))
+    tmp.rename(path)
+
+
+def save_run(out_stem: Path, hp: dict, seed: int, result: dict, splits: dict) -> None:
+    # tags contain dots (lr0.0001), so suffixes are appended by hand and never via with_suffix
+    save_logits(out_stem.with_name(out_stem.name + ".npz"), result["logits"], splits)
     meta = {"hp": {k: v for k, v in hp.items() if not k.startswith("_")}, "seed": seed, "best_epoch": result["best_epoch"], "best_val": result["best_val"], "history": result["history"]}
+    if "logits_last" in result:
+        save_logits(out_stem.with_name(out_stem.name + ".last.npz"), result["logits_last"], splits)
+        tmp = out_stem.with_name("." + out_stem.name + ".last.pt.tmp")
+        torch.save(result["state_last"], tmp)
+        tmp.rename(out_stem.with_name(out_stem.name + ".last.pt"))
+        meta.update(last_epoch=result["last_epoch"], last_val=result["last_val"])
+    for ep, state in result.get("periodic", {}).items():   # save_every: weights after every n-th epoch (counted from 1)
+        tmp = out_stem.with_name(f".{out_stem.name}.ep{ep:04d}.pt.tmp")
+        torch.save(state, tmp)
+        tmp.rename(out_stem.with_name(f"{out_stem.name}.ep{ep:04d}.pt"))
+    for a, b in result.get("best_by_alpha", {}).items():
+        save_logits(out_stem.with_name(f"{out_stem.name}.best_a{a}.npz"), b["logits"], splits)
+        tmp = out_stem.with_name(f".{out_stem.name}.best_a{a}.pt.tmp")
+        torch.save(b["state"], tmp)
+        tmp.rename(out_stem.with_name(f"{out_stem.name}.best_a{a}.pt"))
+    if "best_by_alpha" in result:
+        meta["best_by_alpha"] = {a: {"epoch": b["epoch"], "val": b["val"]} for a, b in result["best_by_alpha"].items()}
+    for name in [k for k in ("best_top1", "best_val_loss") if k in result] + sorted(k for k in result if k.startswith("best_val_soft_size_")):
+        b = result[name]
+        save_logits(out_stem.with_name(f"{out_stem.name}.{name}.npz"), b["logits"], splits)
+        tmp = out_stem.with_name(f".{out_stem.name}.{name}.pt.tmp")
+        torch.save(b["state"], tmp)
+        tmp.rename(out_stem.with_name(f"{out_stem.name}.{name}.pt"))
+        meta[name] = {"epoch": b["epoch"], "val": b["val"], "value": b.get("value")}
     out_stem.with_name(out_stem.name + ".json").write_text(json.dumps(meta, indent=1))   # written last: marks the run complete
 
 

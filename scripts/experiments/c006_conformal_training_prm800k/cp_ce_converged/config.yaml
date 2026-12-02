@@ -1,0 +1,96 @@
+# Campaign C006, cp_ce_converged: the cross-entropy baseline on the PRM800K first-error traces, with the recipe chosen
+# from cp_ce_recipe_grid, for the per-step MLP, the 1-layer Transformer and the linear probe. One run per scorer (seed
+# 0, all 26,152 training traces of 5,042 problems: train_cls + train_size), keeping the last epoch, the epoch of lowest
+# validation cross-entropy (the reported best), the epoch of highest validation top-1 and the best epoch by validation
+# set size at each alpha (logits and weights), plus the weights after every 50th epoch. The last-epoch and
+# lowest-validation-loss weights of the MLP and the Transformer are the start of cp_size_weight_grid.
+# Raw 4,096-wide activations of Qwen3.5-9B layer 24, standardised with the statistics of the training traces.
+# The training loss of every optimiser step is logged (log_every 1, without gradient norms).
+# Test: calibrated on `cal`, evaluated on `test`; the 95% interval of test coverage resamples test problems (report.py).
+setup:
+  dataset: prm800k_first_error_10to60_v1
+  model: qwen3_5_9b_frozen_v2
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:                   # no `pca`: each trace takes the split recorded in the cache (test, cal, val, train_size, train_cls)
+      full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/emb
+      layers: [8, 16, 24, 32]
+  problems: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/splits/prm800k_first_error_10to60_v1.jsonl   # trace id -> problem (task_id)
+  full_width: 4096                # this value of `input` means raw activations
+  common: &common                 # every scorer
+    mode: ce
+    depth: 2                      # layer 24
+    input: 4096
+    standardize: true
+    width: 64
+    layers: 1                     # Transformer layers (the MLP and the linear probe ignore it)
+    dropout: 0.3
+    batch_size: 256
+    warmup_epochs: 2
+    lr_gamma: 0.1                 # step schedule only: rate x0.1 after each of lr_milestones
+    alpha: 0.1                    # the default selection (best.json, <tag>.npz)
+    best_alphas: [0.05, 0.1, 0.2] # secondary: best by validation set size at each alpha, <tag>.best_a<alpha>.{npz,pt}
+    best_val_loss: true           # the reported best: lowest validation cross-entropy, <tag>.best_val_loss.{npz,pt}
+    best_top1: true               # secondary: highest validation top-1, <tag>.best_top1.{npz,pt}
+    log_val_loss: true            # mean validation classification loss per epoch
+    cls_splits: [train_cls, train_size]   # all 26,152 training traces
+    size_splits: []
+    save_last: true
+    save_every: 50                # weights after every 50th epoch, <tag>.ep<NNNN>.pt
+    log_every: 1                  # the training loss of every optimiser step
+    log_grads: false              # loss values only, no gradient norms
+  stages:
+    ce: [ce_mlp, ce_transformer, ce_linear]
+  arms:
+    # ================= RECIPE PER SCORER: fill in from cp_ce_recipe_grid ==================================
+    # Chosen 2026-12-01 from cp_ce_recipe_grid (see its worklog): peak lr 1e-4, step decay x0.1 after epochs 250 and 375, weight decay 0.1, input dropout 0.3, 500 epochs, for every scorer (the linear probe was not in the grid and takes the same recipe).
+    # Keep this block identical in scripts/experiments/c006_conformal_training_prm800k/cp_learning_curve/config.yaml.
+    ce_mlp:
+      fixed:
+        <<: *common
+        arch: mlp
+        lr: 0.0001
+        schedule: step          # constant | step | cosine (all after warmup_epochs)
+        lr_milestones: [250, 375]   # read by the step schedule only
+        weight_decay: 0.1
+        input_dropout: 0.3
+        epochs: 500
+    ce_transformer:
+      fixed:
+        <<: *common
+        arch: transformer
+        lr: 0.0001
+        schedule: step
+        lr_milestones: [250, 375]
+        weight_decay: 0.1
+        input_dropout: 0.3
+        epochs: 500
+    ce_linear:
+      fixed:
+        <<: *common
+        arch: linear
+        lr: 0.0001
+        schedule: step
+        lr_milestones: [250, 375]
+        weight_decay: 0.1
+        input_dropout: 0.3
+        epochs: 500
+    # ================= end of the recipe block ===========================================================
+  labels:
+    ce_mlp: "per-step MLP"
+    ce_transformer: "1-layer Transformer"
+    ce_linear: "linear probe"
+  bootstrap: {n: 1000, seed: 0, level: 0.95}   # interval of test coverage over resampled test problems
+  seeds: [0]
+  eval_splits: [val, cal, test]
+  smoke:                          # SMOKE=1: the smoke cache of cp_step_embeddings_prm800k (70 traces, 30 for training), batch 8, 12 epochs
+    inputs:
+      qwen3_5_9b:
+        full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/emb
+    problems: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/splits/prm800k_first_error_10to60_v1.jsonl
+    arms:
+      ce_mlp: &sm {fixed: {batch_size: 8, lr_milestones: [6, 9], save_every: 4}}
+      ce_transformer: *sm
+      ce_linear: *sm
+    epochs: 12

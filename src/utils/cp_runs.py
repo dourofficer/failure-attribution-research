@@ -6,14 +6,19 @@ is swept for every backbone, selected per backbone on validation, and rerun with
 Inputs
     config.resolved.yaml with params:
         inputs       {backbone: {pca: "<dir>/<backbone>_L{layer}.npz", full: <embedding cache dir>, layers: [..]}}
-                     `layers` lists the hidden-state index of each depth, shallowest first
-        arms         {arm: {fixed: {...}, grid: {name: [values]}, inherit: {arm | path, keys}}}
+                     `layers` lists the hidden-state index of each depth, shallowest first. `pca` is optional for
+                     raw activations: without it, each trace takes the split recorded in the cache itself
+                     (as in the PRM800K cache of campaign C006); with it, the split of the reduced-input file
+        arms         {arm: {fixed: {...}, grid: {name: [values]}, inherit: {arm | path, keys}, init_from: {arm}}}
                        fixed    hyperparameters of every run of the arm (see cp_train)
                        grid     one run per combination and backbone, seed 0. Data keys: `depth` (index into
                                 `layers`) and `input` (number of PCA columns, or the full width for raw embeddings).
                                 A grid entry may be {backbone: [values]} when the values differ per backbone
                        inherit  per backbone, copy `keys` from the selection of another arm of this experiment
                                 (`arm`) or from the best.json of another experiment (`path`)
+                       init_from  per backbone, start every run from the last-epoch checkpoint of the selected sweep
+                                run of another arm of this experiment (<out>/<arm>/sweep/<tag>.last.pt; that arm
+                                must be trained with save_last and selected first)
         seeds        seeds of the final runs
         eval_splits  splits whose logits are saved
         full_width   the `input` value that means raw embeddings (default 4096)
@@ -29,6 +34,7 @@ Outputs under <out>/<arm>/
 CLI
     uv run python -m src.utils.cp_runs run    --config C --out O --arm A --stage sweep|final --shard i --num-shards n [--smoke]
     uv run python -m src.utils.cp_runs select --config C --out O --arm A [--smoke]
+    --arm takes one arm or a comma-separated list; with a list, `run` deals the runs of all arms over the shards.
 """
 
 from __future__ import annotations
@@ -71,6 +77,15 @@ def inherited(arm_cfg: dict, backbone: str, out: Path) -> dict:
     return {k: best[k] for k in inh["keys"]}
 
 
+def checkpoint_of(arm_cfg: dict, backbone: str, out: Path) -> dict:
+    """{"init_from": path} of the last-epoch checkpoint an arm starts from, for one backbone; {} without init_from."""
+    src = arm_cfg.get("init_from")
+    if not src:
+        return {}
+    tag = json.loads((out / src["arm"] / "best.json").read_text())[backbone]["tag"]
+    return {"init_from": str(out / src["arm"] / "sweep" / f"{tag}.last.pt")}
+
+
 def arm_runs(params: dict, arm: str, out: Path) -> list[dict]:
     """Every sweep run of an arm: backbones x grid, merged over fixed and inherited hyperparameters."""
     cfg = params["arms"][arm]
@@ -78,7 +93,7 @@ def arm_runs(params: dict, arm: str, out: Path) -> list[dict]:
     names = sorted(grid)
     runs = []
     for backbone in params["inputs"]:
-        base = {**cfg["fixed"], **inherited(cfg, backbone, out), "backbone": backbone}
+        base = {**cfg["fixed"], **inherited(cfg, backbone, out), **checkpoint_of(cfg, backbone, out), "backbone": backbone}
         values = [grid[n][backbone] if isinstance(grid[n], dict) else grid[n] for n in names]
         for combo in itertools.product(*values):
             hp = {**base, **dict(zip(names, combo))}
@@ -92,7 +107,7 @@ def arm_runs(params: dict, arm: str, out: Path) -> list[dict]:
 
 def shard_of(jobs: list, shard: int, num_shards: int) -> list:
     """Jobs sorted by the data they read, dealt out one by one, so every shard loads each input once."""
-    ordered = sorted(jobs, key=lambda j: (tuple(str(j[0][k]) for k in DATA_KEYS), j[2].name))
+    ordered = sorted(jobs, key=lambda j: (tuple(str(j[0][k]) for k in DATA_KEYS), str(j[2])))
     return [j for i, j in enumerate(ordered) if i % num_shards == shard]
 
 
@@ -100,29 +115,40 @@ def load_input(params: dict, hp: dict, device: str) -> dict:
     """The splits of one (backbone, depth, input) on the training device."""
     src = params["inputs"][hp["backbone"]]
     layer = src["layers"][hp["depth"]]
-    pca_file = Path(src["pca"].format(layer=layer))
-    if hp["input"] == params.get("full_width", 4096):
-        splits = load_cache(Path(src["full"]), layer, split_of=split_map(pca_file))
+    pca_file = Path(src["pca"].format(layer=layer)) if src.get("pca") else None
+    if hp["input"] == params.get("full_width", 4096):   # raw activations; splits from the PCA file, else from the cache
+        splits = load_cache(Path(src["full"]), layer, split_of=split_map(pca_file) if pca_file else None)
+    elif pca_file is None:
+        raise ValueError(f"input {hp['input']} needs a reduced-input file, and inputs.{hp['backbone']} has no `pca`")
     else:
         splits = load_pca(pca_file, hp["input"])
     return {k: v.to_device(device) for k, v in splits.items()}
 
 
 def cmd_run(args, params: dict) -> None:
-    arm_dir = args.out / args.arm
-    if args.stage == "sweep":
-        jobs = [(r, 0, arm_dir / "sweep" / r["_tag"]) for r in arm_runs(params, args.arm, args.out)]
-    else:
-        best = json.loads((arm_dir / "best.json").read_text())
-        jobs = [(dict(best[b]["hp"]), s, arm_dir / "final" / f"{b}_seed{s}") for b in params["inputs"] for s in params["seeds"]]
-    jobs = [j for j in shard_of(jobs, args.shard, args.num_shards) if not j[2].with_name(j[2].name + ".json").exists()]
+    jobs = []
+    for arm in args.arm.split(","):      # several arms share the shards of one launch
+        arm_dir = args.out / arm
+        if args.stage == "sweep":
+            jobs += [(r, 0, arm_dir / "sweep" / r["_tag"]) for r in arm_runs(params, arm, args.out)]
+        else:
+            best = json.loads((arm_dir / "best.json").read_text())
+            jobs += [(dict(best[b]["hp"]), s, arm_dir / "final" / f"{b}_seed{s}") for b in params["inputs"] for s in params["seeds"]]
+        (arm_dir / args.stage).mkdir(parents=True, exist_ok=True)
+    run_jobs(params, jobs, args.shard, args.num_shards, f"{args.arm} {args.stage}")
+
+
+def run_jobs(params: dict, jobs: list, shard: int, num_shards: int, desc: str) -> None:
+    """Train this shard's jobs (hp, seed, output stem), skipping those whose <stem>.json exists. Every hp holds the
+    DATA_KEYS; params gives inputs, eval_splits and an optional `epochs` override (smoke)."""
+    jobs = [j for j in shard_of(jobs, shard, num_shards) if not j[2].with_name(j[2].name + ".json").exists()]
     if not jobs:
-        print(f"{args.arm} {args.stage} shard {args.shard}: nothing to do")
+        print(f"{desc} shard {shard}: nothing to do")
         return
-    (arm_dir / args.stage).mkdir(parents=True, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     key, splits = None, None
-    for hp, seed, stem in tqdm(jobs, desc=f"{args.arm} {args.stage} shard {args.shard}", unit="run"):
+    for hp, seed, stem in tqdm(jobs, desc=f"{desc} shard {shard}", unit="run"):
+        stem.parent.mkdir(parents=True, exist_ok=True)
         if tuple(hp[k] for k in DATA_KEYS) != key:
             splits = None   # free the previous input before loading the next
             key, splits = tuple(hp[k] for k in DATA_KEYS), load_input(params, hp, device)
@@ -132,7 +158,11 @@ def cmd_run(args, params: dict) -> None:
             def on_step(rec, log=log):
                 log.write(json.dumps(rec) + "\n")
                 log.flush()
-            result = train(splits, {k: v for k, v in hp.items() if not k.startswith("_")}, seed, params["eval_splits"], on_step=on_step)
+            with tqdm(total=hp["epochs"], desc=stem.name, unit="epoch", leave=False) as bar:   # epoch progress inside a run
+                def progress(row, bar=bar):
+                    bar.update(1)
+                    bar.set_postfix(cls=f"{row['cls']:.4f}", val=f"{row['val_size_rel']:.3f}")
+                result = train(splits, {k: v for k, v in hp.items() if not k.startswith("_")}, seed, params["eval_splits"], progress=progress, on_step=on_step)
         save_run(stem, hp, seed, result, splits)
 
 
@@ -147,9 +177,14 @@ def select(metas: list[dict]) -> dict:
 
 
 def cmd_select(args, params: dict) -> None:
-    arm_dir = args.out / args.arm
+    for arm in args.arm.split(","):
+        select_arm(args, params, arm)
+
+
+def select_arm(args, params: dict, arm: str) -> None:
+    arm_dir = args.out / arm
     metas = []
-    for r in arm_runs(params, args.arm, args.out):
+    for r in arm_runs(params, arm, args.out):
         path = arm_dir / "sweep" / f"{r['_tag']}.json"
         if not path.exists():
             raise SystemExit(f"missing sweep run {path}")
@@ -158,7 +193,7 @@ def cmd_select(args, params: dict) -> None:
     (arm_dir / "best.json").write_text(json.dumps(best, indent=1))
     for backbone, b in best.items():
         t = b["table"][0]
-        print(f"{args.arm} / {backbone}: selected {b['tag']} of {b['n_runs']} runs, epoch {t['best_epoch']}: val size_rel={t['size_rel']:.4f} coverage={t['coverage']:.3f} top1={t['top1']:.3f}")
+        print(f"{arm} / {backbone}: selected {b['tag']} of {b['n_runs']} runs, epoch {t['best_epoch']}: val size_rel={t['size_rel']:.4f} coverage={t['coverage']:.3f} top1={t['top1']:.3f}")
 
 
 def main() -> None:

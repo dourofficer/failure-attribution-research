@@ -1,0 +1,122 @@
+{
+ "qwen3_5_9b": {
+  "hp": {
+   "mode": "ce",
+   "depth": 2,
+   "input": 4096,
+   "standardize": true,
+   "layers": 1,
+   "width": 64,
+   "dropout": 0.3,
+   "weight_decay": 0.1,
+   "lr": 0.001,
+   "batch_size": 8,
+   "schedule": "cosine",
+   "warmup_epochs": 2,
+   "epochs": 12,
+   "alpha": 0.1,
+   "best_alphas": [
+    0.05,
+    0.1,
+    0.2
+   ],
+   "best_top1": true,
+   "log_val_loss": true,
+   "cls_splits": [
+    "train_cls",
+    "train_size"
+   ],
+   "size_splits": [],
+   "save_last": true,
+   "input_dropout": 0.3,
+   "backbone": "qwen3_5_9b",
+   "arch": "mlp"
+  },
+  "tag": "qwen3_5_9b_archmlp",
+  "n_runs": 2,
+  "table": [
+   {
+    "tag": "qwen3_5_9b_archmlp",
+    "hp": {
+     "mode": "ce",
+     "depth": 2,
+     "input": 4096,
+     "standardize": true,
+     "layers": 1,
+     "width": 64,
+     "dropout": 0.3,
+     "weight_decay": 0.1,
+     "lr": 0.001,
+     "batch_size": 8,
+     "schedule": "cosine",
+     "warmup_epochs": 2,
+     "epochs": 12,
+     "alpha": 0.1,
+     "best_alphas": [
+      0.05,
+      0.1,
+      0.2
+     ],
+     "best_top1": true,
+     "log_val_loss": true,
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "save_last": true,
+     "input_dropout": 0.3,
+     "backbone": "qwen3_5_9b",
+     "arch": "mlp"
+    },
+    "best_epoch": 0,
+    "coverage": 1.0,
+    "size": 18.75,
+    "size_rel": 1.0,
+    "empty_rate": 0.0,
+    "top1": 0.25
+   },
+   {
+    "tag": "qwen3_5_9b_archtransformer",
+    "hp": {
+     "mode": "ce",
+     "depth": 2,
+     "input": 4096,
+     "standardize": true,
+     "layers": 1,
+     "width": 64,
+     "dropout": 0.3,
+     "weight_decay": 0.1,
+     "lr": 0.001,
+     "batch_size": 8,
+     "schedule": "cosine",
+     "warmup_epochs": 2,
+     "epochs": 12,
+     "alpha": 0.1,
+     "best_alphas": [
+      0.05,
+      0.1,
+      0.2
+     ],
+     "best_top1": true,
+     "log_val_loss": true,
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "save_last": true,
+     "input_dropout": 0.3,
+     "backbone": "qwen3_5_9b",
+     "arch": "transformer"
+    },
+    "best_epoch": 0,
+    "coverage": 1.0,
+    "size": 18.75,
+    "size_rel": 1.0,
+    "empty_rate": 0.0,
+    "top1": 0.3125
+   }
+  ]
+ }
+}

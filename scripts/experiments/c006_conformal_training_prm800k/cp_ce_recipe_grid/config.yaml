@@ -1,0 +1,71 @@
+# Campaign C006, cp_ce_recipe_grid: which cross-entropy recipe gives a training loss that falls and then flattens, and
+# a validation loss that falls steadily before overfitting sets in ([RESEARCHER], 2026-12-01). Cross-entropy from
+# scratch for 500 epochs on the PRM800K first-error traces, one seed, all training traces (train_cls + train_size).
+# Grid (72 runs): scorer (per-step MLP, 1-layer Transformer; width 64, internal dropout 0.3, standardised raw layer-24
+# activations) x peak learning rate (1e-3, 3e-4, 1e-4) x schedule (constant; step decay x0.1 after epochs 250 and 375;
+# cosine decay to zero; all with 2 warm-up epochs) x weight decay (0.1, 0.5) x input dropout (0, 0.3).
+# Pass: the training loss changes by less than 1% over the last 10% of epochs AND the validation loss falls for at
+# least 10 epochs before its minimum (report.py). Every run keeps its last epoch and its lowest-validation-loss epoch
+# (plus the highest-validation-top-1 epoch and the best epoch by validation set size at each alpha), no periodic weights.
+setup:
+  dataset: prm800k_first_error_10to60_v1
+  model: qwen3_5_9b_frozen_v2
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:                   # no `pca`: each trace takes the split recorded in the cache (test, cal, val, train_size, train_cls)
+      full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/emb
+      layers: [8, 16, 24, 32]
+  full_width: 4096                # this value of `input` means raw activations
+  stages:
+    ce: [ce]
+  arms:
+    ce:
+      fixed:
+        mode: ce
+        depth: 2                  # layer 24
+        input: 4096
+        standardize: true
+        layers: 1                 # Transformer layers (the MLP ignores it)
+        width: 64
+        dropout: 0.3
+        batch_size: 256
+        warmup_epochs: 2
+        lr_milestones: [250, 375] # read by the step schedule only (rate x0.1 after each); constant and cosine ignore it
+        lr_gamma: 0.1
+        epochs: 500
+        alpha: 0.1
+        best_alphas: [0.05, 0.1, 0.2]   # validation set size at each alpha in every history row; best epoch per alpha kept
+        best_val_loss: true       # the reported best: lowest validation cross-entropy, <tag>.best_val_loss.{npz,pt}
+        best_top1: true
+        log_val_loss: true
+        cls_splits: [train_cls, train_size]
+        size_splits: []
+        save_last: true
+      grid:
+        arch: [mlp, transformer]
+        lr: [0.001, 0.0003, 0.0001]
+        schedule: [constant, step, cosine]
+        weight_decay: [0.1, 0.5]
+        input_dropout: [0, 0.3]
+  scorer_labels: {mlp: "per-step MLP", transformer: "1-layer Transformer"}
+  pass_rule:
+    train_tol: 0.01               # relative change of the training loss over the last 10% of epochs below this
+    min_descent: 10               # epochs of validation-loss descent before its minimum, at least this
+  top_k: 5                        # recipes drawn in plots/top_recipes*.png
+  report_jobs: 8                  # CPU processes of the report (test evaluation of every checkpoint)
+  seeds: [0]
+  eval_splits: [val, cal, test]
+  smoke:                          # SMOKE=1: the smoke cache of cp_step_embeddings_prm800k, 12 runs of 12 epochs, batch 8
+    inputs:
+      qwen3_5_9b:
+        full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/emb
+    arms:
+      ce:
+        fixed: {batch_size: 8, lr_milestones: [6, 9]}
+        grid:                     # both scorers, all three schedules, both input-dropout values
+          lr: [0.001]
+          weight_decay: [0.1]
+    epochs: 12
+    pass_rule: {min_descent: 3}
+    report_jobs: 2

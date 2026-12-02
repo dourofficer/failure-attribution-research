@@ -1,0 +1,73 @@
+{
+ "qwen3_5_9b": {
+  "hp": {
+   "mode": "dpsm",
+   "cls_splits": [
+    "train_cls"
+   ],
+   "size_splits": [
+    "train_size"
+   ],
+   "gamma": 0.05,
+   "q0": 0.5,
+   "arch": "transformer",
+   "depth": 2,
+   "input": 128,
+   "width": 64,
+   "lr": 0.001,
+   "batch_size": 8,
+   "epochs": 2,
+   "weight_decay": 0.1,
+   "dropout": 0.3,
+   "size_space": "log",
+   "log_every": 2,
+   "size_form": "budget",
+   "budget_rho": 0.8,
+   "alpha": 0.1,
+   "tau": 0.25,
+   "backbone": "qwen3_5_9b",
+   "lam": 0.12
+  },
+  "tag": "qwen3_5_9b_lam0.12",
+  "n_runs": 1,
+  "table": [
+   {
+    "tag": "qwen3_5_9b_lam0.12",
+    "hp": {
+     "mode": "dpsm",
+     "cls_splits": [
+      "train_cls"
+     ],
+     "size_splits": [
+      "train_size"
+     ],
+     "gamma": 0.05,
+     "q0": 0.5,
+     "arch": "transformer",
+     "depth": 2,
+     "input": 128,
+     "width": 64,
+     "lr": 0.001,
+     "batch_size": 8,
+     "epochs": 2,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "size_space": "log",
+     "log_every": 2,
+     "size_form": "budget",
+     "budget_rho": 0.8,
+     "alpha": 0.1,
+     "tau": 0.25,
+     "backbone": "qwen3_5_9b",
+     "lam": 0.12
+    },
+    "best_epoch": 0,
+    "coverage": 1.0,
+    "size": 18.75,
+    "size_rel": 1.0,
+    "empty_rate": 0.0,
+    "top1": 0.0
+   }
+  ]
+ }
+}

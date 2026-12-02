@@ -1,0 +1,22 @@
+# PRM800K phase 2 failed traces, 10 to 60 steps, label = first step rated -1 by the human labeller.
+# A trace is the full pre-generated GPT-4 solution (see iter_prm800k in src/utils/normalize_lrm_traces.py).
+# Several traces per problem are kept; splits are by problem ([RESEARCHER], 2026-12-01).
+# Frozen once a run has used it.
+name: prm800k, failed traces with 10-60 steps, first-error label
+path: data/lrm_traces/normalized/prm800k/data.jsonl
+filter:
+  has_error: true
+  min_steps: 10
+  max_steps: 60
+  drop_empty_steps: true   # traces with a blank step cannot be mean-pooled
+exclude_prompts_of: data/lrm_traces/normalized/processbench/data.jsonl   # drop every problem whose prompt (whitespace-normalised) appears there
+label: first_error_step    # Y = {first_error_step}
+group_key: task_id         # splits are problem-disjoint
+one_trace_per_task: false  # every kept trace of a problem goes to that problem's split
+seed: 20261201
+splits:                    # problems per split, assigned in this order after a seeded shuffle
+  test: 1000
+  cal: 1000
+  val: 1000
+  train_size: 1200         # carries the set-size loss where a method needs separate data; merged with train_cls for cross-entropy
+  train_cls: rest          # every remaining problem

@@ -1,0 +1,4620 @@
+{
+ "qwen3_5_9b": {
+  "by_alpha": {
+   "0.05": {
+    "reference": {
+     "cross-entropy, all training data": {
+      "eval": {
+       "test": {
+        "q": {
+         "mean": Infinity,
+         "sd": NaN
+        },
+        "coverage_interval": [
+         1.0,
+         1.0
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.125,
+         "sd": 0.05103103630798288
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.16520833333333332,
+         "sd": 0.028487631331665486
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.09607843358162806,
+         "sd": 0.005778211271724615
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.16666666666666666,
+         "sd": 0.02946278254943948
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.1875,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.3125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.75,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 1.0,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 1.0,
+        "sd": 0.0
+       }
+      }
+     }
+    },
+    "arms": {
+     "dpsm_a005_rho60": {
+      "label": "budget penalty, target reduction 60%, learned threshold",
+      "alpha": 0.05,
+      "selected": {
+       "lam": 0.11
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": Infinity,
+         "sd": NaN
+        },
+        "coverage_interval": [
+         1.0,
+         1.0
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 1.0,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 1.0,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.0,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.595,
+        "q_exact": 0.9636539165173452,
+        "gap": -0.36865391651734525
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.11": 1.0
+       }
+      }
+     },
+     "dpsm_a005_rho70": {
+      "label": "budget penalty, target reduction 70%, learned threshold",
+      "alpha": 0.05,
+      "selected": {
+       "lam": 0.1
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": Infinity,
+         "sd": NaN
+        },
+        "coverage_interval": [
+         1.0,
+         1.0
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 1.0,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 1.0,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.0,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.595,
+        "q_exact": 0.9636539165173452,
+        "gap": -0.36865391651734525
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.1": 1.0
+       }
+      }
+     },
+     "dpsm_a005_rho80": {
+      "label": "budget penalty, target reduction 80%, learned threshold",
+      "alpha": 0.05,
+      "selected": {
+       "lam": 0.1
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": Infinity,
+         "sd": NaN
+        },
+        "coverage_interval": [
+         1.0,
+         1.0
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 1.0,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 1.0,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.0,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.595,
+        "q_exact": 0.9636539165173452,
+        "gap": -0.36865391651734525
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.1": 1.0
+       }
+      }
+     },
+     "inbatch_a005_rho60": {
+      "label": "budget penalty, target reduction 60%, in-batch quantile",
+      "alpha": 0.05,
+      "selected": {
+       "lam": 0.032
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": Infinity,
+         "sd": NaN
+        },
+        "coverage_interval": [
+         1.0,
+         1.0
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 1.0,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 1.0,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.0,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9702906608581543,
+        "q_exact": 0.9718664573248673,
+        "gap": -0.0015757964667130198
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.032": 1.0
+       }
+      }
+     },
+     "inbatch_a005_rho70": {
+      "label": "budget penalty, target reduction 70%, in-batch quantile",
+      "alpha": 0.05,
+      "selected": {
+       "lam": 0.03
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": Infinity,
+         "sd": NaN
+        },
+        "coverage_interval": [
+         1.0,
+         1.0
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 1.0,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 1.0,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.0,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9702911823987961,
+        "q_exact": 0.971896342157562,
+        "gap": -0.0016051597587659616
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.03": 1.0
+       }
+      }
+     },
+     "inbatch_a005_rho80": {
+      "label": "budget penalty, target reduction 80%, in-batch quantile",
+      "alpha": 0.05,
+      "selected": {
+       "lam": 0.03
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": Infinity,
+         "sd": NaN
+        },
+        "coverage_interval": [
+         1.0,
+         1.0
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 1.0,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 1.0,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.0,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9702911823987961,
+        "q_exact": 0.971896342157562,
+        "gap": -0.0016051597587659616
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.03": 1.0
+       }
+      }
+     }
+    }
+   },
+   "0.1": {
+    "reference": {
+     "cross-entropy, all training data": {
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9761338698088987,
+         "sd": 0.00887785865203464
+        },
+        "coverage_interval": [
+         0.7940927857921775,
+         0.9984188882772341
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.9375,
+         "sd": 0.08838834764831845
+        },
+        "size": {
+         "mean": 15.041666666666666,
+         "sd": 2.2069571183469385
+        },
+        "size_rel": {
+         "mean": 0.8759687720117286,
+         "sd": 0.1272089192724289
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.4375,
+         "sd": 0.31868871959954903
+        },
+        "top1": {
+         "mean": 0.125,
+         "sd": 0.05103103630798288
+        },
+        "coverage_by_len_tercile": [
+         0.8888888888888888,
+         1.0,
+         0.9333333333333332
+        ],
+        "size_rel_by_len_tercile": [
+         0.9027777777777778,
+         0.8705882352941177,
+         0.8491785018100808
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         0.9333333333333332,
+         0.8666666666666667
+        ],
+        "size_rel_by_pos_tercile": [
+         0.8980633432710317,
+         0.8833761282290696,
+         0.8420479302832243
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.16520833333333332,
+         "sd": 0.028487631331665486
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.09607843358162806,
+         "sd": 0.005778211271724615
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.9791666666666666,
+         "sd": 0.02946278254943948
+        },
+        "size": {
+         "mean": 12.395833333333334,
+         "sd": 0.9952142427080155
+        },
+        "size_rel": {
+         "mean": 0.9452859640359641,
+         "sd": 0.06470915167871336
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.6458333333333334,
+         "sd": 0.33978138396458524
+        },
+        "top1": {
+         "mean": 0.16666666666666666,
+         "sd": 0.02946278254943948
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         0.9166666666666666
+        ],
+        "size_rel_by_len_tercile": [
+         0.9631313131313132,
+         0.9542124542124543,
+         0.9051282051282051
+        ],
+        "coverage_by_pos_tercile": [
+         0.9444444444444445,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.9501831501831502,
+         0.9265268065268065,
+         0.9581684981684981
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.1875,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.3125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.75,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6611050684181805,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.8135887754343651,
+        "sd": 0.0
+       }
+      }
+     }
+    },
+    "arms": {
+     "dpsm_a01_rho60": {
+      "label": "budget penalty, target reduction 60%, learned threshold",
+      "alpha": 0.1,
+      "selected": {
+       "lam": 0.15
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9870945235358617,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.7940927857921773,
+         0.9984188882772341
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.70511674386838,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.9312988453291411,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.12403122798827138,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.5900000000000001,
+        "q_exact": 0.9606017492203296,
+        "gap": -0.3706017492203295
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.15": 1.0
+       }
+      }
+     },
+     "dpsm_a01_rho70": {
+      "label": "budget penalty, target reduction 70%, learned threshold",
+      "alpha": 0.1,
+      "selected": {
+       "lam": 0.13
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9870945235358617,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.7940927857921773,
+         0.9984188882772341
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.70511674386838,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.9312988453291411,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.12403122798827138,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.5900000000000001,
+        "q_exact": 0.9606017492203296,
+        "gap": -0.3706017492203295
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.13": 1.0
+       }
+      }
+     },
+     "dpsm_a01_rho80": {
+      "label": "budget penalty, target reduction 80%, learned threshold",
+      "alpha": 0.1,
+      "selected": {
+       "lam": 0.12
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9870945235358617,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.7940927857921773,
+         0.9984188882772341
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.25,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.70511674386838,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.9312988453291411,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.12403122798827138,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.5900000000000001,
+        "q_exact": 0.9606017492203296,
+        "gap": -0.3706017492203295
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.12": 1.0
+       }
+      }
+     },
+     "inbatch_a01_rho60": {
+      "label": "budget penalty, target reduction 60%, in-batch quantile",
+      "alpha": 0.1,
+      "selected": {
+       "lam": 0.034
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9842157026472075,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.7940927857921773,
+         0.9984188882772341
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.125,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9965277777777778,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.9375,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.9888888888888889
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         0.9888888888888889,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9975961538461539,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.9375,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.9903846153846154
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         0.9923076923076923,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6924083905413506,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.8998070180422546,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.12055900576604917,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9702857583761215,
+        "q_exact": 0.9694377632202552,
+        "gap": 0.0008479951558663101
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.034": 1.0
+       }
+      }
+     },
+     "inbatch_a01_rho70": {
+      "label": "budget penalty, target reduction 70%, in-batch quantile",
+      "alpha": 0.1,
+      "selected": {
+       "lam": 0.03
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9842256459502102,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.7940927857921773,
+         0.9984188882772341
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.125,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9965277777777778,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.9375,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.9888888888888889
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         0.9888888888888889,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9975961538461539,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.9375,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.9903846153846154
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         0.9923076923076923,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6924406286533886,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.8998802483425667,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.12055900576604917,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9702911823987961,
+        "q_exact": 0.9694830522969478,
+        "gap": 0.0008081301018483256
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.03": 1.0
+       }
+      }
+     },
+     "inbatch_a01_rho80": {
+      "label": "budget penalty, target reduction 80%, in-batch quantile",
+      "alpha": 0.1,
+      "selected": {
+       "lam": 0.029
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.98422809059293,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.7940927857921773,
+         0.9984188882772341
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 17.125,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9965277777777778,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.9375,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.9888888888888889
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         0.9888888888888889,
+         1.0
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.239375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9399781829250081,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 13.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9975961538461539,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.9375,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.9903846153846154
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         1.0,
+         0.9923076923076923,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6924485927205631,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.8999028891251898,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.12055900576604917,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9702951014041901,
+        "q_exact": 0.9694861271732795,
+        "gap": 0.0008089742309105308
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.029": 1.0
+       }
+      }
+     }
+    }
+   },
+   "0.2": {
+    "reference": {
+     "cross-entropy, all training data": {
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9664025423738641,
+         "sd": 0.013734611353632365
+        },
+        "coverage_interval": [
+         0.6165237631507365,
+         0.9595262660940541
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.8541666666666666,
+         "sd": 0.11785113019775792
+        },
+        "size": {
+         "mean": 13.3125,
+         "sd": 3.477606935810889
+        },
+        "size_rel": {
+         "mean": 0.7766141635747866,
+         "sd": 0.20105021345117483
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.22916666666666666,
+         "sd": 0.17921510973005472
+        },
+        "top1": {
+         "mean": 0.125,
+         "sd": 0.05103103630798288
+        },
+        "coverage_by_len_tercile": [
+         0.8888888888888888,
+         0.8000000000000002,
+         0.8666666666666667
+        ],
+        "size_rel_by_len_tercile": [
+         0.8159722222222222,
+         0.7686274509803921,
+         0.7373712057922583
+        ],
+        "coverage_by_pos_tercile": [
+         0.888888888888889,
+         0.9333333333333332,
+         0.7333333333333334
+        ],
+        "size_rel_by_pos_tercile": [
+         0.7726906795856744,
+         0.7981325863678806,
+         0.7598039215686274
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 0.8931250000000001,
+         "sd": 0.002841287853538708
+        },
+        "size": {
+         "mean": 9.97875,
+         "sd": 0.8178102112756153
+        },
+        "size_rel": {
+         "mean": 0.7921233141858143,
+         "sd": 0.04665308265622853
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.19125,
+         "sd": 0.02883592233077809
+        },
+        "top1": {
+         "mean": 0.16520833333333332,
+         "sd": 0.028487631331665486
+        },
+        "coverage_sd": {
+         "mean": 0.14326917881501025,
+         "sd": 0.006986572359840735
+        },
+        "size_sd": {
+         "mean": 1.574146151918942,
+         "sd": 0.5713077438930096
+        },
+        "size_rel_sd": {
+         "mean": 0.11764762871626512,
+         "sd": 0.036837011677618145
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.1594562431878842,
+         "sd": 0.035780119131621206
+        },
+        "top1_sd": {
+         "mean": 0.09607843358162806,
+         "sd": 0.005778211271724615
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.9583333333333334,
+         "sd": 0.05892556509887896
+        },
+        "size": {
+         "mean": 11.375,
+         "sd": 2.089781687162561
+        },
+        "size_rel": {
+         "mean": 0.8787805944055944,
+         "sd": 0.14004700695187927
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.4791666666666667,
+         "sd": 0.38301617314271325
+        },
+        "top1": {
+         "mean": 0.16666666666666666,
+         "sd": 0.02946278254943948
+        },
+        "coverage_by_len_tercile": [
+         0.9444444444444445,
+         1.0,
+         0.9166666666666666
+        ],
+        "size_rel_by_len_tercile": [
+         0.9308080808080809,
+         0.8856837606837608,
+         0.7903846153846154
+        ],
+        "coverage_by_pos_tercile": [
+         0.9444444444444445,
+         0.9333333333333332,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.879029304029304,
+         0.855944055944056,
+         0.9013186813186813
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.1875,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.3125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.75,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6380604279979833,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.746074285936464,
+        "sd": 0.0
+       }
+      }
+     }
+    },
+    "arms": {
+     "dpsm_a02_rho60": {
+      "label": "budget penalty, target reduction 60%, learned threshold",
+      "alpha": 0.2,
+      "selected": {
+       "lam": 1.2
+      },
+      "sweep_epoch": 1,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9665047536100955,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.6165237631507365,
+         0.9595262660940541
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.8125,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 14.875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8690199764116173,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         0.8,
+         0.6
+        ],
+        "size_rel_by_len_tercile": [
+         0.9166666666666666,
+         0.8705882352941176,
+         0.8102756892230575
+        ],
+        "coverage_by_pos_tercile": [
+         0.8333333333333334,
+         0.6,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.8655114092420595,
+         0.8365312791783379,
+         0.9057189542483659
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 0.896875,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 11.14375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8814842137029637,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.448125,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.15177980555726114,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9095629101387105,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.07603280549665467,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.1997175740264236,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 12.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.95,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.75,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         0.9833333333333334,
+         1.0,
+         0.8250000000000001
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.9666666666666668,
+         0.8800000000000001,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6164071293847135,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.701602193664606,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.09240581283683069,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 1,
+        "q_train": 0.6600000000000001,
+        "q_exact": 0.9460690082366536,
+        "gap": -0.2860690082366535
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "1.2": 0.6683308849088647
+       }
+      }
+     },
+     "dpsm_a02_rho70": {
+      "label": "budget penalty, target reduction 70%, learned threshold",
+      "alpha": 0.2,
+      "selected": {
+       "lam": 0.34
+      },
+      "sweep_epoch": 1,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9665047536100955,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.6165237631507365,
+         0.9595262660940541
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.8125,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 14.875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8690199764116173,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         0.8,
+         0.6
+        ],
+        "size_rel_by_len_tercile": [
+         0.9166666666666666,
+         0.8705882352941176,
+         0.8102756892230575
+        ],
+        "coverage_by_pos_tercile": [
+         0.8333333333333334,
+         0.6,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.8655114092420595,
+         0.8365312791783379,
+         0.9057189542483659
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 0.896875,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 11.14375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8814842137029637,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.448125,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.15177980555726114,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9095629101387105,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.07603280549665467,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.1997175740264236,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 12.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.95,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.75,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         0.9833333333333334,
+         1.0,
+         0.8250000000000001
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.9666666666666668,
+         0.8800000000000001,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6164071293847135,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.701602193664606,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.09240581283683069,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 1,
+        "q_train": 0.6600000000000001,
+        "q_exact": 0.9460690082366536,
+        "gap": -0.2860690082366535
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.34": 0.6683308849088647
+       }
+      }
+     },
+     "dpsm_a02_rho80": {
+      "label": "budget penalty, target reduction 80%, learned threshold",
+      "alpha": 0.2,
+      "selected": {
+       "lam": 0.22
+      },
+      "sweep_epoch": 1,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9665047536100955,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.6165237631507365,
+         0.9595262660940541
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.8125,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 14.875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8690199764116173,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         0.8,
+         0.6
+        ],
+        "size_rel_by_len_tercile": [
+         0.9166666666666666,
+         0.8705882352941176,
+         0.8102756892230575
+        ],
+        "coverage_by_pos_tercile": [
+         0.8333333333333334,
+         0.6,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.8655114092420595,
+         0.8365312791783379,
+         0.9057189542483659
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 0.896875,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 11.14375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8814842137029637,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.448125,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.15177980555726114,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9095629101387105,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.07603280549665467,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.1997175740264236,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 12.1875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.95,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.75,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         0.9833333333333334,
+         1.0,
+         0.8250000000000001
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.9666666666666668,
+         0.8800000000000001,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0625,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5625,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6164071293847135,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.701602193664606,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.09240581283683069,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 1,
+        "q_train": 0.6600000000000001,
+        "q_exact": 0.9460690082366536,
+        "gap": -0.2860690082366535
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.22": 0.6683308849088647
+       }
+      }
+     },
+     "inbatch_a02_rho60": {
+      "label": "budget penalty, target reduction 60%, in-batch quantile",
+      "alpha": 0.2,
+      "selected": {
+       "lam": 0.13
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9672573354364497,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.6165237631507365,
+         0.9595262660940541
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.875,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 15.0625,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8787213898717382,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.1875,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         0.8,
+         0.8
+        ],
+        "size_rel_by_len_tercile": [
+         0.9375,
+         0.8470588235294116,
+         0.8398496240601503
+        ],
+        "coverage_by_pos_tercile": [
+         0.8333333333333334,
+         0.8,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.8674069774108473,
+         0.8555788982259571,
+         0.9154411764705882
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 0.91,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 11.4675,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9043988095238096,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.54625,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.1474576210305863,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9613012014972206,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0736550802753318,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.19697318980003345,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 12.4375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9669871794871795,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.875,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.867948717948718
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.9888888888888889,
+         0.9076923076923077,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6192995767258942,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.7077563343541835,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.10210722629695157,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9704542607069016,
+        "q_exact": 0.9640192657869397,
+        "gap": 0.006434994919961801
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.13": 0.7866155677397937
+       }
+      }
+     },
+     "inbatch_a02_rho70": {
+      "label": "budget penalty, target reduction 70%, in-batch quantile",
+      "alpha": 0.2,
+      "selected": {
+       "lam": 0.048
+      },
+      "sweep_epoch": 0,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9671646217038159,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.6165237631507365,
+         0.9595262660940541
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.875,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 15.0625,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8787213898717382,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.1875,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         0.8,
+         0.8
+        ],
+        "size_rel_by_len_tercile": [
+         0.9375,
+         0.8470588235294116,
+         0.8398496240601503
+        ],
+        "coverage_by_pos_tercile": [
+         0.8333333333333334,
+         0.8,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.8674069774108473,
+         0.8555788982259571,
+         0.9154411764705882
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 0.91125,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 11.4825,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9054743693806195,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.5425,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.14229700453628671,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.9480275576163385,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.0725107844431162,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.20056171120131583,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 12.4375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9669871794871795,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.875,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.867948717948718
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.9888888888888889,
+         0.9076923076923077,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.25,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.6187642119207459,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.7060545291794257,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.10210722629695157,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 0,
+        "q_train": 0.9702865332365036,
+        "q_exact": 0.9637983090869768,
+        "gap": 0.006488224149526767
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.048": 0.7899773101640362
+       }
+      }
+     },
+     "inbatch_a02_rho80": {
+      "label": "budget penalty, target reduction 80%, in-batch quantile",
+      "alpha": 0.2,
+      "selected": {
+       "lam": 0.037
+      },
+      "sweep_epoch": 1,
+      "n_runs": 1,
+      "eval": {
+       "test": {
+        "q": {
+         "mean": 0.9673264436513869,
+         "sd": 0.0
+        },
+        "coverage_interval": [
+         0.6165237631507365,
+         0.9595262660940541
+        ],
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 0.875,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 14.875,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8683047232050716,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.125,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         0.8,
+         0.8
+        ],
+        "size_rel_by_len_tercile": [
+         0.9375,
+         0.8470588235294116,
+         0.8065162907268171
+        ],
+        "coverage_by_pos_tercile": [
+         0.8333333333333334,
+         0.8,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.8674069774108473,
+         0.8555788982259571,
+         0.8821078431372549
+        ]
+       },
+       "external_recal": {
+        "coverage": {
+         "mean": 0.91125,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 11.340625,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.8961982496669998,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.533125,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0725,
+         "sd": 0.0
+        },
+        "coverage_sd": {
+         "mean": 0.14229700453628671,
+         "sd": 0.0
+        },
+        "size_sd": {
+         "mean": 0.979790913600958,
+         "sd": 0.0
+        },
+        "size_rel_sd": {
+         "mean": 0.07717932154470677,
+         "sd": 0.0
+        },
+        "empty_rate_sd": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate_sd": {
+         "mean": 0.21120099283620805,
+         "sd": 0.0
+        },
+        "top1_sd": {
+         "mean": 0.061694813396265334,
+         "sd": 0.0
+        },
+        "n_cal": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_test": {
+         "mean": 8.0,
+         "sd": 0.0
+        },
+        "n_splits": {
+         "mean": 200.0,
+         "sd": 0.0
+        }
+       },
+       "external_zero_shot": {
+        "n": {
+         "mean": 16.0,
+         "sd": 0.0
+        },
+        "coverage": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "size": {
+         "mean": 12.4375,
+         "sd": 0.0
+        },
+        "size_rel": {
+         "mean": 0.9669871794871795,
+         "sd": 0.0
+        },
+        "empty_rate": {
+         "mean": 0.0,
+         "sd": 0.0
+        },
+        "full_rate": {
+         "mean": 0.875,
+         "sd": 0.0
+        },
+        "top1": {
+         "mean": 0.0625,
+         "sd": 0.0
+        },
+        "coverage_by_len_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_len_tercile": [
+         1.0,
+         1.0,
+         0.867948717948718
+        ],
+        "coverage_by_pos_tercile": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "size_rel_by_pos_tercile": [
+         0.9888888888888889,
+         0.9076923076923077,
+         1.0
+        ]
+       }
+      },
+      "probe": {
+       "top1": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "top3": {
+        "mean": 0.125,
+        "sd": 0.0
+       },
+       "top5": {
+        "mean": 0.3125,
+        "sd": 0.0
+       },
+       "top8": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "soft_old": {
+        "mean": 0.61895505060994,
+        "sd": 0.0
+       },
+       "soft_log": {
+        "mean": 0.7049396569653887,
+        "sd": 0.0
+       }
+      },
+      "diff_size_rel": 0.09169055963028494,
+      "threshold": [
+       {
+        "seed": 0,
+        "best_epoch": 1,
+        "q_train": 0.9527092278003693,
+        "q_exact": 0.958706154223365,
+        "gap": -0.005996926422995763
+       }
+      ],
+      "sensitivity": {
+       "lam": {
+        "0.037": 0.7922108979771518
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

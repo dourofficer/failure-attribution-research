@@ -1,0 +1,363 @@
+% Conformal training on PRM800K first-error traces: ConfTr and DPSM against cross-entropy (campaign C006).
+% Build: ./build.sh   (make_assets.py writes generated/ and figures/ first; pdflatex twice; output report.pdf)
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm,top=1.6cm,bottom=1.8cm,footskip=0.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{times}  % Times text; mathptmx needs the rsfs font, which this TeX install lacks
+\renewcommand{\ttdefault}{cmtt}  % the Courier of `times` is not installed here
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{11pt plus 2pt minus 1pt}{4pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{8pt plus 2pt minus 1pt}{3pt}{\normalsize\bfseries}}
+\makeatother
+
+\newcommand{\Lcls}{L_{\mathrm{cls}}}
+\newcommand{\Lsize}{L_{\mathrm{size}}}
+\newcommand{\Lprob}{L^{\mathrm{prob}}_{\mathrm{size}}}
+\newcommand{\Llog}{L^{\log}_{\mathrm{size}}}
+\newcommand{\qhat}{\hat q}
+\newcommand{\pit}{\pi_{\theta}}
+% An algorithm box without the algorithm package (not installed here). \AL{n}{indent level}{text} is one numbered line.
+\newenvironment{algobox}[1]{\par\vspace{4pt}\begin{minipage}{\textwidth}\small\hrule height 0.8pt\vspace{3pt}\textbf{#1}\vspace{3pt}\hrule\vspace{4pt}}
+  {\vspace{4pt}\hrule height 0.8pt\end{minipage}\par\vspace{4pt}}
+\newcommand{\AL}[3]{\makebox[1.8em][r]{\footnotesize #1:}\hspace{0.6em}\hspace{#2\dimexpr 1.4em\relax}#3\par\vspace{1.5pt}}
+\newcommand{\AIN}[2]{\textbf{#1}\hspace{0.5em}#2\par\vspace{1.5pt}}
+\newcommand{\cmt}[1]{\hfill{\footnotesize\itshape #1}}
+
+\begin{document}
+{\LARGE\bfseries Nguyen Thanh Do - Conformal Training}\\[3pt]
+{\small 1 December 2026}
+
+\section{Problem Formulation}
+A failed reasoning trace is a sequence of steps $x=(s_1,\dots,s_T)$ with one label $y\in\{1,\dots,T\}$, the step of its first error. A scorer with parameters $\theta$ gives one logit per step, and $\pit(x)_t$, written $\pi_t$, is the softmax over the $T$ steps of the trace. The conformal score of step $t$ is $1-\pi_t$. Split conformal prediction \cite{vovk2005} returns the step set
+\[
+C(x)=\{\,t:\ \pi_t(x)\ge 1-\qhat\,\},\qquad \qhat=\text{the }\lceil(1-\alpha)(m+1)\rceil\text{-th smallest of }\{1-\pi_{y_i}(x_i)\}_{i=1}^{m}\text{ on }m\text{ calibration traces},
+\]
+so that $\Pr[\,y\in C(x)\,]\ge 1-\alpha$ for a new trace exchangeable with the calibration traces, whatever the scorer. Coverage therefore comes from calibration, while the size of the set depends on the scorer. We measure the \emph{relative set size}, the mean of $|C(x)|/T$ over test traces; lower is better at the same coverage.
+
+\textbf{Research question.} Does training the scorer with a set-size loss give smaller calibrated sets than training it with cross-entropy alone?
+
+\section{Method}
+Cross-entropy training uses the classification loss $\Lcls(\theta;B)=\frac{1}{|B|}\sum_{i\in B}-\log\pi_{y_i}(x_i)$ on a batch $B$ of traces. Conformal training adds a second loss that measures the size of the prediction set.
+
+\textbf{Soft set size.} For a threshold $q$, step $t$ is in the set when $\pi_t\ge1-q$, so the relative set size of a trace is
+\[
+\frac{|C(x)|}{T}=\frac{1}{T}\sum_{t=1}^{T}\mathbf{1}\big[\pi_t\ge1-q\big].
+\]
+The indicator is a step function of $\pi_t$: its gradient is zero everywhere except at the threshold, so the set size cannot be minimised by gradient descent. The soft set size replaces the indicator with a sigmoid $\sigma(z)=1/(1+e^{-z})$ of the margin between $\pi_t$ and the cut $1-q$, divided by a temperature $\tau>0$. The margin is measured either on probabilities or on log-probabilities:
+\[
+m^{\mathrm{prob}}_t=\sigma\!\Big(\frac{\pi_t-(1-q)}{\tau}\Big),\qquad
+m^{\log}_t=\sigma\!\Big(\frac{\log\pi_t-\log(1-q)}{\tau}\Big).
+\]
+The soft membership $m_t\in(0,1)$ is at least $1/2$ exactly when step $t$ is in the set, close to 1 for a step far above the cut and close to 0 for a step far below it. The temperature sets how sharp the transition is: as $\tau\to0$, $m_t$ tends to the indicator, and a larger $\tau$ gives a smoother function whose gradient reaches steps further from the cut. The set-size loss is the mean soft relative set size of a batch:
+\[
+\Lsize(\theta,q;B)=\frac{1}{|B|}\sum_{j\in B}\frac{1}{T_j}\sum_{t=1}^{T_j}m_t .
+\]
+Minimising it lowers $\pi_t$ for steps near or above the cut, which removes steps from the set.
+
+\subsection{ConfTr}
+ConfTr \cite{stutz2022} simulates split conformal prediction inside every batch. The batch is cut into a calibration half and a prediction half. The threshold is computed on the calibration half, and the losses are taken on the prediction half.
+
+\textbf{Differentiable quantile.} Let $s_{(1)}\le\dots\le s_{(n)}$ be the sorted true-step scores $1-\pit(x_i)_{y_i}$ of the $n$ traces of the calibration half. The threshold is their empirical quantile at level $(1-\alpha)(1+1/n)$, computed by linear interpolation between the two sorted scores next to that level:
+\[
+q(\theta)=(1-w)\,s_{(k)}+w\,s_{(k+1)},\qquad w\in[0,1).
+\]
+So $q$ is a weighted sum of two scores, and each score is a differentiable function of $\theta$. The gradient of the set-size loss therefore reaches $\theta$ both through the probabilities of the prediction half and through the threshold.
+
+\begin{algobox}{Algorithm 1\quad ConfTr (in-batch quantile)}
+\AIN{Input:}{training set $D$; initial parameters $\theta_0$; miscoverage $\alpha$; weight $\lambda$; temperature $\tau$; learning rate $\eta$; number of epochs $E$}
+\AL{1}{0}{$\theta\leftarrow\theta_0$}
+\AL{2}{0}{\textbf{for} epoch $e=1,\dots,E$ \textbf{do}}
+\AL{3}{1}{\textbf{for} each batch $B$ of a shuffled pass over $D$ \textbf{do}}
+\AL{4}{2}{cut $B$ into two halves $B_{\mathrm{cal}}$ and $B_{\mathrm{pred}}$}
+\AL{5}{2}{$q(\theta)\leftarrow\mathrm{Quantile}_{(1-\alpha)(1+1/|B_{\mathrm{cal}}|)}\big\{1-\pit(x_i)_{y_i}\big\}_{i\in B_{\mathrm{cal}}}$\cmt{interpolated quantile, differentiable in $\theta$}}
+\AL{6}{2}{$L(\theta)\leftarrow\Lcls(\theta;B_{\mathrm{pred}})+\lambda\,\Lsize\big(\theta,q(\theta);B_{\mathrm{pred}}\big)$}
+\AL{7}{2}{$\theta\leftarrow\theta-\eta\,\nabla_\theta L(\theta)$\cmt{the gradient includes $\partial q/\partial\theta$}}
+\AL{8}{1}{\textbf{end for}}
+\AL{9}{1}{evaluate $\theta$ on the validation split and store it as $\theta^{(e)}$}
+\AL{10}{0}{\textbf{end for}}
+\AL{11}{0}{\textbf{return} $\theta^{(e^\star)}$, with $e^\star$ the epoch of lowest validation set-size loss}
+\end{algobox}
+
+\subsection{DPSM}
+DPSM \cite{shi2025} writes conformal training as a bilevel problem. The upper level minimises the training objective at the threshold $q^\star(\theta)$, and the lower level defines that threshold as the minimiser of the pinball loss $\rho_{1-\alpha}$, whose minimiser is the $(1-\alpha)$ quantile of the true-step scores:
+\[
+\min_\theta\ \Lcls(\theta)+\lambda\,\Lsize\big(\theta,q^\star(\theta)\big)\qquad\text{s.t.}\qquad q^\star(\theta)=\arg\min_q\ \mathbb{E}\big[\rho_{1-\alpha}\big(1-\pit(x)_y,\;q\big)\big],
+\]
+with $\rho_{1-\alpha}(s,q)=(1-\alpha)\max(s-q,0)+\alpha\max(q-s,0)$. The threshold is a learned variable. Each training step makes one gradient step on $\theta$ with $q$ held constant, and one gradient step on $q$ for the pinball loss, whose gradient on a batch is $\alpha$ minus the share of true-step scores at or above $q$.
+
+\begin{algobox}{Algorithm 2\quad DPSM (learned threshold)}
+\AIN{Input:}{training set $D$; initial parameters $\theta_0$; miscoverage $\alpha$; weight $\lambda$; temperature $\tau$; learning rates $\eta$ (scorer) and $\gamma$ (threshold); number of epochs $E$}
+\AL{1}{0}{$\theta\leftarrow\theta_0$;\quad $q\leftarrow$ the $(1-\alpha)$ quantile of $\big\{1-\pi_{\theta_0}(x_i)_{y_i}\big\}_{i\in D}$}
+\AL{2}{0}{\textbf{for} epoch $e=1,\dots,E$ \textbf{do}}
+\AL{3}{1}{\textbf{for} each batch $B$ of a shuffled pass over $D$ \textbf{do}}
+\AL{4}{2}{cut $B$ into two halves $B_1$ and $B_2$}
+\AL{5}{2}{$L(\theta)\leftarrow\Lcls(\theta;B)+\lambda\,\Lsize(\theta,q;B_2)$\cmt{$q$ is a constant here}}
+\AL{6}{2}{$g\leftarrow\alpha-\frac{1}{|B_1|}\sum_{i\in B_1}\mathbf{1}\big[\,1-\pit(x_i)_{y_i}\ge q\,\big]$\cmt{gradient of the pinball loss in $q$}}
+\AL{7}{2}{$\theta\leftarrow\theta-\eta\,\nabla_\theta L(\theta)$}
+\AL{8}{2}{$q\leftarrow\mathrm{clip}_{[0,1]}\big(q-\gamma\,g\big)$}
+\AL{9}{1}{\textbf{end for}}
+\AL{10}{1}{evaluate $\theta$ on the validation split and store it as $\theta^{(e)}$}
+\AL{11}{0}{\textbf{end for}}
+\AL{12}{0}{\textbf{return} $\theta^{(e^\star)}$, with $e^\star$ the epoch of lowest validation set-size loss}
+\end{algobox}
+
+\section{Experimental Setup}
+\subsection{Dataset}
+We use PRM800K \cite{lightman2023}, which contains step-by-step solution traces of math problems. Human labellers rate the steps, and a rating of $-1$ marks an incorrect step; the label $y$ of a trace is its first step rated $-1$. We keep traces with 10 to 60 steps. A problem can have several traces, so the data is split by problem: all traces of a problem fall in the same split (Table~\ref{tab:splits}). Figure~\ref{fig:example} shows one test trace.
+
+\begin{figure}[H]
+\centering
+\fbox{\begin{minipage}{0.93\textwidth}\small
+\textbf{Problem.} Evaluate $\log_4 32$.\par\vspace{3pt}
+\begin{tabular}{@{}r@{\hspace{0.8em}}p{0.62\textwidth}@{\hspace{1em}}l@{}}
+1 & What's the first step? & \\
+2 & We need to rewrite the problem as an equation. & \\
+3 & How can we do that? & \\
+4 & Well we know that $\log_b(x)=y$ can be rewritten as $x=b^y$. & \\
+5 & And that means we can rewrite $\log_4(32)=y$ as $32=4^y$. & \\
+6 & Now how do we solve for $y$? & \\
+\textbf{7} & \textbf{We can write $32$ as $4^3$.} & $\longleftarrow$ \textbf{$y=7$: first step rated $-1$} \\
+8 & So we know $4^3=4^y$. & \\
+9 & That means $y=3$. & \\
+10 & So $\log_4(32)=3$. & \\
+\end{tabular}
+\end{minipage}}
+\caption{A test trace with $T=10$ steps. Step 7 is the first error ($4^3=64$, not 32); the trace answers 3 and the reference answer is $5/2$. The method should return a small set of steps that contains step 7.}
+\label{fig:example}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Training & Validation & Calibration & Test & Total \\
+\midrule
+Problems & 5{,}042 & 1{,}000 & 1{,}000 & 1{,}000 & 8{,}042 \\
+Traces & 26{,}152 & 4{,}981 & 5{,}327 & 5{,}356 & 41{,}816 \\
+\bottomrule
+\end{tabular}
+\caption{Splits, disjoint by problem. Training fits the scorer, validation selects the epoch and the hyperparameters, calibration gives $\qhat$, and test gives the reported numbers.}
+\label{tab:splits}
+\end{table}
+
+\subsection{Pipeline}
+The pipeline has two parts. \textbf{(1) Frozen embeddings.} A frozen language model reads the problem and all steps of a trace in one pass, and its hidden states are pooled over the tokens of each step, which gives one embedding $h_t$ per step. The language model is never trained, so the embeddings are computed once and stored. \textbf{(2) Trained scorer.} A small scorer maps the embeddings $(h_1,\dots,h_T)$ to the step probabilities $(\pi_1,\dots,\pi_T)$. Only the scorer is trained, with the losses of Section~2. Split conformal prediction then turns the probabilities into the step set $C(x)$.
+\[
+x=(s_1,\dots,s_T)\ \xrightarrow{\ \text{frozen language model}\ }\ (h_1,\dots,h_T)\ \xrightarrow{\ \text{trained scorer}\ }\ (\pi_1,\dots,\pi_T)\ \xrightarrow{\ \text{calibration: }\qhat\ }\ C(x)
+\]
+
+\subsection{Compared methods}
+We compare five ways of training the scorer (Table~\ref{tab:methods}): cross-entropy alone, and each of the two conformal training methods with each of the two set-size losses. Every method is run with two scorer architectures, an MLP and a Transformer, and at $\alpha\in\{0.05,\,0.1,\,0.2\}$. All methods share the embeddings, the data splits and the final calibration; they differ only in the loss that trains the scorer.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Method & Training loss & Threshold $q$ during training & Reported in \\
+\midrule
+CE (baseline) & $\Lcls$ & none & Sections 4.1--4.3 \\
+ConfTr with $\Lprob$ & $\Lcls+\lambda\,\Lprob$ & in-batch quantile, differentiated (Algorithm 1) & Section 4.2 \\
+ConfTr with $\Llog$ & $\Lcls+\lambda\,\Llog$ & in-batch quantile, differentiated (Algorithm 1) & Section 4.2 \\
+DPSM with $\Lprob$ & $\Lcls+\lambda\,\Lprob$ & learned by pinball-loss steps (Algorithm 2) & Section 4.3 \\
+DPSM with $\Llog$ & $\Lcls+\lambda\,\Llog$ & learned by pinball-loss steps (Algorithm 2) & Section 4.3 \\
+\bottomrule
+\end{tabular}
+\caption{Compared methods. Each row is trained with the MLP scorer and with the Transformer scorer.}
+\label{tab:methods}
+\end{table}
+
+\subsection{Implementation details}
+\textbf{Two training stages.} We follow the convention of the original works \cite{stutz2022,shi2025}, which first train a model with cross-entropy and then fine-tune it with the conformal training loss. Training is therefore divided into two stages. In the \emph{cross-entropy stage} the scorer is trained from scratch with $\Lcls$; its selected epoch is the CE baseline. In the \emph{set-size minimization stage} the scorer starts from that CE checkpoint ($\theta_0$ in Algorithms 1 and 2) and is trained with $\Lcls+\lambda\,\Lsize$. Tables~\ref{tab:cegrid} and~\ref{tab:sizegrid} list the settings of the two stages. The update $\theta\leftarrow\theta-\eta\,\nabla_\theta L$ of the algorithms is carried out by AdamW.
+
+\textbf{Embeddings and scorers.} Table~\ref{tab:models} gives the models. The MLP scores each step from its own embedding only; the Transformer lets a step attend to the whole trace.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lp{0.74\textwidth}@{}}
+\toprule
+Component & Setting \\
+\midrule
+Language model & Qwen3.5-9B, frozen, text decoder only, bf16 \\
+Input text & \texttt{Problem: \dots} followed by \texttt{Step $k$: \dots} for every step, one pass per trace \\
+Step embedding $h_t$ & hidden states of layer 24 of 32, mean over the tokens of the step, 4{,}096 dimensions \\
+MLP scorer & linear projection $4096\to64$ with LayerNorm; 2 hidden layers of width 64 (GELU); linear head; applied to each step separately; 270{,}720 parameters \\
+Transformer scorer & the same projection; 1 pre-norm encoder layer of width 64 (4 heads, feed-forward width 256, rotary position encoding over the step index); linear head; 312{,}512 parameters \\
+\bottomrule
+\end{tabular}
+\caption{Embedding model and scorers.}
+\label{tab:models}
+\end{table}
+
+\textbf{Cross-entropy stage.} The hyperparameters of this stage were searched in a grid of 72 runs (Table~\ref{tab:cegrid}), each trained from scratch for 500 epochs.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+Hyperparameter & Values (\textbf{selected}) \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Searched: $2\times3\times3\times2\times2=72$ runs}} \\
+Scorer & MLP, Transformer (both are kept) \\
+Peak learning rate $\eta$ & $10^{-3}$,\; $3\cdot10^{-4}$,\; \textbf{\boldmath$10^{-4}$} \\
+Learning-rate schedule & constant;\; \textbf{step decay, \boldmath$\times0.1$ after epochs 250 and 375};\; cosine decay to zero \\
+Weight decay & \textbf{0.1},\; 0.5 \\
+Dropout on the inputs & 0,\; \textbf{0.3} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Fixed}} \\
+Initial parameters & random \\
+Loss & $\Lcls$ \\
+Epochs & 500 \\
+Optimiser & AdamW \\
+Batch size & 256 \\
+Warm-up & 2 epochs, linear \\
+Dropout in the scorer & 0.3 \\
+Training data & all 26{,}152 training traces \\
+Selected epoch & lowest validation cross-entropy \\
+Seed & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-entropy stage: the grid of hyperparameters and the fixed settings. The selected recipe is in bold and is the same for both scorers.}
+\label{tab:cegrid}
+\end{table}
+
+\emph{Selected hyperparameters.} Peak learning rate $10^{-4}$, step decay ($\times0.1$ after epochs 250 and 375), weight decay 0.1 and input dropout 0.3, for both scorers. Among the 72 runs, this setting has the lowest validation cross-entropy for the MLP, within 0.012 of the lowest for the Transformer, and the most stable training loss at the end of training. The selected epoch is 14 for the MLP and 17 for the Transformer.
+
+\textbf{Set-size minimization stage.} Every method of Table~\ref{tab:methods} is searched in the grid of Table~\ref{tab:sizegrid}: 576 runs, each starting from the selected epoch of the cross-entropy stage and trained for 300 epochs. The other training settings are those selected for the cross-entropy stage.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+Hyperparameter & Values \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Searched: $2\times2\times2\times3\times8\times3=576$ runs}} \\
+Scorer & MLP, Transformer \\
+Method & ConfTr (Algorithm 1), DPSM (Algorithm 2) \\
+Set-size loss & $\Lprob$, $\Llog$ \\
+Temperature $\tau$ & 0.1, 0.5, 1 \\
+Weight $\lambda$ & 0.1, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2 \\
+Miscoverage $\alpha$ (training and evaluation) & 0.05, 0.1, 0.2 \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Fixed}} \\
+Initial parameters & the selected epoch of the cross-entropy stage \\
+Loss & $\Lcls+\lambda\,\Lsize$ \\
+Epochs & 300 \\
+Optimiser & AdamW, fresh state \\
+Batch size & 256 (two halves of 128) \\
+Peak learning rate $\eta$ & $10^{-4}$ \\
+Warm-up & 2 epochs, linear \\
+Learning-rate schedule & $\times0.1$ after epochs 150 and 225 \\
+Weight decay & 0.1 \\
+Dropout & 0.3 on the inputs, 0.3 in the scorer \\
+Training data & all 26{,}152 training traces \\
+Threshold (DPSM only) & $\gamma=0.05$; initial $q$ as in Algorithm 2, line 1 \\
+Seed & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Set-size minimization stage: the grid of hyperparameters and the fixed settings.}
+\label{tab:sizegrid}
+\end{table}
+
+\emph{Set-size loss weight and temperature.} The reported runs are selected on the validation split, in two steps.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{Epoch.} Within each run, we keep the epoch with the lowest validation set-size loss, measured with the run's own $\Lsize$.
+\item \emph{Weight $\lambda$ and temperature $\tau$.} For each scorer, method, set-size loss and $\alpha$, there are $8\times3=24$ runs, one per pair $(\lambda,\tau)$. We keep the run whose selected epoch has the lowest calibrated relative set size on validation.
+\end{enumerate}
+This gives $2\times2\times2\times3=24$ reported runs. Table~\ref{tab:selected} lists their $\lambda$ and $\tau$, and Section 4 reports their test results.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Scorer & Method & Loss & $\alpha=0.05$ & $\alpha=0.1$ & $\alpha=0.2$ \\
+\midrule
+\input{generated/table_selected.tex}
+\end{tabular}
+\caption{Selected weight $\lambda$ and temperature $\tau$ of the 24 reported set-size runs.}
+\label{tab:selected}
+\end{table}
+
+\textbf{Evaluation.} For every selected model, $\qhat$ is computed on the calibration split, and the relative set size and the coverage are reported on the test split, at $\alpha\in\{0.05,\,0.1,\,0.2\}$ (target coverage 0.95, 0.90, 0.80). We also report the top-$k$ accuracy on the test split for $k=1$, 3 and 5: the share of test traces whose first-error step is among the $k$ steps of highest $\pi_t$. It does not depend on $\alpha$ or on calibration.
+
+\section{Results}
+\newcommand{\restable}[1]{%
+  \small
+  \begin{tabular}{@{}lllcccccccc@{}}
+  \toprule
+   & & & \multicolumn{3}{c}{Selected} & \multicolumn{5}{c}{Test} \\
+  \cmidrule(lr){4-6}\cmidrule(l){7-11}
+  Scorer & $\alpha$ & Loss & $\lambda$ & $\tau$ & epoch & Set size & Coverage & Top-1 & Top-3 & Top-5 \\
+  \midrule
+  \input{generated/table_#1.tex}
+  \end{tabular}}
+\newcommand{\dynfig}[1]{%
+  \includegraphics[width=\textwidth]{figures/#1_mlp.pdf}\\[-1pt]
+  {\small (a) MLP scorer}\\[5pt]
+  \includegraphics[width=\textwidth]{figures/#1_transformer.pdf}\\[-1pt]
+  {\small (b) Transformer scorer}}
+
+\subsection{Cross-entropy stage}
+Figure~\ref{fig:ce} shows the cross-entropy stage of both scorers. The CE baseline is the epoch of lowest validation cross-entropy: epoch 14 for the MLP and epoch 17 for the Transformer. Its test results are the CE rows of Tables~\ref{tab:conftr} and~\ref{tab:dpsm}.
+
+\begin{figure}[H]
+\centering
+\dynfig{ce}
+\caption{Cross-entropy stage, 500 epochs, linear axes, one point per epoch. The dashed line is the selected epoch.}
+\label{fig:ce}
+\end{figure}
+
+\subsection{ConfTr}
+\begin{table}[H]
+\centering
+\restable{conftr}
+\caption{ConfTr: selected weight $\lambda$, temperature $\tau$ and epoch of every run, and its test relative set size, coverage and top-1, top-3 and top-5 accuracy. The CE rows are the same checkpoint at every $\alpha$. \textbf{Bold}: smallest set of the scorer at that $\alpha$. \underline{Underlined}: smallest set of the table at that $\alpha$.}
+\label{tab:conftr}
+\end{table}
+
+The smallest sets at every $\alpha$ come from the Transformer with CE $+\,\Llog$: 0.519, 0.378 and 0.241 at $\alpha=0.05$, 0.1 and 0.2, against 0.523, 0.381 and 0.245 for CE. For the MLP, the best row is CE $+\,\Llog$ at $\alpha=0.05$ and 0.2 (0.536 and 0.249) and CE $+\,\Lprob$ at $\alpha=0.1$ (0.392). Top-1, top-3 and top-5 accuracy of the set-size runs are within 0.009 of CE (MLP: 0.439, 0.715, 0.842; Transformer: 0.439, 0.721, 0.846), except for the Transformer with CE $+\,\Lprob$ at $\alpha=0.05$, whose selected epoch is 244 (0.410, 0.681, 0.810).
+
+\begin{figure}[H]
+\centering
+\dynfig{dyn_conftr}
+\caption{ConfTr, set-size minimization stage at $\alpha=0.1$, for the runs of Table~\ref{tab:conftr}. Linear axes, one point per epoch. Rings mark the selected epoch. ``CE (continued)'' is the CE checkpoint trained for the same 300 epochs with $\Lcls$ alone.}
+\label{fig:conftr}
+\end{figure}
+
+\subsection{DPSM}
+\begin{table}[H]
+\centering
+\restable{dpsm}
+\caption{DPSM: selected weight $\lambda$, temperature $\tau$ and epoch of every run, and its test relative set size, coverage and top-1, top-3 and top-5 accuracy. Layout and marks as in Table~\ref{tab:conftr}.}
+\label{tab:dpsm}
+\end{table}
+
+The smallest sets at $\alpha=0.05$ and 0.1 come from the Transformer with CE $+\,\Llog$: 0.515 and 0.374, against 0.523 and 0.381 for CE. At $\alpha=0.2$ the three Transformer rows are equal at 0.245. For the MLP, the best row is CE $+\,\Llog$ at $\alpha=0.05$ and 0.1 (0.535 and 0.391) and CE at $\alpha=0.2$ (0.250). Top-1, top-3 and top-5 accuracy of the set-size runs are within 0.006 of CE, except for the MLP with CE $+\,\Lprob$ at $\alpha=0.05$, whose selected epoch is 296 (0.392, 0.671, 0.805).
+
+\begin{figure}[H]
+\centering
+\dynfig{dyn_dpsm}
+\caption{DPSM, set-size minimization stage at $\alpha=0.1$, for the runs of Table~\ref{tab:dpsm}. Layout and marks as in Figure~\ref{fig:conftr}.}
+\label{fig:dpsm}
+\end{figure}
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\small
+\bibitem{vovk2005} V.~Vovk, A.~Gammerman, G.~Shafer. \emph{Algorithmic Learning in a Random World}. Springer, 2005.
+\bibitem{stutz2022} D.~Stutz, K.~Dvijotham, A.~T.~Cemgil, A.~Doucet. Learning Optimal Conformal Classifiers. ICLR, 2022.
+\bibitem{shi2025} Y.~Shi et al. Direct Prediction Set Minimization via Bilevel Conformal Classifier Training. ICML, 2025.
+\bibitem{lightman2023} H.~Lightman, V.~Kosaraju, Y.~Burda, et al. Let's Verify Step by Step. arXiv:2305.20050, 2023.
+\end{thebibliography}
+\end{document}

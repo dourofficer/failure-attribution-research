@@ -1,0 +1,258 @@
+{
+ "hp": {
+  "mode": "size_fixed",
+  "cls_splits": [
+   "train_cls"
+  ],
+  "size_splits": [
+   "train_size"
+  ],
+  "arch": "transformer",
+  "depth": 2,
+  "input": 128,
+  "width": 64,
+  "lr": 0.001,
+  "batch_size": 256,
+  "epochs": 20,
+  "weight_decay": 0.1,
+  "dropout": 0.3,
+  "size_space": "log",
+  "log_every": 25,
+  "q_fix": 0.8,
+  "alpha": 0.1,
+  "tau": 1,
+  "backbone": "qwen3_5_9b",
+  "lam": 0.1
+ },
+ "seed": 0,
+ "best_epoch": 9,
+ "best_val": {
+  "coverage": 0.901,
+  "size": 8.368,
+  "size_rel": 0.45749490013623395,
+  "empty_rate": 0.0,
+  "top1": 0.36
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "cls": 2.4718946367502213,
+   "size": 0.182412245310843,
+   "q": 0.8,
+   "val_coverage": 0.9,
+   "val_size": 9.8,
+   "val_size_rel": 0.5384727369132336,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.306
+  },
+  {
+   "epoch": 1,
+   "cls": 2.2033890411257744,
+   "size": 0.16581589728593826,
+   "q": 0.8,
+   "val_coverage": 0.896,
+   "val_size": 9.109,
+   "val_size_rel": 0.500716844017695,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.32799999999999996
+  },
+  {
+   "epoch": 2,
+   "cls": 2.1407460123300552,
+   "size": 0.16250227950513363,
+   "q": 0.8,
+   "val_coverage": 0.902,
+   "val_size": 9.567,
+   "val_size_rel": 0.5248107453278271,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.335
+  },
+  {
+   "epoch": 3,
+   "cls": 2.1122072376310825,
+   "size": 0.15961099788546562,
+   "q": 0.8,
+   "val_coverage": 0.902,
+   "val_size": 9.303,
+   "val_size_rel": 0.5101630385685569,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.348
+  },
+  {
+   "epoch": 4,
+   "cls": 2.067592356353998,
+   "size": 0.15839243587106466,
+   "q": 0.8,
+   "val_coverage": 0.899,
+   "val_size": 8.885000000000002,
+   "val_size_rel": 0.48801607064896896,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.348
+  },
+  {
+   "epoch": 5,
+   "cls": 2.022532306611538,
+   "size": 0.1553690587170422,
+   "q": 0.8,
+   "val_coverage": 0.9,
+   "val_size": 8.847999999999999,
+   "val_size_rel": 0.4854188510487456,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.33999999999999997
+  },
+  {
+   "epoch": 6,
+   "cls": 1.9927702955901623,
+   "size": 0.1532541629858315,
+   "q": 0.8,
+   "val_coverage": 0.898,
+   "val_size": 8.708,
+   "val_size_rel": 0.4767333679955723,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.36
+  },
+  {
+   "epoch": 7,
+   "cls": 1.9537213519215584,
+   "size": 0.15247081499546766,
+   "q": 0.8,
+   "val_coverage": 0.897,
+   "val_size": 8.629,
+   "val_size_rel": 0.4720675898969334,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.362
+  },
+  {
+   "epoch": 8,
+   "cls": 1.9248886182904243,
+   "size": 0.1496970420703292,
+   "q": 0.8,
+   "val_coverage": 0.901,
+   "val_size": 8.612,
+   "val_size_rel": 0.47081410639965904,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.353
+  },
+  {
+   "epoch": 9,
+   "cls": 1.8930209688842297,
+   "size": 0.14851752063259482,
+   "q": 0.8,
+   "val_coverage": 0.901,
+   "val_size": 8.368,
+   "val_size_rel": 0.45749490013623395,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.36
+  },
+  {
+   "epoch": 10,
+   "cls": 1.866690743714571,
+   "size": 0.14746705209836364,
+   "q": 0.8,
+   "val_coverage": 0.9,
+   "val_size": 8.543,
+   "val_size_rel": 0.4665744795527976,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.362
+  },
+  {
+   "epoch": 11,
+   "cls": 1.8352799266576767,
+   "size": 0.1452569360844791,
+   "q": 0.8,
+   "val_coverage": 0.901,
+   "val_size": 8.539000000000001,
+   "val_size_rel": 0.46548070503111366,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.37
+  },
+  {
+   "epoch": 12,
+   "cls": 1.8115098774433136,
+   "size": 0.14336897805333138,
+   "q": 0.8,
+   "val_coverage": 0.902,
+   "val_size": 8.707999999999998,
+   "val_size_rel": 0.47439377579439035,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.367
+  },
+  {
+   "epoch": 13,
+   "cls": 1.807323146611452,
+   "size": 0.1439597108401358,
+   "q": 0.8,
+   "val_coverage": 0.902,
+   "val_size": 8.697,
+   "val_size_rel": 0.4733465461153262,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.362
+  },
+  {
+   "epoch": 14,
+   "cls": 1.7842337861657143,
+   "size": 0.14292394975200295,
+   "q": 0.8,
+   "val_coverage": 0.904,
+   "val_size": 8.911,
+   "val_size_rel": 0.484638105401841,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.359
+  },
+  {
+   "epoch": 15,
+   "cls": 1.7622194029390812,
+   "size": 0.1417613890953362,
+   "q": 0.8,
+   "val_coverage": 0.9,
+   "val_size": 8.722999999999999,
+   "val_size_rel": 0.47441594219489347,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.359
+  },
+  {
+   "epoch": 16,
+   "cls": 1.7601131685078144,
+   "size": 0.14049733569845557,
+   "q": 0.8,
+   "val_coverage": 0.904,
+   "val_size": 8.827000000000002,
+   "val_size_rel": 0.48003924921372026,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.361
+  },
+  {
+   "epoch": 17,
+   "cls": 1.7597304172813892,
+   "size": 0.1405067527666688,
+   "q": 0.8,
+   "val_coverage": 0.9,
+   "val_size": 8.742,
+   "val_size_rel": 0.47548378153615134,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.359
+  },
+  {
+   "epoch": 18,
+   "cls": 1.7467756532132626,
+   "size": 0.14115208433941007,
+   "q": 0.8,
+   "val_coverage": 0.902,
+   "val_size": 8.825,
+   "val_size_rel": 0.4798689715857838,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.362
+  },
+  {
+   "epoch": 19,
+   "cls": 1.7471545562148094,
+   "size": 0.14087855303660035,
+   "q": 0.8,
+   "val_coverage": 0.902,
+   "val_size": 8.821,
+   "val_size_rel": 0.4796949258719784,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.362
+  }
+ ]
+}

@@ -36,6 +36,7 @@ ALL_DATASETS = (
     "versaprm",
     "actprm",
     "genprm",
+    "prm800k",
 )
 
 _BOXED_JUDGE_RE = re.compile(r"\\boxed\{(Yes|No)\}")
@@ -384,6 +385,86 @@ def iter_genprm(orig_dir: Path, skipped: Counter) -> Iterator[dict[str, Any]]:
             )
 
 
+def _prm800k_chosen(step: dict[str, Any]) -> tuple[str | None, int | None]:
+    """Text and rating of the completion the labeller continued from; a human-written step counts as good."""
+    comps, ch = step.get("completions") or [], step.get("chosen_completion")
+    if ch is not None and ch < len(comps):
+        return str(comps[ch]["text"]), comps[ch].get("rating")
+    if step.get("human_completion"):
+        hc = step["human_completion"]
+        return str(hc["text"] if isinstance(hc, dict) else hc), 1
+    return None, None
+
+
+def iter_prm800k(orig_dir: Path, skipped: Counter) -> Iterator[dict[str, Any]]:
+    """PRM800K phase 2 (human ratings +1 / 0 / -1 on GPT-4 solutions to MATH problems).
+
+    A trace is the full pre-generated solution. Labellers stop at the first -1, so a failed trace is kept when the
+    labelled path follows the pre-generated steps up to that step and the pre-generated step there is rated -1:
+    labels are 1 before it (ratings +1 and 0 both count as good), 0 at it, null after. A trace rated to the end with
+    no -1 is kept as a correct trace (its labelled path, all 1). Quality-control and screening rows, rows the
+    labeller gave up on, and repeats of the same (problem, steps) are dropped. Phase 1 has no pre-generated
+    solution and is not read.
+    """
+    seen: set[str] = set()
+    for split in ("train", "test"):
+        path = orig_dir / "prm800k" / "prm800k" / "data" / f"phase2_{split}.jsonl"
+        with path.open("r", encoding="utf-8") as f:
+            for i, line in enumerate(f):
+                row = json.loads(line)
+                if row.get("is_quality_control_question") or row.get("is_initial_screening_question"):
+                    skipped["quality_control_or_screening"] += 1
+                    continue
+                q, lab = row["question"], row["label"]
+                rated, reason = lab.get("steps") or [], lab.get("finish_reason")
+                pre = [str(s) for s in (q.get("pre_generated_steps") or [])]
+                if reason == "found_error":
+                    k = len(rated) - 1
+                    prefix = [_prm800k_chosen(s)[0] for s in rated[:k]]
+                    bad = [str(c["text"]) for c in rated[k].get("completions") or [] if c.get("rating") == -1] if rated else []
+                    if not rated or len(pre) <= k or prefix != pre[:k] or pre[k] not in bad:
+                        skipped["error_not_on_pre_generated_path"] += 1
+                        continue
+                    steps, step_labels = pre, [1] * k + [0] + [None] * (len(pre) - k - 1)
+                elif reason == "solution":
+                    chosen = [_prm800k_chosen(s) for s in rated]
+                    if not chosen or any(t is None or r == -1 for t, r in chosen):
+                        skipped["solution_with_unrated_or_bad_step"] += 1
+                        continue
+                    steps, step_labels = [t for t, _ in chosen], [1] * len(chosen)
+                else:
+                    skipped[f"finish_{reason}"] += 1
+                    continue
+                if any(not s.strip() for s in steps):
+                    skipped["blank_step"] += 1
+                    continue
+                prompt = str(q["problem"])
+                key = hashlib.sha256(json.dumps([prompt, steps]).encode("utf-8")).hexdigest()
+                if key in seen:
+                    skipped["repeat_of_same_solution"] += 1
+                    continue
+                seen.add(key)
+                yield build_record(
+                    record_id=f"prm800k:{split}:{i}",
+                    dataset="prm800k",
+                    subset="math",
+                    split=split,
+                    task_id=stable_task_id("prm800k", prompt),
+                    prompt=prompt,
+                    steps=steps,
+                    step_labels=step_labels,
+                    label_granularity="first_error_only",
+                    metadata={
+                        "phase": 2,
+                        "generation": row.get("generation"),
+                        "finish_reason": reason,
+                        "gold_answer": q.get("ground_truth_answer"),
+                        "pre_generated_answer": q.get("pre_generated_answer"),
+                        "pre_generated_verifier_score": q.get("pre_generated_verifier_score"),
+                    },
+                )
+
+
 ITERATORS = {
     "grace": iter_grace,
     "processbench": iter_processbench,
@@ -392,6 +473,7 @@ ITERATORS = {
     "versaprm": iter_versaprm,
     "actprm": iter_actprm,
     "genprm": iter_genprm,
+    "prm800k": iter_prm800k,
 }
 
 

@@ -1,0 +1,62 @@
+# Campaign C005, cp_cosine_decay: does cosine decay of the learning rate over 500 epochs make cross-entropy training
+# stable ([RESEARCHER], 2026-12-01)? Cross-entropy from scratch for 500 epochs, per-step MLP and 1-layer Transformer,
+# with the settings of cp_ce_converged except the schedule: 2 warm-up epochs, then cosine decay from 1e-3 to zero.
+# Per-scorer regularisation as in cp_ce_converged: MLP input dropout 0.3 (weight decay 0.1); Transformer weight decay
+# 0.5 + input dropout 0.3. Weights every 50 epochs. Pass: the training loss changes by less than 1% over the last 10%
+# of epochs and validation top-1 does not drift at the end.
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: qwen3_5_9b_frozen_v1
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_5_9b_L{layer}.npz   # the split of each trace
+      full: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+      layers: [8, 16, 24, 32]
+  full_width: 4096                # this value of `input` means raw activations, no PCA
+  stages:
+    ce: [ce_mlp, ce_transformer]
+  arms:
+    ce_mlp:
+      fixed: &ce
+        input_dropout: 0.3        # per-step MLP; the Transformer and the linear probe set their own below
+        mode: ce
+        arch: mlp
+        depth: 2                  # layer 24
+        input: 4096
+        standardize: true
+        width: 64
+        dropout: 0.3
+        weight_decay: 0.1
+        lr: 0.001
+        batch_size: 256
+        schedule: cosine
+        warmup_epochs: 2
+        epochs: 500               # per-step MLP; the Transformer and the linear probe set their own below
+        save_every: 50            # weights after every 50th epoch, <tag>.ep<NNNN>.pt
+        alpha: 0.1                # the default selection (best.json, <tag>.npz)
+        best_alphas: [0.05, 0.1, 0.2]   # secondary: best by validation set size at each alpha, <tag>.best_a<alpha>.{npz,pt}
+        best_val_loss: true       # the reported best: lowest validation cross-entropy, <tag>.best_val_loss.{npz,pt}
+        best_top1: true           # secondary: highest validation top-1, <tag>.best_top1.{npz,pt}
+        log_val_loss: true        # mean validation classification loss per epoch
+        cls_splits: [train_cls, train_size]   # all 10,000 training traces
+        size_splits: []
+        save_last: true
+        log_every: 1              # the training loss of every optimiser step
+        log_grads: false          # loss values only, no gradient norms
+    ce_transformer:
+      fixed: {<<: *ce, arch: transformer, layers: 1, weight_decay: 0.5, input_dropout: 0.3, epochs: 500}
+  labels:
+    ce_mlp: "per-step MLP"
+    ce_transformer: "1-layer Transformer"
+  seeds: [0]
+  eval_splits: [val, cal, test, external]
+  smoke:                          # SMOKE=1: the 96 smoke traces of C003 (16 per split), batch 8, 12 epochs
+    inputs:
+      qwen3_5_9b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_5_9b_L{layer}.npz
+    arms:
+      ce_mlp: &sm {fixed: {batch_size: 8}}
+      ce_transformer: *sm
+    epochs: 12

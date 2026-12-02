@@ -1,0 +1,116 @@
+# Campaign C005, cp_regularisation: which regularisation keeps cross-entropy training stable once the per-step MLP and
+# the 1-layer Transformer have memorised the training traces. Cross-entropy from scratch for 200 epochs with the
+# settings of cp_ce_converged, one arm per strategy (10), each for both scorers (grid over arch): 20 runs.
+# Strategies: the current settings (weight decay 0.1, constant learning rate); weight decay 0.5 and 1.0; input dropout
+# 0.3 and 0.5; input noise 0.3; weight decay 0.5 + input dropout 0.3; cosine decay to zero of the current settings;
+# input dropout 0.3 + cosine; weight decay 0.5 + input dropout 0.3 + cosine. Input dropout and noise act during
+# training only, on the standardised inputs (src/utils/cp_scorer.Standardized). Every run keeps the epoch of highest
+# validation top-1, the best epoch by validation set size at each alpha, the last epoch, and the validation loss.
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: qwen3_5_9b_frozen_v1
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_5_9b_L{layer}.npz   # the split of each trace
+      full: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+      layers: [8, 16, 24, 32]
+  full_width: 4096                # this value of `input` means raw activations, no PCA
+  stages:
+    ce: [reference, wd0.5, wd1.0, indrop0.3, indrop0.5, noise0.3, wd0.5_indrop0.3, cosine, indrop0.3_cosine, wd0.5_indrop0.3_cosine]
+  arms:
+    reference:
+      fixed: &ce
+        mode: ce
+        depth: 2                  # layer 24
+        input: 4096
+        standardize: true
+        layers: 1                 # Transformer layers (the MLP ignores it)
+        width: 64
+        dropout: 0.3
+        weight_decay: 0.1
+        lr: 0.001
+        batch_size: 256
+        schedule: constant
+        warmup_epochs: 2
+        epochs: 200
+        alpha: 0.1                # the default selection (best.json, <tag>.npz)
+        best_alphas: [0.05, 0.1, 0.2]
+        best_top1: true
+        log_val_loss: true
+        cls_splits: [train_cls, train_size]   # all 10,000 training traces
+        size_splits: []
+        save_last: true
+      grid: &scorers
+        arch: [mlp, transformer]
+    wd0.5:
+      fixed: {<<: *ce, weight_decay: 0.5}
+      grid: *scorers
+    wd1.0:
+      fixed: {<<: *ce, weight_decay: 1.0}
+      grid: *scorers
+    indrop0.3:
+      fixed: {<<: *ce, input_dropout: 0.3}
+      grid: *scorers
+    indrop0.5:
+      fixed: {<<: *ce, input_dropout: 0.5}
+      grid: *scorers
+    noise0.3:
+      fixed: {<<: *ce, input_noise: 0.3}
+      grid: *scorers
+    wd0.5_indrop0.3:
+      fixed: {<<: *ce, weight_decay: 0.5, input_dropout: 0.3}
+      grid: *scorers
+    cosine:
+      fixed: {<<: *ce, schedule: cosine}   # 2 warm-up epochs, then cosine decay to zero
+      grid: *scorers
+    indrop0.3_cosine:
+      fixed: {<<: *ce, schedule: cosine, input_dropout: 0.3}
+      grid: *scorers
+    wd0.5_indrop0.3_cosine:
+      fixed: {<<: *ce, schedule: cosine, weight_decay: 0.5, input_dropout: 0.3}
+      grid: *scorers
+  labels:
+    reference: "current: weight decay 0.1, constant rate"
+    wd0.5: "weight decay 0.5"
+    wd1.0: "weight decay 1.0"
+    indrop0.3: "input dropout 0.3"
+    indrop0.5: "input dropout 0.5"
+    noise0.3: "input noise 0.3"
+    wd0.5_indrop0.3: "weight decay 0.5 + input dropout 0.3"
+    cosine: "cosine decay"
+    indrop0.3_cosine: "input dropout 0.3 + cosine decay"
+    wd0.5_indrop0.3_cosine: "weight decay 0.5 + input dropout 0.3 + cosine decay"
+  scorer_labels: {mlp: "per-step MLP", transformer: "1-layer Transformer"}
+  styles:                         # arm: [colour, dashed]; one colour per regulariser, dashed = cosine decay
+    reference: ["#191919", false]
+    wd0.5: ["#0072B2", false]
+    wd1.0: ["#56B4E9", false]
+    indrop0.3: ["#009E73", false]
+    indrop0.5: ["#8fd18f", false]
+    noise0.3: ["#CC79A7", false]
+    wd0.5_indrop0.3: ["#D55E00", false]
+    cosine: ["#191919", true]
+    indrop0.3_cosine: ["#009E73", true]
+    wd0.5_indrop0.3_cosine: ["#D55E00", true]
+  window: 50                      # the last epochs over which stability is measured
+  seeds: [0]
+  eval_splits: [val, cal, test, external]
+  smoke:                          # SMOKE=1: the 96 smoke traces of C003 (16 per split), batch 8, 12 epochs, window 5
+    inputs:
+      qwen3_5_9b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_5_9b_L{layer}.npz
+    arms:
+      reference: &sm {fixed: {batch_size: 8}}
+      wd0.5: *sm
+      wd1.0: *sm
+      indrop0.3: *sm
+      indrop0.5: *sm
+      noise0.3: *sm
+      wd0.5_indrop0.3: *sm
+      cosine: *sm
+      indrop0.3_cosine: *sm
+      wd0.5_indrop0.3_cosine: *sm
+    epochs: 12
+    window: 5

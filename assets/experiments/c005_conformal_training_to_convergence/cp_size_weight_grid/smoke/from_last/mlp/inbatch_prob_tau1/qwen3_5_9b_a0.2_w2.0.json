@@ -1,0 +1,291 @@
+{
+ "hp": {
+  "mode": "inbatch",
+  "depth": 2,
+  "input": 4096,
+  "standardize": true,
+  "width": 64,
+  "dropout": 0.3,
+  "weight_decay": 0.1,
+  "lr": 0.001,
+  "batch_size": 8,
+  "schedule": "constant",
+  "warmup_epochs": 2,
+  "epochs": 12,
+  "cls_splits": [
+   "train_cls",
+   "train_size"
+  ],
+  "size_splits": [],
+  "save_last": true,
+  "best_val_loss": true,
+  "arch": "mlp",
+  "input_dropout": 0.5,
+  "alpha": 0.2,
+  "best_alphas": [
+   0.2
+  ],
+  "backbone": "qwen3_5_9b",
+  "start": "last",
+  "scorer": "mlp",
+  "init_from": "assets/experiments/c005_conformal_training_to_convergence/cp_ce_converged/smoke/ce_mlp/sweep/qwen3_5_9b.last.pt",
+  "epoch_exact_q": true,
+  "size_space": "prob",
+  "tau": 1.0,
+  "lam": 2.0,
+  "method": "inbatch",
+  "loss": "prob_tau1",
+  "val_soft": [
+   {
+    "name": "prob_tau1",
+    "size_space": "prob",
+    "tau": 1.0
+   }
+  ]
+ },
+ "seed": 0,
+ "best_epoch": 5,
+ "best_val": {
+  "coverage": 0.875,
+  "size": 9.4375,
+  "size_rel": 0.5034540300600672,
+  "empty_rate": 0.0,
+  "top1": 0.3125
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "cls": 0.01296447985805571,
+   "size": 0.3273288160562515,
+   "q": 0.20522639155387878,
+   "val_coverage": 0.9375,
+   "val_size": 15.6875,
+   "val_size_rel": 0.8509345603119791,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.125,
+   "q_exact_d1": 0.008473570108736351,
+   "val_loss": 3.4035615429453974,
+   "val_soft_size_prob_tau1": 0.5130227238729073,
+   "val_size_rel_a0.2": 0.8509345603119791,
+   "val_coverage_a0.2": 0.9375
+  },
+  {
+   "epoch": 1,
+   "cls": 0.023511595791205764,
+   "size": 0.28942932188510895,
+   "q": 0.035835251212120056,
+   "val_coverage": 0.875,
+   "val_size": 13.125,
+   "val_size_rel": 0.7181638195932895,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.25,
+   "q_exact_d1": 0.007317500834369351,
+   "val_loss": 3.042908288068472,
+   "val_soft_size_prob_tau1": 0.5123946328500933,
+   "val_size_rel_a0.2": 0.7181638195932895,
+   "val_coverage_a0.2": 0.875
+  },
+  {
+   "epoch": 2,
+   "cls": 0.00971554301213473,
+   "size": 0.2892071083188057,
+   "q": 0.03394727408885956,
+   "val_coverage": 0.875,
+   "val_size": 11.5625,
+   "val_size_rel": 0.6366286161056864,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.3125,
+   "q_exact_d1": 0.005261117455509368,
+   "val_loss": 2.84413030819758,
+   "val_soft_size_prob_tau1": 0.5116859512937839,
+   "val_size_rel_a0.2": 0.6366286161056864,
+   "val_coverage_a0.2": 0.875
+  },
+  {
+   "epoch": 3,
+   "cls": 0.02405650792934466,
+   "size": 0.290967732667923,
+   "q": 0.042854487895965576,
+   "val_coverage": 0.875,
+   "val_size": 10.0,
+   "val_size_rel": 0.536814651636633,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.3125,
+   "q_exact_d1": 0.001929292984857845,
+   "val_loss": 2.5915810486273165,
+   "val_soft_size_prob_tau1": 0.5107306235055118,
+   "val_size_rel_a0.2": 0.536814651636633,
+   "val_coverage_a0.2": 0.875
+  },
+  {
+   "epoch": 4,
+   "cls": 0.013304702020832337,
+   "size": 0.2853349447250366,
+   "q": 0.015585213899612427,
+   "val_coverage": 0.875,
+   "val_size": 9.875,
+   "val_size_rel": 0.5278130044190416,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.3125,
+   "q_exact_d1": 0.0012293198886752954,
+   "val_loss": 2.514233135975495,
+   "val_soft_size_prob_tau1": 0.5112591791816861,
+   "val_size_rel_a0.2": 0.5278130044190416,
+   "val_coverage_a0.2": 0.875
+  },
+  {
+   "epoch": 5,
+   "cls": 0.0013178185326978564,
+   "size": 0.28448856621980667,
+   "q": 0.011091619729995728,
+   "val_coverage": 0.875,
+   "val_size": 9.4375,
+   "val_size_rel": 0.5034540300600672,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.3125,
+   "q_exact_d1": 0.0012005519421249167,
+   "val_loss": 2.547905501164432,
+   "val_soft_size_prob_tau1": 0.5116117164378743,
+   "val_size_rel_a0.2": 0.5034540300600672,
+   "val_coverage_a0.2": 0.875
+  },
+  {
+   "epoch": 6,
+   "cls": 0.0030252079650381347,
+   "size": 0.28281353414058685,
+   "q": 0.0034843385219573975,
+   "val_coverage": 0.8125,
+   "val_size": 10.4375,
+   "val_size_rel": 0.5526847496758487,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.375,
+   "q_exact_d1": 0.0015655681206401264,
+   "val_loss": 2.6236583325018437,
+   "val_soft_size_prob_tau1": 0.5121855240694106,
+   "val_size_rel_a0.2": 0.5526847496758487,
+   "val_coverage_a0.2": 0.8125
+  },
+  {
+   "epoch": 7,
+   "cls": 0.0013023450442233298,
+   "size": 0.2840084806084633,
+   "q": 0.007441118359565735,
+   "val_coverage": 0.9375,
+   "val_size": 11.375,
+   "val_size_rel": 0.5975236332724723,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.375,
+   "q_exact_d1": 0.00098521589631555,
+   "val_loss": 2.5822717980355963,
+   "val_soft_size_prob_tau1": 0.5124677756469025,
+   "val_size_rel_a0.2": 0.5975236332724723,
+   "val_coverage_a0.2": 0.9375
+  },
+  {
+   "epoch": 8,
+   "cls": 0.00035573611421568785,
+   "size": 0.28489214181900024,
+   "q": 0.013559713959693909,
+   "val_coverage": 0.875,
+   "val_size": 10.8125,
+   "val_size_rel": 0.5563709365325078,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.375,
+   "q_exact_d1": 0.000984039959618377,
+   "val_loss": 2.573895279765166,
+   "val_soft_size_prob_tau1": 0.5122108426877617,
+   "val_size_rel_a0.2": 0.5563709365325078,
+   "val_coverage_a0.2": 0.875
+  },
+  {
+   "epoch": 9,
+   "cls": 0.003428122223340324,
+   "size": 0.2852751538157463,
+   "q": 0.015643030405044556,
+   "val_coverage": 0.875,
+   "val_size": 14.0625,
+   "val_size_rel": 0.7366228070175438,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.375,
+   "q_exact_d1": 0.0006075881115238157,
+   "val_loss": 3.021121437864808,
+   "val_soft_size_prob_tau1": 0.5127200282127966,
+   "val_size_rel_a0.2": 0.7366228070175438,
+   "val_coverage_a0.2": 0.875
+  },
+  {
+   "epoch": 10,
+   "cls": 0.007624385063536465,
+   "size": 0.2834516316652298,
+   "q": 0.004305005073547363,
+   "val_coverage": 0.8125,
+   "val_size": 14.5,
+   "val_size_rel": 0.7623613261093911,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.375,
+   "q_exact_d1": 0.0004908117309463389,
+   "val_loss": 3.4927593811996966,
+   "val_soft_size_prob_tau1": 0.5129117986509983,
+   "val_size_rel_a0.2": 0.7623613261093911,
+   "val_coverage_a0.2": 0.8125
+  },
+  {
+   "epoch": 11,
+   "cls": 0.03409822481171432,
+   "size": 0.28357405215501785,
+   "q": 0.006385698914527893,
+   "val_coverage": 0.875,
+   "val_size": 17.25,
+   "val_size_rel": 0.911764705882353,
+   "val_empty_rate": 0.0,
+   "val_top1": 0.3125,
+   "q_exact_d1": 0.0003116750578936678,
+   "val_loss": 3.7959082121683734,
+   "val_soft_size_prob_tau1": 0.5131093886340289,
+   "val_size_rel_a0.2": 0.911764705882353,
+   "val_coverage_a0.2": 0.875
+  }
+ ],
+ "last_epoch": 11,
+ "last_val": {
+  "coverage": 0.875,
+  "size": 17.25,
+  "size_rel": 0.911764705882353,
+  "empty_rate": 0.0,
+  "top1": 0.3125
+ },
+ "best_by_alpha": {
+  "0.2": {
+   "epoch": 5,
+   "val": {
+    "coverage": 0.875,
+    "size": 9.4375,
+    "size_rel": 0.5034540300600672,
+    "empty_rate": 0.0,
+    "top1": 0.3125
+   }
+  }
+ },
+ "best_val_loss": {
+  "epoch": 4,
+  "val": {
+   "coverage": 0.875,
+   "size": 9.875,
+   "size_rel": 0.5278130044190416,
+   "empty_rate": 0.0,
+   "top1": 0.3125
+  },
+  "value": 2.514233135975495
+ },
+ "best_val_soft_size_prob_tau1": {
+  "epoch": 3,
+  "val": {
+   "coverage": 0.875,
+   "size": 10.0,
+   "size_rel": 0.536814651636633,
+   "empty_rate": 0.0,
+   "top1": 0.3125
+  },
+  "value": 0.5107306235055118
+ }
+}

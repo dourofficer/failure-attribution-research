@@ -1,0 +1,1754 @@
+{
+ "qwen3_5_9b": {
+  "reference": {
+   "label": "current: weight decay 0.1, constant rate",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.4375,
+      "peak_epoch": 6,
+      "last": 0.125,
+      "tail_mean": 0.15,
+      "tail_std": 0.05000000000000001,
+      "drop": 0.2875
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.565021542677309,
+       "min_epoch": 3,
+       "last": 0.8023849924585218,
+       "tail_mean": 0.7373006511140219,
+       "tail_std": 0.04845979992006606,
+       "rise": 0.1722791084367129
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.3021040260791779,
+      "val_at_best": 2.46451035869666,
+      "gap_at_best": 1.1624063326174823,
+      "train_tail_mean": 0.12847380610182882,
+      "train_tail_std": 0.13807804729058074,
+      "val_tail_mean": 3.1280931663975577,
+      "val_tail_std": 0.3532105077280172,
+      "gap_tail_mean": 2.9996193602957293
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8809258900928792,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7167908281733746,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.5684756084451325,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.4310675202098383,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 3,
+      "last": 0.125,
+      "tail_mean": 0.1375,
+      "tail_std": 0.024999999999999998,
+      "drop": 0.2375
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.48965692326034815,
+       "min_epoch": 1,
+       "last": 0.7076489565968087,
+       "tail_mean": 0.6981887263171126,
+       "tail_std": 0.009826168715651257,
+       "rise": 0.20853180305676444
+      }
+     },
+     "loss": {
+      "best_epoch": 3,
+      "train_at_best": 0.858365461230278,
+      "val_at_best": 2.276607827516437,
+      "gap_at_best": 1.418242366286159,
+      "train_tail_mean": 0.03302262020297349,
+      "train_tail_std": 0.02008359235548431,
+      "val_tail_mean": 2.9362505305205673,
+      "val_tail_std": 0.0712315820165911,
+      "gap_tail_mean": 2.903227910317594
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8007196299572461,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7080423178043147,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.7763292268661851,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.6274442616959065,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      }
+     }
+    }
+   }
+  },
+  "wd0.5": {
+   "label": "weight decay 0.5",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.4375,
+      "peak_epoch": 6,
+      "last": 0.125,
+      "tail_mean": 0.15,
+      "tail_std": 0.05000000000000001,
+      "drop": 0.2875
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.579365959171977,
+       "min_epoch": 3,
+       "last": 0.8011123680241328,
+       "tail_mean": 0.7308569707403879,
+       "tail_std": 0.0499120861979969,
+       "rise": 0.15149101156841094
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.3266305029392242,
+      "val_at_best": 2.4644433368472765,
+      "gap_at_best": 1.1378128339080522,
+      "train_tail_mean": 0.13664372120983898,
+      "train_tail_std": 0.14462139579333563,
+      "val_tail_mean": 3.0887321187289487,
+      "val_tail_std": 0.3358390632109314,
+      "gap_tail_mean": 2.95208839751911
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8809258900928792,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7243735487616099,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.5650033862229102,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.427391049621603,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 3,
+      "last": 0.125,
+      "tail_mean": 0.1375,
+      "tail_std": 0.024999999999999998,
+      "drop": 0.2375
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.48965692326034815,
+       "min_epoch": 1,
+       "last": 0.7013683193419068,
+       "tail_mean": 0.6923955976621418,
+       "tail_std": 0.00915217914124219,
+       "rise": 0.2027386744017936
+      }
+     },
+     "loss": {
+      "best_epoch": 3,
+      "train_at_best": 0.8621265292167664,
+      "val_at_best": 2.274642249116951,
+      "gap_at_best": 1.4125157199001848,
+      "train_tail_mean": 0.036425952520221475,
+      "train_tail_std": 0.02137831031243884,
+      "val_tail_mean": 2.905669370764868,
+      "val_tail_std": 0.06334296719412905,
+      "gap_tail_mean": 2.8692434182446465
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8007196299572461,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7080423178043147,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.7730867840557276,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.6313505116959065,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      }
+     }
+    }
+   }
+  },
+  "wd1.0": {
+   "label": "weight decay 1.0",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.4375,
+      "peak_epoch": 6,
+      "last": 0.125,
+      "tail_mean": 0.15,
+      "tail_std": 0.05000000000000001,
+      "drop": 0.2875
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.5802015206693032,
+       "min_epoch": 3,
+       "last": 0.7979873680241327,
+       "tail_mean": 0.7203389117117831,
+       "tail_std": 0.055366319346960624,
+       "rise": 0.1401373910424799
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.3574992716312408,
+      "val_at_best": 2.4648795070136846,
+      "gap_at_best": 1.1073802353824438,
+      "train_tail_mean": 0.14767969034146516,
+      "train_tail_std": 0.15325672592692277,
+      "val_tail_mean": 3.041428494435859,
+      "val_tail_std": 0.314969450967254,
+      "gap_tail_mean": 2.893748804094394
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8809258900928792,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7243735487616099,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.5647736068111455,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.4239188273993808,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 3,
+      "last": 0.125,
+      "tail_mean": 0.1375,
+      "tail_std": 0.024999999999999998,
+      "drop": 0.2375
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.48965692326034815,
+       "min_epoch": 1,
+       "last": 0.6987641526752402,
+       "tail_mean": 0.6876205065359478,
+       "tail_std": 0.008994948312326554,
+       "rise": 0.1979635832755996
+      }
+     },
+     "loss": {
+      "best_epoch": 3,
+      "train_at_best": 0.8668413758277893,
+      "val_at_best": 2.2722638441622527,
+      "gap_at_best": 1.4054224683344634,
+      "train_tail_mean": 0.04112480543553829,
+      "train_tail_std": 0.02306132155655685,
+      "val_tail_mean": 2.869786693356899,
+      "val_tail_std": 0.054433199674761235,
+      "gap_tail_mean": 2.8286618879213608
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8007196299572461,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7080423178043147,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.7730867840557276,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.6389332322841418,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      }
+     }
+    }
+   }
+  },
+  "indrop0.3": {
+   "label": "input dropout 0.3",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.3125,
+      "peak_epoch": 5,
+      "last": 0.0625,
+      "tail_mean": 0.125,
+      "tail_std": 0.06846531968814576,
+      "drop": 0.1875
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.5996845933886376,
+       "min_epoch": 4,
+       "last": 0.9179927099044746,
+       "tail_mean": 0.8415584481093381,
+       "tail_std": 0.05145742018082927,
+       "rise": 0.24187385472070055
+      }
+     },
+     "loss": {
+      "best_epoch": 5,
+      "train_at_best": 1.8839679062366486,
+      "val_at_best": 2.4947462348710627,
+      "gap_at_best": 0.6107783286344142,
+      "train_tail_mean": 0.18648888159077615,
+      "train_tail_std": 0.1816355358331096,
+      "val_tail_mean": 3.178119269959516,
+      "val_tail_std": 0.40506572370836763,
+      "gap_tail_mean": 2.99163038836874
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8993552739078087,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.511641964899995,
+        "coverage": 0.875,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.7336278809769521,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.5219580430856554,
+        "coverage": 0.8125,
+        "top1": 0.25
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 2,
+      "last": 0.125,
+      "tail_mean": 0.125,
+      "tail_std": 0.0,
+      "drop": 0.25
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.47204267986485476,
+       "min_epoch": 1,
+       "last": 0.4824326145775449,
+       "tail_mean": 0.5201824734003527,
+       "tail_std": 0.0327227262070572,
+       "rise": 0.048139793535497966
+      }
+     },
+     "loss": {
+      "best_epoch": 2,
+      "train_at_best": 1.5827507376670837,
+      "val_at_best": 2.1739822779472933,
+      "gap_at_best": 0.5912315402802095,
+      "train_tail_mean": 0.06250503966584801,
+      "train_tail_std": 0.03876895062703956,
+      "val_tail_mean": 2.7107725917582792,
+      "val_tail_std": 0.03434254550313717,
+      "gap_tail_mean": 2.6482675520924315
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.8794424019607843,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.5049272998673153,
+        "coverage": 0.8125,
+        "top1": 0.3125
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.8000139748882009,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.5693866636566908,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    }
+   }
+  },
+  "indrop0.5": {
+   "label": "input dropout 0.5",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.25,
+      "peak_epoch": 1,
+      "last": 0.125,
+      "tail_mean": 0.1875,
+      "tail_std": 0.03952847075210474,
+      "drop": 0.0625
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.5418705899041618,
+       "min_epoch": 4,
+       "last": 0.9131085484969966,
+       "tail_mean": 0.8667036298324998,
+       "tail_std": 0.031924087209947605,
+       "rise": 0.324833039928338
+      }
+     },
+     "loss": {
+      "best_epoch": 1,
+      "train_at_best": 2.864261507987976,
+      "val_at_best": 2.872326282455865,
+      "gap_at_best": 0.008064774467889002,
+      "train_tail_mean": 0.28053370863199234,
+      "train_tail_std": 0.23156747329913904,
+      "val_tail_mean": 3.009536077809801,
+      "val_tail_std": 0.46356215182376453,
+      "gap_tail_mean": 2.7290023691778087
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.9732142857142857,
+        "coverage": 1.0,
+        "top1": 0.3125
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.9032144930340558,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.5372256084451325,
+        "coverage": 0.875,
+        "top1": 0.25
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.3125,
+      "peak_epoch": 1,
+      "last": 0.1875,
+      "tail_mean": 0.1625,
+      "tail_std": 0.030618621784789725,
+      "drop": 0.15
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.4930216106348072,
+       "min_epoch": 12,
+       "last": 0.4930216106348072,
+       "tail_mean": 0.5456523419928025,
+       "tail_std": 0.03926772704923788,
+       "rise": 0.05263073135799534
+      }
+     },
+     "loss": {
+      "best_epoch": 1,
+      "train_at_best": 2.8830143213272095,
+      "val_at_best": 2.3384582556956994,
+      "gap_at_best": -0.54455606563151,
+      "train_tail_mean": 0.12811331897974015,
+      "train_tail_std": 0.059438182259385214,
+      "val_tail_mean": 2.635087423209762,
+      "val_tail_std": 0.07461179289083937,
+      "gap_tail_mean": 2.506974104230022
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.9202154820261438,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.4904296970981375,
+        "coverage": 0.8125,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.8241999376504988,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.5734460999312005,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    }
+   }
+  },
+  "noise0.3": {
+   "label": "input noise 0.3",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.4375,
+      "peak_epoch": 6,
+      "last": 0.0625,
+      "tail_mean": 0.1375,
+      "tail_std": 0.046770717334674264,
+      "drop": 0.3
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.5870560210343492,
+       "min_epoch": 3,
+       "last": 0.8386149521380752,
+       "tail_mean": 0.8099855579039982,
+       "tail_std": 0.020955032262387648,
+       "rise": 0.222929536869649
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.407732903957367,
+      "val_at_best": 2.433732386573425,
+      "gap_at_best": 1.025999482616058,
+      "train_tail_mean": 0.1523987237829715,
+      "train_tail_std": 0.15771502490183678,
+      "val_tail_mean": 2.942165847813308,
+      "val_tail_std": 0.2847327931613167,
+      "gap_tail_mean": 2.7897671240303366
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8518460289817682,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7321349866701067,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.879342965256278,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.4684960332817337,
+        "coverage": 0.75,
+        "top1": 0.3125
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.3125,
+      "peak_epoch": 1,
+      "last": 0.125,
+      "tail_mean": 0.125,
+      "tail_std": 0.0,
+      "drop": 0.1875
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.521642510557468,
+       "min_epoch": 1,
+       "last": 0.6660812925035061,
+       "tail_mean": 0.6597782582162419,
+       "tail_std": 0.004684080793434529,
+       "rise": 0.1381357476587739
+      }
+     },
+     "loss": {
+      "best_epoch": 1,
+      "train_at_best": 2.8522360920906067,
+      "val_at_best": 2.3667279037612934,
+      "gap_at_best": -0.4855081883293133,
+      "train_tail_mean": 0.041553427325561644,
+      "train_tail_std": 0.02714957841258875,
+      "val_tail_mean": 3.026515947894036,
+      "val_tail_std": 0.07364352208745831,
+      "gap_tail_mean": 2.984962520568474
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.923687704248366,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.5470709939677625,
+        "coverage": 0.8125,
+        "top1": 0.3125
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.7442152025283797,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.6552220394736843,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      }
+     }
+    }
+   }
+  },
+  "wd0.5_indrop0.3": {
+   "label": "weight decay 0.5 + input dropout 0.3",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 6,
+      "last": 0.0625,
+      "tail_mean": 0.125,
+      "tail_std": 0.06846531968814576,
+      "drop": 0.25
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.5996845933886376,
+       "min_epoch": 4,
+       "last": 0.9235215560583208,
+       "tail_mean": 0.8428033046889472,
+       "tail_std": 0.055192810481000935,
+       "rise": 0.2431187113003096
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.444446861743927,
+      "val_at_best": 2.43621976133336,
+      "gap_at_best": 0.9917728995894328,
+      "train_tail_mean": 0.19472126262262462,
+      "train_tail_std": 0.18839546779845406,
+      "val_tail_mean": 3.1356219069214366,
+      "val_tail_std": 0.38086009823288713,
+      "gap_tail_mean": 2.9409006442988117
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.8813343868249054,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.7842142887856898,
+        "coverage": 1.0,
+        "top1": 0.3125
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.7073349350705194,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.5102392930856554,
+        "coverage": 0.8125,
+        "top1": 0.25
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 2,
+      "last": 0.125,
+      "tail_mean": 0.125,
+      "tail_std": 0.0,
+      "drop": 0.25
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.46659454639572673,
+       "min_epoch": 12,
+       "last": 0.46659454639572673,
+       "tail_mean": 0.5135079153195445,
+       "tail_std": 0.03788116141079402,
+       "rise": 0.04691336892381781
+      }
+     },
+     "loss": {
+      "best_epoch": 2,
+      "train_at_best": 1.5836141407489777,
+      "val_at_best": 2.1737650156694226,
+      "gap_at_best": 0.5901508749204449,
+      "train_tail_mean": 0.06759372083470225,
+      "train_tail_std": 0.040575066860953704,
+      "val_tail_mean": 2.684731962784233,
+      "val_tail_std": 0.02825629364923179,
+      "gap_tail_mean": 2.6171382419495304
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.8794424019607843,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.5049272998673153,
+        "coverage": 0.8125,
+        "top1": 0.3125
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.7967245012039903,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.5693866636566908,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    }
+   }
+  },
+  "cosine": {
+   "label": "cosine decay",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.4375,
+      "peak_epoch": 6,
+      "last": 0.1875,
+      "tail_mean": 0.2375,
+      "tail_std": 0.046770717334674264,
+      "drop": 0.2
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.565021542677309,
+       "min_epoch": 3,
+       "last": 0.723953227124183,
+       "tail_mean": 0.7340758340279431,
+       "tail_std": 0.012676050747692642,
+       "rise": 0.1690542913506341
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.4026196002960205,
+      "val_at_best": 2.466173710327594,
+      "gap_at_best": 1.0635541100315735,
+      "train_tail_mean": 0.46704683899879457,
+      "train_tail_std": 0.12054824129565946,
+      "val_tail_mean": 2.502531424404366,
+      "val_tail_std": 0.00970370306551314,
+      "gap_tail_mean": 2.035484585405572
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8770196400928792,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7257376360631972,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.8185280142758858,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.5402382718438252,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 3,
+      "last": 0.125,
+      "tail_mean": 0.125,
+      "tail_std": 0.0,
+      "drop": 0.25
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.48965692326034815,
+       "min_epoch": 1,
+       "last": 0.7389986413762536,
+       "tail_mean": 0.7377157466394115,
+       "tail_std": 0.0017558402118738657,
+       "rise": 0.24805882337906338
+      }
+     },
+     "loss": {
+      "best_epoch": 3,
+      "train_at_best": 0.8583389222621918,
+      "val_at_best": 2.2759163812759677,
+      "gap_at_best": 1.417577459013776,
+      "train_tail_mean": 0.08568892944604159,
+      "train_tail_std": 0.015073112215370206,
+      "val_tail_mean": 2.6809394452949538,
+      "val_tail_std": 0.014859393888711412,
+      "gap_tail_mean": 2.595250515848912
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8007196299572461,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7080423178043147,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.746125999742002,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.5990752386480909,
+        "coverage": 0.9375,
+        "top1": 0.25
+       }
+      }
+     }
+    }
+   }
+  },
+  "indrop0.3_cosine": {
+   "label": "input dropout 0.3 + cosine decay",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 6,
+      "last": 0.25,
+      "tail_mean": 0.2125,
+      "tail_std": 0.030618621784789725,
+      "drop": 0.1625
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.5996845933886376,
+       "min_epoch": 4,
+       "last": 0.7925419784141727,
+       "tail_mean": 0.7813593266253871,
+       "tail_std": 0.009473464372551489,
+       "rise": 0.18167473323674954
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.519363909959793,
+      "val_at_best": 2.450083444247084,
+      "gap_at_best": 0.9307195342872907,
+      "train_tail_mean": 0.555780228972435,
+      "train_tail_std": 0.16725557436425428,
+      "val_tail_mean": 2.5140341353329916,
+      "val_tail_std": 0.022157500441769416,
+      "gap_tail_mean": 1.9582539063605566
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8813343868249054,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7525962961939161,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.823047009373925,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.6676516275369797,
+        "coverage": 1.0,
+        "top1": 0.3125
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 2,
+      "last": 0.125,
+      "tail_mean": 0.125,
+      "tail_std": 0.0,
+      "drop": 0.25
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.47204267986485476,
+       "min_epoch": 1,
+       "last": 0.6160877011060835,
+       "tail_mean": 0.6222762694821519,
+       "tail_std": 0.008595587397962033,
+       "rise": 0.1502335896172971
+      }
+     },
+     "loss": {
+      "best_epoch": 2,
+      "train_at_best": 1.5827507376670837,
+      "val_at_best": 2.1739822779472933,
+      "gap_at_best": 0.5912315402802095,
+      "train_tail_mean": 0.14710596688091754,
+      "train_tail_std": 0.025241671625899794,
+      "val_tail_mean": 2.5449513298094657,
+      "val_tail_std": 0.007692741640702099,
+      "gap_tail_mean": 2.3978453629285483
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.8794424019607843,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.5049272998673153,
+        "coverage": 0.8125,
+        "top1": 0.3125
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.7137862272101823,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.6405121259029928,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    }
+   }
+  },
+  "wd0.5_indrop0.3_cosine": {
+   "label": "weight decay 0.5 + input dropout 0.3 + cosine decay",
+   "runs": {
+    "mlp": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 6,
+      "last": 0.25,
+      "tail_mean": 0.225,
+      "tail_std": 0.030618621784789725,
+      "drop": 0.15
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.6044264048859638,
+       "min_epoch": 4,
+       "last": 0.78265528250774,
+       "tail_mean": 0.7747328646370829,
+       "tail_std": 0.0050254114542804176,
+       "rise": 0.17030645975111913
+      }
+     },
+     "loss": {
+      "best_epoch": 6,
+      "train_at_best": 1.5422325432300568,
+      "val_at_best": 2.453099332156442,
+      "gap_at_best": 0.9108667889263851,
+      "train_tail_mean": 0.5785231359302998,
+      "train_tail_std": 0.16886606938323737,
+      "val_tail_mean": 2.508382511526842,
+      "val_tail_std": 0.02077942808232867,
+      "gap_tail_mean": 1.929859375596542
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.1": {
+        "size_rel": 0.8813343868249054,
+        "coverage": 1.0,
+        "top1": 0.25
+       },
+       "0.2": {
+        "size_rel": 0.7525962961939161,
+        "coverage": 1.0,
+        "top1": 0.25
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.826953259373925,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.6709411012211902,
+        "coverage": 1.0,
+        "top1": 0.3125
+       }
+      }
+     }
+    },
+    "transformer": {
+     "epochs": 12,
+     "window": 5,
+     "top1": {
+      "peak": 0.375,
+      "peak_epoch": 2,
+      "last": 0.125,
+      "tail_mean": 0.125,
+      "tail_std": 0.0,
+      "drop": 0.25
+     },
+     "size": {
+      "0.05": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.1": {
+       "min": 1.0,
+       "min_epoch": 1,
+       "last": 1.0,
+       "tail_mean": 1.0,
+       "tail_std": 0.0,
+       "rise": 0.0
+      },
+      "0.2": {
+       "min": 0.47204267986485476,
+       "min_epoch": 1,
+       "last": 0.6121814511060835,
+       "tail_mean": 0.6205334810206133,
+       "tail_std": 0.006767417935686018,
+       "rise": 0.14849080115575858
+      }
+     },
+     "loss": {
+      "best_epoch": 2,
+      "train_at_best": 1.5836141407489777,
+      "val_at_best": 2.1737650156694226,
+      "gap_at_best": 0.5901508749204449,
+      "train_tail_mean": 0.1547084178775549,
+      "train_tail_std": 0.025807637928874305,
+      "val_tail_mean": 2.5332237829059907,
+      "val_tail_std": 0.007014415434190131,
+      "gap_tail_mean": 2.3785153650284356
+     },
+     "test": {
+      "best": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.1": {
+        "size_rel": 0.8794424019607843,
+        "coverage": 1.0,
+        "top1": 0.3125
+       },
+       "0.2": {
+        "size_rel": 0.5049272998673153,
+        "coverage": 0.8125,
+        "top1": 0.3125
+       }
+      },
+      "last": {
+       "0.05": {
+        "size_rel": 1.0,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.1": {
+        "size_rel": 0.7213689477984175,
+        "coverage": 1.0,
+        "top1": 0.1875
+       },
+       "0.2": {
+        "size_rel": 0.6368356553147575,
+        "coverage": 0.9375,
+        "top1": 0.1875
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

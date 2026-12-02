@@ -1,0 +1,125 @@
+# Campaign C006, cp_size_long_selected: the set-size stage of cp_size_weight_grid (start = the best cross-entropy epoch,
+# outputs in cp_size_weight_grid/from_best/) rerun for 300 epochs instead of 150, for 24 configurations already selected
+# from that grid (scorer, threshold method, loss, alpha, weight; listed below) and the cross-entropy control of each scorer
+# and alpha (6 runs): 30 runs. Everything else is that of the 150-epoch runs (start checkpoint, hyperparameters, seed,
+# batch layout, checkpoints kept, selection rule), except `epochs: 300` and `lr_milestones: [150, 225]` (the step decay
+# stays at 50% and 75% of the run, as 75 and 112 were of 150).
+# Selection (as in cp_size_weight_grid): a fine-tune's selected epoch has the lowest validation soft set size of its own
+# loss (two-fold calibrated validation threshold at its alpha); a control's has the lowest validation cross-entropy, and
+# a control also keeps one soft-size epoch per loss (the like-for-like control). The report puts each run beside its
+# 150-epoch counterpart (read from `counterpart`) and the cross-entropy baseline.
+# Runs are listed by src/experiments/c006_conformal_training_prm800k/cp_size_long_selected/runs.py.
+setup:
+  dataset: prm800k_first_error_10to60_v1
+  model: qwen3_5_9b_frozen_v2
+  metric: split_cp_cov_ineff_v1
+params:
+  start: best                     # the start of cp_size_weight_grid/from_best: the epoch of lowest validation cross-entropy
+  inputs:
+    qwen3_5_9b:
+      full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/emb
+      layers: [8, 16, 24, 32]
+  full_width: 4096
+  start_from:                     # the cross-entropy runs of cp_ce_converged, read by path (as in cp_size_weight_grid)
+    out: assets/experiments/c006_conformal_training_prm800k/cp_ce_converged
+    arms: {mlp: ce_mlp, transformer: ce_transformer}
+    tag: null
+    stem: "{out}/{arm}/sweep/{tag}"
+    suffix: {last: last, best: best_val_loss}
+  counterpart:                    # the 150-epoch runs these rerun, read by path: results.json (numbers) and the run files (history, logits for the intervals)
+    out: assets/experiments/c006_conformal_training_prm800k/cp_size_weight_grid/from_best
+  problems:
+    emb: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/emb
+    splits_file: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/splits/prm800k_first_error_10to60_v1.jsonl
+  bootstrap:
+    n: 1000
+    seed: 0
+    level: 0.95
+    resample_cal: false
+  base:                           # every run; the control is this alone (cp_size_weight_grid's base, with epochs and lr_milestones doubled)
+    mode: ce
+    depth: 2                      # layer 24
+    input: 4096
+    standardize: true
+    width: 64
+    dropout: 0.3
+    batch_size: 256
+    warmup_epochs: 2
+    lr_milestones: [150, 225]     # rate x0.1 after 50% and 75% of the 300 epochs (cp_size_weight_grid: [75, 112] of 150)
+    lr_gamma: 0.1
+    epochs: 300                   # cp_size_weight_grid: 150
+    cls_splits: [train_cls, train_size]
+    size_splits: []
+    save_last: true
+    best_val_loss: true           # runs.py adds best_alphas: [alpha] and val_soft, as cp_size_weight_grid's runs.py does
+  scorers:                        # as cp_size_weight_grid (the recipe chosen in cp_ce_recipe_grid)
+    mlp: {arch: mlp, lr: 0.0001, schedule: step, weight_decay: 0.1, input_dropout: 0.3}
+    transformer: {arch: transformer, layers: 1, lr: 0.0001, schedule: step, weight_decay: 0.1, input_dropout: 0.3}
+  losses:
+    logprob_tau0.5: {size_space: log, tau: 0.5}
+    prob_tau0.1: {size_space: prob, tau: 0.1}
+    prob_tau1: {size_space: prob, tau: 1.0}
+  methods:
+    learned: {mode: dpsm_half, gamma: 0.05, q0: exact}
+    inbatch: {mode: inbatch, epoch_exact_q: true}
+  selected:
+    scorers: [mlp, transformer]   # one control per scorer and alpha
+    alphas: [0.05, 0.1, 0.2]
+    control_losses: [logprob_tau0.5, prob_tau0.1, prob_tau1]   # the soft-size epochs every control keeps (cp_size_weight_grid's grid.losses, same order)
+    methods: [inbatch, learned]   # report order
+    runs:                         # the 24 fine-tunes
+      - {scorer: mlp, method: inbatch, loss: prob_tau0.1, alpha: 0.05, weight: 2.0}
+      - {scorer: mlp, method: inbatch, loss: prob_tau0.1, alpha: 0.1, weight: 0.5}
+      - {scorer: mlp, method: inbatch, loss: prob_tau0.1, alpha: 0.2, weight: 0.5}
+      - {scorer: mlp, method: inbatch, loss: logprob_tau0.5, alpha: 0.05, weight: 1.25}
+      - {scorer: mlp, method: inbatch, loss: logprob_tau0.5, alpha: 0.1, weight: 0.5}
+      - {scorer: mlp, method: inbatch, loss: logprob_tau0.5, alpha: 0.2, weight: 1.5}
+      - {scorer: transformer, method: inbatch, loss: prob_tau0.1, alpha: 0.05, weight: 0.1}
+      - {scorer: transformer, method: inbatch, loss: prob_tau0.1, alpha: 0.1, weight: 0.1}
+      - {scorer: transformer, method: inbatch, loss: prob_tau1, alpha: 0.2, weight: 0.5}
+      - {scorer: transformer, method: inbatch, loss: logprob_tau0.5, alpha: 0.05, weight: 2.0}
+      - {scorer: transformer, method: inbatch, loss: logprob_tau0.5, alpha: 0.1, weight: 0.25}
+      - {scorer: transformer, method: inbatch, loss: logprob_tau0.5, alpha: 0.2, weight: 0.1}
+      - {scorer: mlp, method: learned, loss: prob_tau0.1, alpha: 0.05, weight: 0.1}
+      - {scorer: mlp, method: learned, loss: prob_tau0.1, alpha: 0.1, weight: 0.75}
+      - {scorer: mlp, method: learned, loss: prob_tau0.1, alpha: 0.2, weight: 2.0}
+      - {scorer: mlp, method: learned, loss: logprob_tau0.5, alpha: 0.05, weight: 0.5}
+      - {scorer: mlp, method: learned, loss: logprob_tau0.5, alpha: 0.1, weight: 2.0}
+      - {scorer: mlp, method: learned, loss: logprob_tau0.5, alpha: 0.2, weight: 1.0}
+      - {scorer: transformer, method: learned, loss: prob_tau1, alpha: 0.05, weight: 0.1}
+      - {scorer: transformer, method: learned, loss: prob_tau1, alpha: 0.1, weight: 0.1}
+      - {scorer: transformer, method: learned, loss: prob_tau0.1, alpha: 0.2, weight: 2.0}
+      - {scorer: transformer, method: learned, loss: logprob_tau0.5, alpha: 0.05, weight: 1.0}
+      - {scorer: transformer, method: learned, loss: logprob_tau0.5, alpha: 0.1, weight: 1.5}
+      - {scorer: transformer, method: learned, loss: logprob_tau0.5, alpha: 0.2, weight: 1.5}
+  report:
+    rule: soft                    # fine-tunes: lowest validation soft set size of the run's own loss
+    control_rule: val_loss        # controls: lowest validation cross-entropy
+  labels:
+    scorers: {mlp: "per-step MLP", transformer: "1-layer Transformer"}
+    losses: {logprob_tau0.5: "log-probability, τ 0.5", prob_tau0.1: "probability, τ 0.1", prob_tau1: "probability, τ 1"}
+    methods: {learned: "learned threshold", inbatch: "in-batch quantile"}
+  seeds: [0]
+  eval_splits: [val, cal, test]
+  smoke:                          # SMOKE=1: all 30 runs on the 70-trace smoke cache, batch 8, 12 epochs (decay after 6 and 9), from tiny cross-entropy starts trained by script.sh
+    inputs:
+      qwen3_5_9b:
+        full: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/emb
+    problems:
+      emb: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/emb
+      splits_file: assets/experiments/c006_conformal_training_prm800k/cp_step_embeddings_prm800k/smoke/splits/prm800k_first_error_10to60_v1.jsonl
+    bootstrap: {n: 200}
+    start_from:
+      out: assets/experiments/c006_conformal_training_prm800k/cp_size_long_selected/smoke/ce_start
+    counterpart:                  # the smoke of cp_size_weight_grid (other weights and alphas): only some runs have a counterpart there
+      out: assets/experiments/c006_conformal_training_prm800k/cp_size_weight_grid/smoke/from_best
+    ce_start_arms: [ce_mlp, ce_transformer]
+    arms:
+      ce_mlp:
+        fixed: &ce_start {mode: ce, arch: mlp, depth: 2, input: 4096, standardize: true, width: 64, dropout: 0.3, lr: 0.001, weight_decay: 0.5,
+                          input_dropout: 0.3, batch_size: 8, schedule: constant, warmup_epochs: 2, epochs: 12, alpha: 0.1, best_val_loss: true,
+                          cls_splits: [train_cls, train_size], size_splits: [], save_last: true}
+      ce_transformer:
+        fixed: {<<: *ce_start, arch: transformer, layers: 1}
+    base: {batch_size: 8, lr_milestones: [6, 9]}
+    epochs: 12

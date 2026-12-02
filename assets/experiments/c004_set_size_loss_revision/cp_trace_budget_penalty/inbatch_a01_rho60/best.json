@@ -1,0 +1,139 @@
+{
+ "qwen3_5_9b": {
+  "hp": {
+   "mode": "inbatch",
+   "cls_splits": [
+    "train_cls",
+    "train_size"
+   ],
+   "size_splits": [],
+   "epoch_exact_q": true,
+   "arch": "transformer",
+   "depth": 2,
+   "input": 128,
+   "width": 64,
+   "lr": 0.001,
+   "batch_size": 256,
+   "epochs": 20,
+   "weight_decay": 0.1,
+   "dropout": 0.3,
+   "size_space": "log",
+   "log_every": 25,
+   "size_form": "budget",
+   "budget_rho": 0.6,
+   "alpha": 0.1,
+   "tau": 1,
+   "backbone": "qwen3_5_9b",
+   "lam": 0.034
+  },
+  "tag": "qwen3_5_9b_lam0.034",
+  "n_runs": 3,
+  "table": [
+   {
+    "tag": "qwen3_5_9b_lam0.034",
+    "hp": {
+     "mode": "inbatch",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "epoch_exact_q": true,
+     "arch": "transformer",
+     "depth": 2,
+     "input": 128,
+     "width": 64,
+     "lr": 0.001,
+     "batch_size": 256,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "size_space": "log",
+     "log_every": 25,
+     "size_form": "budget",
+     "budget_rho": 0.6,
+     "alpha": 0.1,
+     "tau": 1,
+     "backbone": "qwen3_5_9b",
+     "lam": 0.034
+    },
+    "best_epoch": 16,
+    "coverage": 0.901,
+    "size": 8.396999999999998,
+    "size_rel": 0.4596525620316967,
+    "empty_rate": 0.0,
+    "top1": 0.362
+   },
+   {
+    "tag": "qwen3_5_9b_lam0.1",
+    "hp": {
+     "mode": "inbatch",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "epoch_exact_q": true,
+     "arch": "transformer",
+     "depth": 2,
+     "input": 128,
+     "width": 64,
+     "lr": 0.001,
+     "batch_size": 256,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "size_space": "log",
+     "log_every": 25,
+     "size_form": "budget",
+     "budget_rho": 0.6,
+     "alpha": 0.1,
+     "tau": 1,
+     "backbone": "qwen3_5_9b",
+     "lam": 0.1
+    },
+    "best_epoch": 16,
+    "coverage": 0.9,
+    "size": 8.417,
+    "size_rel": 0.46062449060072763,
+    "empty_rate": 0.0,
+    "top1": 0.359
+   },
+   {
+    "tag": "qwen3_5_9b_lam0.34",
+    "hp": {
+     "mode": "inbatch",
+     "cls_splits": [
+      "train_cls",
+      "train_size"
+     ],
+     "size_splits": [],
+     "epoch_exact_q": true,
+     "arch": "transformer",
+     "depth": 2,
+     "input": 128,
+     "width": 64,
+     "lr": 0.001,
+     "batch_size": 256,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "size_space": "log",
+     "log_every": 25,
+     "size_form": "budget",
+     "budget_rho": 0.6,
+     "alpha": 0.1,
+     "tau": 1,
+     "backbone": "qwen3_5_9b",
+     "lam": 0.34
+    },
+    "best_epoch": 16,
+    "coverage": 0.903,
+    "size": 8.586,
+    "size_rel": 0.4690703141663402,
+    "empty_rate": 0.0,
+    "top1": 0.351
+   }
+  ]
+ }
+}

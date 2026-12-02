@@ -1,0 +1,300 @@
+# Campaign C004: the set-size loss on log-probabilities with a constant threshold (never updated), in the data layout of
+# the learned-threshold arm. Thresholds: 0.7, 0.8, 0.9, and the calibrated threshold of the C003 cross-entropy baseline for
+# each alpha (the (1 - alpha) quantile of the true-step score on validation, mean of three seeds: 0.991, 0.982, 0.961).
+# Training does not depend on alpha; alpha only selects the epoch and the weight, so each fixed threshold is one arm per
+# alpha. tau is inherited from the learned-threshold selection of cp_logprob_size_loss at the same alpha. Weights: as for
+# the learned threshold (0.1, 0.3, 1 at alpha 0.05 and 0.1; 0.2, 0.6, 2 at alpha 0.2).
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: qwen3_5_9b_frozen_v1
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_5_9b_L{layer}.npz
+      full: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+      layers: [8, 16, 24, 32]
+  arms:
+    fixed_q070_a005:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.7
+        alpha: 0.05
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a005/best.json, keys: [tau]}
+    fixed_q080_a005:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.8
+        alpha: 0.05
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a005/best.json, keys: [tau]}
+    fixed_q090_a005:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.9
+        alpha: 0.05
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a005/best.json, keys: [tau]}
+    fixed_qcal_a005:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.991
+        alpha: 0.05
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a005/best.json, keys: [tau]}
+    fixed_q070_a01:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.7
+        alpha: 0.1
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a01/best.json, keys: [tau]}
+    fixed_q080_a01:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.8
+        alpha: 0.1
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a01/best.json, keys: [tau]}
+    fixed_q090_a01:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.9
+        alpha: 0.1
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a01/best.json, keys: [tau]}
+    fixed_qcal_a01:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.982
+        alpha: 0.1
+      grid: {lam: [0.1, 0.3, 1]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a01/best.json, keys: [tau]}
+    fixed_q070_a02:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.7
+        alpha: 0.2
+      grid: {lam: [0.2, 0.6, 2]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a02/best.json, keys: [tau]}
+    fixed_q080_a02:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.8
+        alpha: 0.2
+      grid: {lam: [0.2, 0.6, 2]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a02/best.json, keys: [tau]}
+    fixed_q090_a02:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.9
+        alpha: 0.2
+      grid: {lam: [0.2, 0.6, 2]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a02/best.json, keys: [tau]}
+    fixed_qcal_a02:
+      fixed:
+        mode: size_fixed
+        cls_splits: [train_cls]      # 8,000 tasks: classification loss
+        size_splits: [train_size]    # 2,000 tasks: set-size loss
+        arch: transformer
+        depth: 2                     # layer 24, input 128, width 64, learning rate 0.001: the C003 selection
+        input: 128
+        width: 64
+        lr: 0.001
+        batch_size: 256
+        epochs: 20
+        weight_decay: 0.1
+        dropout: 0.3
+        size_space: log
+        log_every: 25
+        q_fix: 0.961
+        alpha: 0.2
+      grid: {lam: [0.2, 0.6, 2]}
+      inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/dpsm_a02/best.json, keys: [tau]}
+  labels:
+    fixed_q070_a005: "fixed threshold 0.7"
+    fixed_q080_a005: "fixed threshold 0.8"
+    fixed_q090_a005: "fixed threshold 0.9"
+    fixed_qcal_a005: "fixed threshold 0.991 (the cross-entropy baseline's calibrated threshold)"
+    fixed_q070_a01: "fixed threshold 0.7"
+    fixed_q080_a01: "fixed threshold 0.8"
+    fixed_q090_a01: "fixed threshold 0.9"
+    fixed_qcal_a01: "fixed threshold 0.982 (the cross-entropy baseline's calibrated threshold)"
+    fixed_q070_a02: "fixed threshold 0.7"
+    fixed_q080_a02: "fixed threshold 0.8"
+    fixed_q090_a02: "fixed threshold 0.9"
+    fixed_qcal_a02: "fixed threshold 0.961 (the cross-entropy baseline's calibrated threshold)"
+  seeds: [0]
+  eval_splits: [val, cal, test, external]
+  reference:                    # the cross-entropy baseline of C003 (three seeds), shown beside every arm at its alpha
+    results: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/results.json
+    arms: ["cross-entropy, all training data"]
+    logits: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/transformer/final/{backbone}_seed{seed}.npz
+    seeds: [0, 1, 2]
+  smoke:                        # SMOKE=1: the smoke inputs of C003 and the smoke selection of cp_logprob_size_loss, 2 epochs, the first run of every arm
+    inputs:
+      qwen3_5_9b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_5_9b_L{layer}.npz
+    arms:
+      fixed_q070_a005: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a005/best.json}}
+      fixed_q080_a005: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a005/best.json}}
+      fixed_q090_a005: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a005/best.json}}
+      fixed_qcal_a005: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a005/best.json}}
+      fixed_q070_a01: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a01/best.json}}
+      fixed_q080_a01: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a01/best.json}}
+      fixed_q090_a01: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a01/best.json}}
+      fixed_qcal_a01: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a01/best.json}}
+      fixed_q070_a02: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a02/best.json}}
+      fixed_q080_a02: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a02/best.json}}
+      fixed_q090_a02: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a02/best.json}}
+      fixed_qcal_a02: {fixed: {batch_size: 8, log_every: 2}, inherit: {path: assets/experiments/c004_set_size_loss_revision/cp_logprob_size_loss/smoke/dpsm_a02/best.json}}
+    reference:
+      results: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/smoke/results.json
+      logits: assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/smoke/transformer/final/{backbone}_seed{seed}.npz
+      seeds: [0]
+    limit: 1
+    epochs: 2

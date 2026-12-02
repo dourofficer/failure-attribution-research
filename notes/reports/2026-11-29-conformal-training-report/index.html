@@ -1,0 +1,581 @@
+<meta charset="utf-8">
+<title>Set-Size Loss Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+    svg: { fontCache: "global" },
+    options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"] }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Layout: one reading column (~68ch) with wide figures and tables allowed to run to 1120px; sections numbered because the report is a sequence. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #18202c;
+  --ink-2: #4f5a6b;
+  --ink-3: #7a8494;
+  --rule: #dde1e8;
+  --accent: #1f5fbf;
+  --accent-wash: #e8effa;
+  --dot: #8a93a3;
+  --win: #e4f2e8;
+  --band: #eceff4;
+  --worse: #fbefe6;
+  --worse-ink: #8a4316;
+  --code-bg: #eef1f5;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --step--1: 0.82rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.5rem;
+  --step-3: 2.1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a1f28; --ink: #e6e9ef; --ink-2: #b0b8c6; --ink-3: #8790a0; --rule: #2e3542;
+    --accent: #6fa3f0; --accent-wash: #1d2a40; --dot: #8f98a8; --win: #18301f; --band: #232a35;
+    --worse: #3a2618; --worse-ink: #f0b48a; --code-bg: #222833; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a1f28; --ink: #e6e9ef; --ink-2: #b0b8c6; --ink-3: #8790a0; --rule: #2e3542;
+  --accent: #6fa3f0; --accent-wash: #1d2a40; --dot: #8f98a8; --win: #18301f; --band: #232a35;
+  --worse: #3a2618; --worse-ink: #f0b48a; --code-bg: #222833; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+.prose { max-width: 68ch; }
+header.top { padding-block: 3rem 0.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.eyebrow { font-family: var(--font-data); font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; line-height: 1.2; margin: 0; color: var(--ink); }
+h1 { font-size: var(--step-3); max-width: 24ch; }
+h2 { font-size: var(--step-2); display: flex; gap: 0.6rem; align-items: baseline; }
+h2 .n { font-family: var(--font-data); font-size: var(--step--1); color: var(--accent); font-weight: 500; }
+h3 { font-size: var(--step-1); font-weight: 500; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+.verdict {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem;
+  display: flex; flex-direction: column; gap: 0.5rem; max-width: 76ch;
+}
+.verdict .label { font-family: var(--font-data); font-size: var(--step--1); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.verdict p { font-size: 1.05rem; }
+.meta { font-size: var(--step--1); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+.meta span b { font-weight: 500; color: var(--ink); }
+ul, ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+code, .mono { font-family: var(--font-data); font-size: 0.88em; }
+code { background: var(--code-bg); padding: 0.05em 0.3em; border-radius: 3px; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.math-block { overflow-x: auto; padding-block: 0.25rem; max-width: 100%; }
+dl.defs { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: 0.5rem 1.25rem; margin: 0; max-width: 80ch; }
+dl.defs dt { font-weight: 500; }
+dl.defs dd { margin: 0; color: var(--ink-2); min-width: 0; }
+@media (max-width: 560px) { dl.defs { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } dl.defs dd { margin-bottom: 0.6rem; } }
+
+.algo { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; max-width: 84ch; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.algo h3 { font-family: var(--font-body); font-weight: 600; font-size: 1rem; }
+.algo ol { gap: 0.55rem; }
+.algo li { min-width: 0; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.part { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.part .k { font-family: var(--font-data); font-size: var(--step--1); color: var(--accent); }
+.part h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; }
+.part p { font-size: 0.94rem; color: var(--ink-2); }
+
+.baselines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+.bl { border-top: 2px solid var(--rule); padding-top: 0.75rem; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.bl h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; }
+.bl p { font-size: 0.94rem; color: var(--ink-2); }
+.bl .why { color: var(--ink); }
+
+.scroll { overflow-x: auto; max-width: 100%; }
+table.data { border-collapse: collapse; font-size: 0.9rem; width: 100%; background: var(--surface); border: 1px solid var(--rule); }
+table.data th, table.data td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+table.data thead th { font-weight: 600; font-size: 0.82rem; color: var(--ink-2); background: var(--bg); }
+table.data .num { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.data tbody th { font-weight: 400; min-width: 15rem; }
+table.data .sub { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.76rem; }
+table.data .cov { display: block; color: var(--ink-3); font-size: 0.76rem; }
+table.data .d { color: var(--ink-2); }
+table.data .note { display: block; color: var(--ink-3); font-size: 0.76rem; }
+table.data tr.ref th, table.data tr.ref td { background: var(--band); }
+table.data tr.main th, table.data tr.main td { background: var(--accent-wash); }
+table.data tr.main th { font-weight: 600; }
+table.data tr.grp th, table.data tr.grp td { border-top: 2px solid var(--rule); }
+table.data td.worse { box-shadow: inset 3px 0 0 var(--worse-ink); }
+.main-table td.num .v { font-weight: 500; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: var(--step--1); color: var(--ink-2); align-items: center; }
+.sw { display: inline-block; width: 0.9rem; height: 0.9rem; vertical-align: -0.15rem; margin-right: 0.35rem; border-radius: 2px; border: 1px solid var(--rule); }
+.sw.ref { background: var(--band); }
+.sw.main { background: var(--accent-wash); }
+.sw.worse { background: var(--surface); box-shadow: inset 3px 0 0 var(--worse-ink); }
+.sw.win { background: var(--win); }
+.sw.dotm { background: var(--accent); border-radius: 50%; border: none; }
+.sw.dot { background: var(--dot); border-radius: 50%; border: none; width: 0.7rem; height: 0.7rem; vertical-align: -0.05rem; }
+
+.chart-wrap { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; overflow-x: auto; max-width: 100%; }
+svg.chart { font-family: var(--font-data); display: block; min-width: 860px; width: 100%; height: auto; }
+.c-lab { fill: var(--ink); font-size: 12.5px; font-family: var(--font-body); }
+.c-tick { fill: var(--ink-3); font-size: 11px; }
+.c-head { fill: var(--ink); font-size: 14px; font-weight: 600; font-family: var(--font-body); }
+.c-sub { fill: var(--ink-2); font-size: 11.5px; }
+.c-axis { fill: var(--ink-2); font-size: 12px; font-family: var(--font-body); }
+.c-grid { stroke: var(--rule); stroke-width: 1; }
+.c-zero { stroke: var(--ink-2); stroke-width: 1.25; }
+.c-bar { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.c-win { fill: var(--win); }
+.c-band { fill: var(--band); }
+.c-dot { fill: var(--dot); stroke: var(--surface); stroke-width: 2; }
+.c-dot-main { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.c-hit { fill: transparent; }
+.c-pt:hover .c-dot, .c-pt:hover .c-dot-main { stroke: var(--ink); }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #ffffff; display: block; }
+figcaption { font-size: var(--step--1); color: var(--ink-2); max-width: 80ch; }
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; }
+details { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.75rem 1rem; }
+details[open] { padding-bottom: 1rem; }
+details > summary { cursor: pointer; font-weight: 600; }
+details > .inner { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+.callout { border-left: 3px solid var(--ink-3); padding-left: 1rem; color: var(--ink-2); max-width: 76ch; }
+footer { font-size: var(--step--1); color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+@media (max-width: 560px) { h1 { font-size: 1.7rem; } header.top { padding-block: 2rem 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Failure attribution · conformal training · report of 29 November 2026</p>
+  <h1>Does a set-size loss make conformal step sets smaller?</h1>
+  <div class="verdict">
+    <span class="label">Answer</span>
+    <p><strong>No.</strong> Adding a set-size loss to training did not give smaller calibrated sets than plain cross-entropy. The bar was a reduction of at least 0.02 in test relative set size at any α. The 27 arms reported here range from 0.014 smaller to 0.052 larger than cross-entropy, and none reaches the bar. The main method, a learned threshold with a log-probability set-size loss, is larger than cross-entropy at every α (by 0.029, 0.020 and 0.007 at α = 0.05, 0.1 and 0.2).</p>
+  </div>
+  <div class="meta">
+    <span><b>Backbone</b> Qwen3.5-9B, frozen</span>
+    <span><b>Data</b> ActPRM failed traces, ProcessBench as external test</span>
+    <span><b>Seeds</b> one per arm; cross-entropy reference is a three-seed mean</span>
+  </div>
+</header>
+
+<section id="problem">
+  <h2><span class="n">1</span>The problem</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:1rem">
+    <p>An agent or a reasoning model produces a trace of steps \(x = (s_1, \dots, s_T)\) and fails. Failure attribution asks which step caused the failure. Here the label is the first step that contains an error, \(y \in \{1, \dots, T\}\).</p>
+    <p>A single guess is right too rarely to rely on. The best scorer in these runs puts the true step first in about 38% of traces. A ranked list does not tell a reader where to stop looking. So the output is a <em>set</em> of steps that comes with a guarantee.</p>
+    <p><strong>Coverage.</strong> Split conformal prediction turns any step scorer into a set predictor \(C(x)\) with \(\Pr[\,y \in C(x)\,] \ge 1 - \alpha\). This holds over new traces drawn like the calibration traces, whatever the scorer. At α = 0.1, the set contains the true first-error step in at least 90% of traces.</p>
+    <p><strong>Inefficiency.</strong> The guarantee is easy to meet with the whole trace, so the quality of a set predictor is its size. The metric is the <em>relative set size</em>, the mean of \(|C(x)| / T\) over test traces. A value of 0.45 means the reader still has to check 45% of the steps to keep 90% coverage. Lower is better at the same coverage.</p>
+    <p><strong>The question.</strong> Coverage comes from calibration and does not depend on training. Set size does depend on the scorer. Conformal training adds a term to the training loss that counts how many steps would enter the set, so the scorer is pushed toward small sets directly. The campaign asked whether this gives smaller calibrated sets than training the same scorer with cross-entropy alone.</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span class="n">2</span>Setup</h2>
+  <h3>Data</h3>
+  <dl class="defs">
+    <dt>Training and test data</dt>
+    <dd>ActPRM failed traces with 16 to 60 steps, labelled with the first error step. Traces with an empty step are dropped. One trace per task, and splits are task-disjoint after a seeded shuffle.</dd>
+    <dt>Splits (tasks)</dt>
+    <dd><span class="mono">8,000</span> carry the classification loss and the threshold updates (\(D_1\)). <span class="mono">2,000</span> carry only the set-size loss, with no labels used (\(D_2\)). <span class="mono">1,000</span> validation traces select the weight, the temperature and the epoch. <span class="mono">1,000</span> calibration traces set the conformal threshold. <span class="mono">1,000</span> test traces give every reported number. The cross-entropy baseline trains on all 10,000 training traces.</dd>
+    <dt>External test</dt>
+    <dd>ProcessBench failed traces with 10 or more steps and a human earliest-error label (527 traces). Each model is recalibrated on 200 random 50/50 splits of these traces (263 to calibrate, 264 to test). These numbers are in the appendix.</dd>
+  </dl>
+  <h3>Step embeddings</h3>
+  <p class="prose">Qwen3.5-9B is frozen and only its text decoder runs, in bf16. A trace is written as <code>Problem: …</code> followed by one <code>Step k: …</code> block per step, and passed through the model in one forward pass. The hidden states of layer 24 (75% depth) are mean-pooled over the tokens of each step, which gives one 4,096-wide vector per step. A whitened PCA fitted on training steps only reduces each vector to 128 dimensions. The layer and the 128 dimensions were chosen in the previous campaign by cross-entropy on validation.</p>
+  <h3>Step scorer</h3>
+  <p class="prose">A linear map from 128 to 64 dimensions with LayerNorm, then a 2-layer bidirectional pre-norm Transformer encoder (width 64, 4 heads, feed-forward 256, GELU, dropout 0.3, rotary position encoding over step positions, padding mask), a final LayerNorm and a linear head without bias. The head gives one logit per step, and a softmax over the real steps of the trace gives \(\pi_t(x)\). Training uses AdamW at learning rate 10<sup>−3</sup> with weight decay 0.1, a cosine schedule over 20 epochs and batch 256. The cross-entropy baseline uses batch 128. The epoch kept is the one with the smallest calibrated relative set size on validation, at the arm's own α. Validation is split into two fixed halves, one calibrates and the other is scored, both ways round.</p>
+  <h3>Conformal parameter</h3>
+  <p class="prose">α = 0.05, 0.1 and 0.2, so target coverage is 95%, 90% and 80%. Every conformal arm is trained, selected and evaluated at the same α. The cross-entropy baseline does not depend on α during training. Only its calibration changes.</p>
+</section>
+
+<section id="algorithm">
+  <h2><span class="n">3</span>Algorithm under test</h2>
+  <p class="prose">The main method is conformal training with a learned threshold, after the DPSM paper. The model keeps a running estimate \(q\) of the conformal threshold during training and penalises the soft number of steps that would pass it. This campaign measures that number on log-probabilities. The method has three parts.</p>
+  <div class="parts">
+    <div class="part"><span class="k">Part 1</span><h3>Cache frozen step embeddings</h3><p>One forward pass of Qwen3.5-9B per trace, mean-pooled per step at layer 24, whitened PCA to 128 dimensions. This is done once, and nothing in the backbone is trained.</p></div>
+    <div class="part"><span class="k">Part 2</span><h3>Score the steps</h3><p>The Transformer scorer above maps the step vectors of a trace to a softmax \(\pi_1, \dots, \pi_T\). The conformal score of step \(t\) is \(S_t = 1 - \pi_t\).</p></div>
+    <div class="part"><span class="k">Part 3</span><h3>Train with a set-size loss, then calibrate</h3><p>Train with cross-entropy plus a soft set-size term at the current threshold \(q\), and move \(q\) toward the \((1-\alpha)\) quantile. At the end \(q\) is discarded and ordinary split conformal calibration gives the threshold that is used.</p></div>
+  </div>
+
+  <h3>The set-size loss on log-probabilities</h3>
+  <div class="prose" style="display:flex;flex-direction:column;gap:0.75rem">
+    <p>Step \(t\) is in the set when \(S_t \le q\), that is \(\pi_t \ge 1 - q\). A soft version of that indicator is</p>
+    <div class="math-block">\[ m_t \;=\; \sigma\!\left(\frac{\log \pi_t - \log(1-q)}{\tau}\right), \qquad \mathcal{L}_{\text{size}} \;=\; \frac{1}{|B^2|}\sum_{j \in B^2} \frac{1}{T_j}\sum_{t=1}^{T_j} m_t , \]</div>
+    <p>where \(\sigma\) is the logistic function and \(\tau\) a temperature. \(q\) is held constant in the gradient. Because \(\log\) is monotone, the hard sets are the same as for the earlier loss \(\sigma((q - 1 + \pi_t)/\tau)\). What changes is the scale. The calibrated thresholds of the cross-entropy model are 0.965 to 0.991, so a step enters the set once \(\pi_t\) is above about 0.01 to 0.035. In probability space, at τ = 0.05 to 0.1, about 80% of all steps lie within one temperature of that cut. The soft count then stayed between 0.55 and 0.58 for models whose real size was 0.39 to 0.47. In log space the soft count matched the real size within 0.012 on the same models, and \(\log \pi_t\) is linear in the logits.</p>
+  </div>
+
+  <div class="algo">
+    <h3>Training loop (one optimiser step, repeated for 20 epochs of \(D_1\))</h3>
+    <ol>
+      <li>Draw a batch \(B^1\) of 256 traces from \(D_1\) (a shuffled pass) and a batch \(B^2\) of 256 traces from \(D_2\) (sampled with replacement).</li>
+      <li>Classification loss on \(B^1\): \(\mathcal{L}_{\text{cls}} = \frac{1}{|B^1|}\sum_{i} -\log(\pi_{y_i}(x_i) + 10^{-6})\).</li>
+      <li>Set-size loss on \(B^2\) at the current \(q\), as above.</li>
+      <li>One AdamW step on \(\mathcal{L}_{\text{cls}} + \lambda\,\mathcal{L}_{\text{size}}\), then one step of the cosine learning-rate schedule.</li>
+      <li>Threshold step on \(B^1\), with no gradient to the scorer. With the probabilities from before the update, \(S_i = 1 - \pi_{y_i}(x_i)\):
+        <div class="math-block">\[ q \;\leftarrow\; \operatorname{clip}_{[0,1]}\!\Big(q - \gamma\big(\alpha - \tfrac{1}{|B^1|}\#\{i : S_i \ge q\}\big)\Big), \qquad q_0 = 0.5,\; \gamma = 0.05. \]</div>
+        This is a pinball-loss step. \(q\) rises while more than α of the labelled traces fall outside the set, and falls otherwise.</li>
+      <li>After each epoch, score validation and keep the epoch with the smallest calibrated relative set size.</li>
+    </ol>
+    <h3>Inference: split conformal prediction</h3>
+    <ol>
+      <li>Discard the training \(q\). On the 1,000 calibration traces, compute \(S_i = 1 - \pi_{y_i}(x_i)\).</li>
+      <li>Set \(k = \lceil (1-\alpha)(m+1) \rceil\) with \(m = 1{,}000\), and take \(\hat q\) as the \(k\)-th smallest \(S_i\).</li>
+      <li>For a test trace, return \(C(x) = \{\, t : 1 - \pi_t(x) \le \hat q \,\}\).</li>
+    </ol>
+  </div>
+  <p class="prose"><strong>Settings.</strong> The weight \(\lambda\) is set relative to the measured ratio \(r\) of the gradient norms of the two losses after one epoch (\(r\) = 1.0, 1.2 and 2.1 at α = 0.05, 0.1 and 0.2). The sweep tries \(\lambda \in r \cdot \{0.1, 0.3, 1\}\), rounded to 0.1, 0.3, 1 at α = 0.05 and 0.1 and to 0.2, 0.6, 2 at α = 0.2. It also tries \(\tau \in \{0.25, 0.5, 1\}\). That is 9 runs per α, plus one final run at the selected setting.</p>
+  <p class="prose callout">A second way to set the threshold, an in-batch quantile after ConfTr, was also run. It gave the same picture and is left out of this report.</p>
+</section>
+
+<section id="baselines">
+  <h2><span class="n">4</span>Baselines</h2>
+  <p class="prose">Each baseline differs from the main method in one respect, so a difference in set size can be traced to that respect. All use the same embeddings, scorer, optimiser, data split and selection rule as the main method, except where stated.</p>
+  <div class="baselines">
+    <div class="bl">
+      <h3>Cross-entropy only</h3>
+      <p>The scorer is trained with \(\mathcal{L}_{\text{cls}}\) alone on all 10,000 training traces at batch 128, then calibrated the same way. It comes from the previous campaign and is the mean of three seeds.</p>
+      <p class="why">This is the reference. Conformal training is worth its extra cost only if it beats this. The bar was a reduction of 0.02 in test relative set size.</p>
+    </div>
+    <div class="bl">
+      <h3>Old set-size loss on 1 − π, learned threshold</h3>
+      <p>The same learned-threshold training, with the soft indicator \(\sigma((q - 1 + \pi_t)/\tau)\) from the work package. It uses the earlier selected setting, \(\lambda = 1\) and \(\tau = 0.1\), with no sweep.</p>
+      <p class="why">The control. The earlier campaign found this surrogate does not track set size. If the new loss also matches it, then fixing the surrogate was not enough.</p>
+    </div>
+    <div class="bl">
+      <h3>Per-trace budget penalty, learned threshold</h3>
+      <p>The mean soft size is replaced with a penalty that is zero while a trace keeps few enough steps. For target reduction ρ it is \(\frac{1}{|B^2|}\sum_j \max\big(0,\ \sum_t m_t - \lceil (1-\rho) T_j \rceil\big) / T_j\), with the log-probability \(m_t\). The targets are ρ = 60%, 70% and 80%. τ comes from the main method's selection, and three weights are tried per target.</p>
+      <p class="why">The mean loss pushes on every trace, even those whose sets are already small. A budget pushes only on traces over their target. If the mean loss had spent its gradient in the wrong place, this would show it. Cross-entropy sets already remove 41%, 55% and 69% of steps at the three α, so the 70% and 80% targets ask for more than the baseline ranking supports.</p>
+    </div>
+    <div class="bl">
+      <h3>Fixed threshold</h3>
+      <p>The log-probability loss with \(q\) held constant at 0.7, 0.8 or 0.9, or at the cross-entropy baseline's calibrated threshold on validation (0.991, 0.982 and 0.961 for α = 0.05, 0.1 and 0.2). The data layout is that of the learned threshold, and τ comes from its selection. Since \(\pi\) sums to one, a constant \(q\) caps the soft set at \(1/(1-q)\) steps. For example, 0.7 allows at most 3.</p>
+      <p class="why">This tests whether tracking the quantile during training matters. If a constant does as well, the learned threshold adds nothing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <h2><span class="n">5</span>Results</h2>
+  <p class="prose">ActPRM test split, 1,000 traces. Each arm is trained, selected and evaluated at the α of its column. Every cell gives the test relative set size, the difference to cross-entropy at that α in brackets, and the test coverage. Conformal arms are one seed each. Every coverage lies inside the 95% Beta interval expected for a calibration set of 1,000 traces.</p>
+  <div class="legend-row">
+    <span><i class="sw ref"></i>cross-entropy reference (3-seed mean ± sd)</span>
+    <span><i class="sw main"></i>main method</span>
+    <span><i class="sw worse"></i>at least 0.02 larger than cross-entropy</span>
+    <span>No cell is 0.02 or more smaller.</span>
+  </div>
+  <div class="scroll">
+<table class="data main-table"><thead><tr><th scope="col">Training</th>
+<th scope="col" class="num">α = 0.05<span class="sub">target coverage 0.95</span></th>
+<th scope="col" class="num">α = 0.1<span class="sub">target coverage 0.90</span></th>
+<th scope="col" class="num">α = 0.2<span class="sub">target coverage 0.80</span></th>
+</tr></thead><tbody>
+<tr class="ref"><th scope="row">Cross-entropy only <span class="note">3-seed mean ± sd</span></th>
+<td class="num"><span class="v">0.586</span> <span class="d">± 0.023</span><span class="cov">coverage 0.943</span></td>
+<td class="num"><span class="v">0.452</span> <span class="d">± 0.006</span><span class="cov">coverage 0.900</span></td>
+<td class="num"><span class="v">0.307</span> <span class="d">± 0.004</span><span class="cov">coverage 0.808</span></td>
+</tr>
+<tr class="main"><th scope="row">Log-probability set-size loss, learned threshold</th>
+<td class="num worse"><span class="v">0.614</span> <span class="d">(+0.029)</span><span class="cov">coverage 0.951</span></td>
+<td class="num "><span class="v">0.472</span> <span class="d">(+0.020)</span><span class="cov">coverage 0.894</span></td>
+<td class="num "><span class="v">0.314</span> <span class="d">(+0.007)</span><span class="cov">coverage 0.804</span></td>
+</tr>
+<tr class="grp"><th scope="row">Old set-size loss on 1 − π, learned threshold</th>
+<td class="num worse"><span class="v">0.616</span> <span class="d">(+0.030)</span><span class="cov">coverage 0.951</span></td>
+<td class="num "><span class="v">0.471</span> <span class="d">(+0.019)</span><span class="cov">coverage 0.895</span></td>
+<td class="num "><span class="v">0.298</span> <span class="d">(−0.008)</span><span class="cov">coverage 0.788</span></td>
+</tr>
+<tr class="grp"><th scope="row">Budget penalty, target reduction 60%</th>
+<td class="num worse"><span class="v">0.637</span> <span class="d">(+0.052)</span><span class="cov">coverage 0.957</span></td>
+<td class="num worse"><span class="v">0.480</span> <span class="d">(+0.028)</span><span class="cov">coverage 0.896</span></td>
+<td class="num "><span class="v">0.293</span> <span class="d">(−0.014)</span><span class="cov">coverage 0.791</span></td>
+</tr>
+<tr class=""><th scope="row">Budget penalty, target reduction 70%</th>
+<td class="num worse"><span class="v">0.636</span> <span class="d">(+0.050)</span><span class="cov">coverage 0.956</span></td>
+<td class="num "><span class="v">0.468</span> <span class="d">(+0.016)</span><span class="cov">coverage 0.892</span></td>
+<td class="num "><span class="v">0.307</span> <span class="d">(±0.000)</span><span class="cov">coverage 0.800</span></td>
+</tr>
+<tr class=""><th scope="row">Budget penalty, target reduction 80%</th>
+<td class="num worse"><span class="v">0.635</span> <span class="d">(+0.049)</span><span class="cov">coverage 0.955</span></td>
+<td class="num worse"><span class="v">0.477</span> <span class="d">(+0.025)</span><span class="cov">coverage 0.896</span></td>
+<td class="num "><span class="v">0.304</span> <span class="d">(−0.003)</span><span class="cov">coverage 0.796</span></td>
+</tr>
+<tr class="grp"><th scope="row">Fixed threshold 0.7</th>
+<td class="num worse"><span class="v">0.615</span> <span class="d">(+0.030)</span><span class="cov">coverage 0.950</span></td>
+<td class="num "><span class="v">0.470</span> <span class="d">(+0.018)</span><span class="cov">coverage 0.894</span></td>
+<td class="num "><span class="v">0.311</span> <span class="d">(+0.005)</span><span class="cov">coverage 0.804</span></td>
+</tr>
+<tr class=""><th scope="row">Fixed threshold 0.8</th>
+<td class="num worse"><span class="v">0.609</span> <span class="d">(+0.023)</span><span class="cov">coverage 0.949</span></td>
+<td class="num worse"><span class="v">0.474</span> <span class="d">(+0.022)</span><span class="cov">coverage 0.896</span></td>
+<td class="num "><span class="v">0.308</span> <span class="d">(+0.002)</span><span class="cov">coverage 0.794</span></td>
+</tr>
+<tr class=""><th scope="row">Fixed threshold 0.9</th>
+<td class="num worse"><span class="v">0.616</span> <span class="d">(+0.030)</span><span class="cov">coverage 0.951</span></td>
+<td class="num "><span class="v">0.471</span> <span class="d">(+0.018)</span><span class="cov">coverage 0.892</span></td>
+<td class="num "><span class="v">0.316</span> <span class="d">(+0.010)</span><span class="cov">coverage 0.797</span></td>
+</tr>
+<tr class=""><th scope="row">Fixed at cross-entropy’s calibrated threshold</th>
+<td class="num worse"><span class="v">0.619</span> <span class="d">(+0.034)</span><span class="cov">coverage 0.958</span></td>
+<td class="num "><span class="v">0.469</span> <span class="d">(+0.017)</span><span class="cov">coverage 0.890</span></td>
+<td class="num "><span class="v">0.302</span> <span class="d">(−0.005)</span><span class="cov">coverage 0.787</span></td>
+</tr>
+</tbody></table>
+  </div>
+
+  <h3>All arms against the bar</h3>
+  <div class="legend-row">
+    <span><i class="sw dotm"></i>main method</span>
+    <span><i class="sw dot"></i>baselines</span>
+    <span><i class="sw ref"></i>cross-entropy ±1 sd over its 3 seeds</span>
+    <span><i class="sw win"></i>region that would clear the bar (−0.02 or less)</span>
+  </div>
+  <div class="chart-wrap">
+<svg class="chart" viewBox="0 0 984 380" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Difference in test relative set size to cross-entropy, per arm and α</title>
+<desc id="chart-desc">Dot plot. One row per training method, one panel per α. Negative values mean smaller sets than cross-entropy. No dot reaches the −0.02 bar.</desc>
+<text x="318" y="81.0" text-anchor="end" class="c-lab" font-weight="600">Log-probability set-size loss, learned threshold</text>
+<text x="318" y="119.0" text-anchor="end" class="c-lab">Old set-size loss on 1 − π, learned threshold</text>
+<text x="318" y="157.0" text-anchor="end" class="c-lab">Budget penalty, target reduction 60%</text>
+<text x="318" y="183.0" text-anchor="end" class="c-lab">Budget penalty, target reduction 70%</text>
+<text x="318" y="209.0" text-anchor="end" class="c-lab">Budget penalty, target reduction 80%</text>
+<text x="318" y="247.0" text-anchor="end" class="c-lab">Fixed threshold 0.7</text>
+<text x="318" y="273.0" text-anchor="end" class="c-lab">Fixed threshold 0.8</text>
+<text x="318" y="299.0" text-anchor="end" class="c-lab">Fixed threshold 0.9</text>
+<text x="318" y="325.0" text-anchor="end" class="c-lab">Fixed at cross-entropy’s calibrated threshold</text>
+<rect x="330.0" y="58" width="22.2" height="282" class="c-win"/>
+<rect x="345.9" y="58" width="101.5" height="282" class="c-band"><title>Cross-entropy, ±1 sd over 3 seeds: ±0.023</title></rect>
+<line x1="352.2" x2="352.2" y1="58" y2="340" class="c-bar"/>
+<text x="352.2" y="356" text-anchor="middle" class="c-tick">−0.02</text>
+<line x1="396.7" x2="396.7" y1="58" y2="340" class="c-zero"/>
+<text x="396.7" y="356" text-anchor="middle" class="c-tick">0</text>
+<line x1="441.1" x2="441.1" y1="58" y2="340" class="c-grid"/>
+<text x="441.1" y="356" text-anchor="middle" class="c-tick">+0.02</text>
+<line x1="485.6" x2="485.6" y1="58" y2="340" class="c-grid"/>
+<text x="485.6" y="356" text-anchor="middle" class="c-tick">+0.04</text>
+<line x1="530.0" x2="530.0" y1="58" y2="340" class="c-grid"/>
+<text x="530.0" y="356" text-anchor="middle" class="c-tick">+0.06</text>
+<text x="330" y="24" class="c-head">α = 0.05</text>
+<text x="330" y="42" class="c-sub">cross-entropy 0.586</text>
+<g class="c-pt"><title>Log-probability set-size loss, learned threshold, α = 0.05: relative set size 0.614 (+0.029 vs cross-entropy), coverage 0.951</title><circle cx="460.9" cy="77.0" r="12" class="c-hit"/><circle cx="460.9" cy="77.0" r="6" class="c-dot-main"/></g>
+<g class="c-pt"><title>Old set-size loss on 1 − π, learned threshold, α = 0.05: relative set size 0.616 (+0.030 vs cross-entropy), coverage 0.951</title><circle cx="464.2" cy="115.0" r="12" class="c-hit"/><circle cx="464.2" cy="115.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 60%, α = 0.05: relative set size 0.637 (+0.052 vs cross-entropy), coverage 0.957</title><circle cx="511.2" cy="153.0" r="12" class="c-hit"/><circle cx="511.2" cy="153.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 70%, α = 0.05: relative set size 0.636 (+0.050 vs cross-entropy), coverage 0.956</title><circle cx="508.6" cy="179.0" r="12" class="c-hit"/><circle cx="508.6" cy="179.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 80%, α = 0.05: relative set size 0.635 (+0.049 vs cross-entropy), coverage 0.955</title><circle cx="505.7" cy="205.0" r="12" class="c-hit"/><circle cx="505.7" cy="205.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.7, α = 0.05: relative set size 0.615 (+0.030 vs cross-entropy), coverage 0.950</title><circle cx="462.9" cy="243.0" r="12" class="c-hit"/><circle cx="462.9" cy="243.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.8, α = 0.05: relative set size 0.609 (+0.023 vs cross-entropy), coverage 0.949</title><circle cx="448.2" cy="269.0" r="12" class="c-hit"/><circle cx="448.2" cy="269.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.9, α = 0.05: relative set size 0.616 (+0.030 vs cross-entropy), coverage 0.951</title><circle cx="464.0" cy="295.0" r="12" class="c-hit"/><circle cx="464.0" cy="295.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed at cross-entropy’s calibrated threshold, α = 0.05: relative set size 0.619 (+0.034 vs cross-entropy), coverage 0.958</title><circle cx="471.8" cy="321.0" r="12" class="c-hit"/><circle cx="471.8" cy="321.0" r="4.5" class="c-dot"/></g>
+<rect x="552.0" y="58" width="22.2" height="282" class="c-win"/>
+<rect x="604.6" y="58" width="28.2" height="282" class="c-band"><title>Cross-entropy, ±1 sd over 3 seeds: ±0.006</title></rect>
+<line x1="574.2" x2="574.2" y1="58" y2="340" class="c-bar"/>
+<text x="574.2" y="356" text-anchor="middle" class="c-tick">−0.02</text>
+<line x1="618.7" x2="618.7" y1="58" y2="340" class="c-zero"/>
+<text x="618.7" y="356" text-anchor="middle" class="c-tick">0</text>
+<line x1="663.1" x2="663.1" y1="58" y2="340" class="c-grid"/>
+<text x="663.1" y="356" text-anchor="middle" class="c-tick">+0.02</text>
+<line x1="707.6" x2="707.6" y1="58" y2="340" class="c-grid"/>
+<text x="707.6" y="356" text-anchor="middle" class="c-tick">+0.04</text>
+<line x1="752.0" x2="752.0" y1="58" y2="340" class="c-grid"/>
+<text x="752.0" y="356" text-anchor="middle" class="c-tick">+0.06</text>
+<text x="552" y="24" class="c-head">α = 0.1</text>
+<text x="552" y="42" class="c-sub">cross-entropy 0.452</text>
+<g class="c-pt"><title>Log-probability set-size loss, learned threshold, α = 0.1: relative set size 0.472 (+0.020 vs cross-entropy), coverage 0.894</title><circle cx="662.6" cy="77.0" r="12" class="c-hit"/><circle cx="662.6" cy="77.0" r="6" class="c-dot-main"/></g>
+<g class="c-pt"><title>Old set-size loss on 1 − π, learned threshold, α = 0.1: relative set size 0.471 (+0.019 vs cross-entropy), coverage 0.895</title><circle cx="660.6" cy="115.0" r="12" class="c-hit"/><circle cx="660.6" cy="115.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 60%, α = 0.1: relative set size 0.480 (+0.028 vs cross-entropy), coverage 0.896</title><circle cx="680.7" cy="153.0" r="12" class="c-hit"/><circle cx="680.7" cy="153.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 70%, α = 0.1: relative set size 0.468 (+0.016 vs cross-entropy), coverage 0.892</title><circle cx="654.3" cy="179.0" r="12" class="c-hit"/><circle cx="654.3" cy="179.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 80%, α = 0.1: relative set size 0.477 (+0.025 vs cross-entropy), coverage 0.896</title><circle cx="674.9" cy="205.0" r="12" class="c-hit"/><circle cx="674.9" cy="205.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.7, α = 0.1: relative set size 0.470 (+0.018 vs cross-entropy), coverage 0.894</title><circle cx="658.1" cy="243.0" r="12" class="c-hit"/><circle cx="658.1" cy="243.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.8, α = 0.1: relative set size 0.474 (+0.022 vs cross-entropy), coverage 0.896</title><circle cx="666.7" cy="269.0" r="12" class="c-hit"/><circle cx="666.7" cy="269.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.9, α = 0.1: relative set size 0.471 (+0.018 vs cross-entropy), coverage 0.892</title><circle cx="659.8" cy="295.0" r="12" class="c-hit"/><circle cx="659.8" cy="295.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed at cross-entropy’s calibrated threshold, α = 0.1: relative set size 0.469 (+0.017 vs cross-entropy), coverage 0.890</title><circle cx="655.7" cy="321.0" r="12" class="c-hit"/><circle cx="655.7" cy="321.0" r="4.5" class="c-dot"/></g>
+<rect x="774.0" y="58" width="22.2" height="282" class="c-win"/>
+<rect x="832.3" y="58" width="16.7" height="282" class="c-band"><title>Cross-entropy, ±1 sd over 3 seeds: ±0.004</title></rect>
+<line x1="796.2" x2="796.2" y1="58" y2="340" class="c-bar"/>
+<text x="796.2" y="356" text-anchor="middle" class="c-tick">−0.02</text>
+<line x1="840.7" x2="840.7" y1="58" y2="340" class="c-zero"/>
+<text x="840.7" y="356" text-anchor="middle" class="c-tick">0</text>
+<line x1="885.1" x2="885.1" y1="58" y2="340" class="c-grid"/>
+<text x="885.1" y="356" text-anchor="middle" class="c-tick">+0.02</text>
+<line x1="929.6" x2="929.6" y1="58" y2="340" class="c-grid"/>
+<text x="929.6" y="356" text-anchor="middle" class="c-tick">+0.04</text>
+<line x1="974.0" x2="974.0" y1="58" y2="340" class="c-grid"/>
+<text x="974.0" y="356" text-anchor="middle" class="c-tick">+0.06</text>
+<text x="774" y="24" class="c-head">α = 0.2</text>
+<text x="774" y="42" class="c-sub">cross-entropy 0.307</text>
+<g class="c-pt"><title>Log-probability set-size loss, learned threshold, α = 0.2: relative set size 0.314 (+0.007 vs cross-entropy), coverage 0.804</title><circle cx="856.6" cy="77.0" r="12" class="c-hit"/><circle cx="856.6" cy="77.0" r="6" class="c-dot-main"/></g>
+<g class="c-pt"><title>Old set-size loss on 1 − π, learned threshold, α = 0.2: relative set size 0.298 (−0.008 vs cross-entropy), coverage 0.788</title><circle cx="822.0" cy="115.0" r="12" class="c-hit"/><circle cx="822.0" cy="115.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 60%, α = 0.2: relative set size 0.293 (−0.014 vs cross-entropy), coverage 0.791</title><circle cx="809.9" cy="153.0" r="12" class="c-hit"/><circle cx="809.9" cy="153.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 70%, α = 0.2: relative set size 0.307 (±0.000 vs cross-entropy), coverage 0.800</title><circle cx="841.2" cy="179.0" r="12" class="c-hit"/><circle cx="841.2" cy="179.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Budget penalty, target reduction 80%, α = 0.2: relative set size 0.304 (−0.003 vs cross-entropy), coverage 0.796</title><circle cx="834.3" cy="205.0" r="12" class="c-hit"/><circle cx="834.3" cy="205.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.7, α = 0.2: relative set size 0.311 (+0.005 vs cross-entropy), coverage 0.804</title><circle cx="851.7" cy="243.0" r="12" class="c-hit"/><circle cx="851.7" cy="243.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.8, α = 0.2: relative set size 0.308 (+0.002 vs cross-entropy), coverage 0.794</title><circle cx="844.8" cy="269.0" r="12" class="c-hit"/><circle cx="844.8" cy="269.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed threshold 0.9, α = 0.2: relative set size 0.316 (+0.010 vs cross-entropy), coverage 0.797</title><circle cx="862.1" cy="295.0" r="12" class="c-hit"/><circle cx="862.1" cy="295.0" r="4.5" class="c-dot"/></g>
+<g class="c-pt"><title>Fixed at cross-entropy’s calibrated threshold, α = 0.2: relative set size 0.302 (−0.005 vs cross-entropy), coverage 0.787</title><circle cx="829.9" cy="321.0" r="12" class="c-hit"/><circle cx="829.9" cy="321.0" r="4.5" class="c-dot"/></g>
+<text x="652" y="374" text-anchor="middle" class="c-axis">test relative set size minus cross-entropy (left is smaller sets)</text>
+</svg>
+  </div>
+  <p class="prose" style="font-size:var(--step--1);color:var(--ink-2)">Hover a dot for its values. The table above holds the same numbers. At α = 0.05 the cross-entropy seed spread (±0.023) is as wide as the bar itself.</p>
+
+  <h3>Training of the main method</h3>
+  <p class="prose">The selected run at each α. Panels show both losses on the training batch, the learned threshold against the exact quantile, the gradient norm of each loss, and validation set size, top-1 accuracy and coverage per epoch. The dotted line marks the selected epoch.</p>
+  <div class="fig-grid">
+    <figure><img src="img/logprob_learned_a005.png" alt="Training curves of the learned-threshold, log-probability loss run at alpha 0.05" loading="lazy"><figcaption>α = 0.05, selected λ = 1, τ = 1, epoch 9.</figcaption></figure>
+    <figure><img src="img/logprob_learned_a01.png" alt="Training curves of the learned-threshold, log-probability loss run at alpha 0.1" loading="lazy"><figcaption>α = 0.1, selected λ = 1, τ = 1, epoch 9.</figcaption></figure>
+    <figure><img src="img/logprob_learned_a02.png" alt="Training curves of the learned-threshold, log-probability loss run at alpha 0.2" loading="lazy"><figcaption>α = 0.2, selected λ = 0.6, τ = 0.25, epoch 10.</figcaption></figure>
+  </div>
+  <p class="prose">The mechanics work as intended. The learned threshold climbs from 0.5 to near its quantile in the first epoch and stays within 0.006 of the exact quantile at the selected epoch. The set-size gradient is of the same order as the classification gradient, unlike the old loss.</p>
+  <div class="scroll">
+<table class="data"><thead><tr><th scope="col" class="num">α</th><th scope="col" class="num">Selected weight λ</th><th scope="col" class="num">Selected τ</th><th scope="col" class="num">Selected epoch</th><th scope="col" class="num">Learned threshold q</th><th scope="col" class="num">Exact (1 − α) quantile on D<sub>1</sub></th><th scope="col" class="num">Gap</th><th scope="col" class="num">Calibrated q̂ (test)</th></tr></thead><tbody>
+<tr><td class="num">0.05</td><td class="num">1</td><td class="num">1</td><td class="num">9</td><td class="num">0.9953</td><td class="num">0.9922</td><td class="num">0.0031</td><td class="num">0.9988</td></tr>
+<tr><td class="num">0.1</td><td class="num">1</td><td class="num">1</td><td class="num">9</td><td class="num">0.9854</td><td class="num">0.9794</td><td class="num">0.0059</td><td class="num">0.9931</td></tr>
+<tr><td class="num">0.2</td><td class="num">0.6</td><td class="num">0.25</td><td class="num">10</td><td class="num">0.9511</td><td class="num">0.9454</td><td class="num">0.0057</td><td class="num">0.9750</td></tr>
+</tbody></table>
+  </div>
+
+  <h3>Reading the result</h3>
+  <div class="prose" style="display:flex;flex-direction:column;gap:0.75rem">
+    <p><strong>The repaired loss does what it was built to do, and the sets do not shrink.</strong> On the test split the soft size on log-probabilities is within 0.001 of the real relative set size at α = 0.05 and 0.1, and 0.023 above it at α = 0.2. Its gradient is about as large as the classification gradient. So the earlier failure mode, a surrogate that did not measure set size, is gone. The main method is still 0.007 to 0.029 larger than cross-entropy.</p>
+    <p><strong>The ranking of the steps does not change.</strong> Calibrated set size at a fixed coverage is decided by how high the true step ranks within its trace. The hit rates of the true step among the top 1, 3, 5 and 8 scored steps are the same as for cross-entropy, or slightly lower.</p>
+  </div>
+  <div class="scroll">
+<table class="data"><thead><tr><th scope="col">α</th><th scope="col">Model</th><th scope="col" class="num">Top-1</th><th scope="col" class="num">Top-3</th><th scope="col" class="num">Top-5</th><th scope="col" class="num">Top-8</th><th scope="col" class="num">Real relative set size</th><th scope="col" class="num">Soft size, log-probability</th></tr></thead><tbody>
+<tr class="grp"><td rowspan="2" class="num">0.05</td><td>Cross-entropy only</td><td class="num">0.381</td><td class="num">0.651</td><td class="num">0.766</td><td class="num">0.871</td><td class="num">0.586</td><td class="num">0.578</td></tr>
+<tr class="main"><td>Log-probability loss, learned threshold</td><td class="num">0.378</td><td class="num">0.635</td><td class="num">0.755</td><td class="num">0.862</td><td class="num">0.614</td><td class="num">0.613</td></tr>
+<tr class="grp"><td rowspan="2" class="num">0.1</td><td>Cross-entropy only</td><td class="num">0.381</td><td class="num">0.651</td><td class="num">0.766</td><td class="num">0.871</td><td class="num">0.452</td><td class="num">0.456</td></tr>
+<tr class="main"><td>Log-probability loss, learned threshold</td><td class="num">0.384</td><td class="num">0.637</td><td class="num">0.758</td><td class="num">0.860</td><td class="num">0.472</td><td class="num">0.472</td></tr>
+<tr class="grp"><td rowspan="2" class="num">0.2</td><td>Cross-entropy only</td><td class="num">0.381</td><td class="num">0.651</td><td class="num">0.766</td><td class="num">0.871</td><td class="num">0.307</td><td class="num">0.323</td></tr>
+<tr class="main"><td>Log-probability loss, learned threshold</td><td class="num">0.374</td><td class="num">0.641</td><td class="num">0.760</td><td class="num">0.863</td><td class="num">0.314</td><td class="num">0.337</td></tr>
+</tbody></table>
+  </div>
+  <div class="prose" style="display:flex;flex-direction:column;gap:0.75rem">
+    <p><strong>No variant moves it.</strong> The budget penalty does not shrink the sets at any target. At α = 0.1 the calibrated sets keep 47% to 48% of the steps under budgets of 40%, 30% and 20%. A constant training threshold anywhere from 0.7 to 0.99 gives the same sets as the learned one, within 0.014. In the sweeps of the main loss, weight and τ move the best validation set size by at most 0.007 and 0.010. The arms that come out smaller than cross-entropy all sit at α = 0.2, by at most 0.014. They also cover less than the reference (0.787 to 0.796 against 0.808).</p>
+    <p><strong>What this suggests.</strong> With these frozen features, cross-entropy followed by calibration already gives about the smallest set that the ranking allows. A set-size term can change how confident the scorer is, but not which steps it ranks high, and calibration cancels a change in confidence. The worklogs record this as the reason the line closed. The earlier campaign also found raw 4,096-wide embeddings 0.06 better than the 128-dimension PCA input, so later work turns to the features.</p>
+  </div>
+</section>
+
+<section id="appendix">
+  <h2><span class="n">A</span>Appendix</h2>
+
+  <details>
+    <summary>External test: ProcessBench, recalibrated</summary>
+    <div class="inner">
+      <p class="prose">Relative set size averaged over 200 random 50/50 calibration and test splits of the 527 ProcessBench traces. The difference to cross-entropy is in brackets and coverage is below. Arms are one seed and cross-entropy is a three-seed mean (its seed sd is 0.015, 0.008 and 0.004 at the three α). The main method is 0.021 and 0.024 smaller here at α = 0.05 and 0.1. The campaign's bar was set on the ActPRM test split, and the worklogs do not analyse the external numbers.</p>
+      <div class="scroll">
+<table class="data"><thead><tr><th scope="col">Training</th>
+<th scope="col" class="num">α = 0.05</th>
+<th scope="col" class="num">α = 0.1</th>
+<th scope="col" class="num">α = 0.2</th>
+</tr></thead><tbody>
+<tr class="ref"><th scope="row">Cross-entropy only <span class="note">3-seed mean</span></th><td class="num"><span class="v">0.539</span><span class="cov">coverage 0.952</span></td><td class="num"><span class="v">0.411</span><span class="cov">coverage 0.904</span></td><td class="num"><span class="v">0.270</span><span class="cov">coverage 0.807</span></td></tr>
+<tr class="main"><th scope="row">Log-probability set-size loss, learned threshold</th><td class="num"><span class="v">0.519</span> <span class="d">(−0.021)</span><span class="cov">coverage 0.952</span></td><td class="num"><span class="v">0.386</span> <span class="d">(−0.024)</span><span class="cov">coverage 0.902</span></td><td class="num"><span class="v">0.272</span> <span class="d">(+0.003)</span><span class="cov">coverage 0.804</span></td></tr>
+<tr class="grp"><th scope="row">Old set-size loss on 1 − π, learned threshold</th><td class="num"><span class="v">0.584</span> <span class="d">(+0.045)</span><span class="cov">coverage 0.950</span></td><td class="num"><span class="v">0.405</span> <span class="d">(−0.006)</span><span class="cov">coverage 0.903</span></td><td class="num"><span class="v">0.277</span> <span class="d">(+0.007)</span><span class="cov">coverage 0.805</span></td></tr>
+<tr class="grp"><th scope="row">Budget penalty, target reduction 60%</th><td class="num"><span class="v">0.554</span> <span class="d">(+0.015)</span><span class="cov">coverage 0.951</span></td><td class="num"><span class="v">0.397</span> <span class="d">(−0.014)</span><span class="cov">coverage 0.901</span></td><td class="num"><span class="v">0.259</span> <span class="d">(−0.011)</span><span class="cov">coverage 0.804</span></td></tr>
+<tr class=""><th scope="row">Budget penalty, target reduction 70%</th><td class="num"><span class="v">0.555</span> <span class="d">(+0.015)</span><span class="cov">coverage 0.951</span></td><td class="num"><span class="v">0.395</span> <span class="d">(−0.015)</span><span class="cov">coverage 0.902</span></td><td class="num"><span class="v">0.269</span> <span class="d">(±0.000)</span><span class="cov">coverage 0.804</span></td></tr>
+<tr class=""><th scope="row">Budget penalty, target reduction 80%</th><td class="num"><span class="v">0.555</span> <span class="d">(+0.015)</span><span class="cov">coverage 0.951</span></td><td class="num"><span class="v">0.384</span> <span class="d">(−0.027)</span><span class="cov">coverage 0.902</span></td><td class="num"><span class="v">0.272</span> <span class="d">(+0.003)</span><span class="cov">coverage 0.804</span></td></tr>
+<tr class="grp"><th scope="row">Fixed threshold 0.7</th><td class="num"><span class="v">0.576</span> <span class="d">(+0.036)</span><span class="cov">coverage 0.950</span></td><td class="num"><span class="v">0.402</span> <span class="d">(−0.009)</span><span class="cov">coverage 0.903</span></td><td class="num"><span class="v">0.271</span> <span class="d">(+0.001)</span><span class="cov">coverage 0.806</span></td></tr>
+<tr class=""><th scope="row">Fixed threshold 0.8</th><td class="num"><span class="v">0.576</span> <span class="d">(+0.037)</span><span class="cov">coverage 0.950</span></td><td class="num"><span class="v">0.399</span> <span class="d">(−0.011)</span><span class="cov">coverage 0.903</span></td><td class="num"><span class="v">0.277</span> <span class="d">(+0.008)</span><span class="cov">coverage 0.804</span></td></tr>
+<tr class=""><th scope="row">Fixed threshold 0.9</th><td class="num"><span class="v">0.577</span> <span class="d">(+0.038)</span><span class="cov">coverage 0.950</span></td><td class="num"><span class="v">0.399</span> <span class="d">(−0.012)</span><span class="cov">coverage 0.903</span></td><td class="num"><span class="v">0.288</span> <span class="d">(+0.018)</span><span class="cov">coverage 0.804</span></td></tr>
+<tr class=""><th scope="row">Fixed at cross-entropy’s calibrated threshold</th><td class="num"><span class="v">0.520</span> <span class="d">(−0.019)</span><span class="cov">coverage 0.952</span></td><td class="num"><span class="v">0.388</span> <span class="d">(−0.023)</span><span class="cov">coverage 0.902</span></td><td class="num"><span class="v">0.272</span> <span class="d">(+0.003)</span><span class="cov">coverage 0.805</span></td></tr>
+</tbody></table>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Sweeps of the learned- and fixed-threshold arms</summary>
+    <div class="inner">
+      <figure><img src="img/sweep_learned_threshold.png" alt="Best validation relative set size of every sweep run, by set-size weight, for the log-probability loss, the budget penalty and the fixed threshold at each alpha" loading="lazy"><figcaption>Best validation relative set size of every sweep run, re-drawn from the sweep tables with the in-batch arms left out. The x-axis is the weight as a multiple of the gradient ratio r. For the budget arms the weights in absolute terms differ per target (for example 1.2, 3.5 and 12 for the 60% target at α = 0.2). Stars mark the selected setting. The y-axes span less than 0.035 in every panel.</figcaption></figure>
+      <figure><img src="img/grad_ratio_constant_threshold.png" alt="Gradient-norm ratio of classification loss over each set-size loss along one cross-entropy run, threshold held constant" loading="lazy" style="max-width:560px"><figcaption>Gradient-norm ratio r, the classification loss over each log-probability set-size loss at τ = 0.5, measured along one cross-entropy run with the threshold held at the batch quantile. The dotted line marks the selected epoch. This sets the weight grids. It is the left column of the original figure, and the right column (in-batch quantile) is left out. The 60% budget at α = 0.2 has a weak gradient, because few traces exceed that budget.</figcaption></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>Training figures: old set-size loss on 1 − π, learned threshold</summary>
+    <div class="inner">
+      <p class="prose">λ = 1, τ = 0.1, the setting selected in the previous campaign. Test relative set size 0.616, 0.471 and 0.298 against 0.586, 0.452 and 0.307 for cross-entropy.</p>
+      <div class="fig-grid">
+        <figure><img src="img/oldloss_learned_a005.png" alt="Old loss, alpha 0.05" loading="lazy"><figcaption>α = 0.05</figcaption></figure>
+        <figure><img src="img/oldloss_learned_a01.png" alt="Old loss, alpha 0.1" loading="lazy"><figcaption>α = 0.1</figcaption></figure>
+        <figure><img src="img/oldloss_learned_a02.png" alt="Old loss, alpha 0.2" loading="lazy"><figcaption>α = 0.2</figcaption></figure>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Training figures: per-trace budget penalty, learned threshold</summary>
+    <div class="inner">
+      <div class="fig-grid">
+        <figure><img src="img/budget_learned_a005_rho60.png" alt="Budget 60%, alpha 0.05" loading="lazy"><figcaption>α = 0.05, target 60%</figcaption></figure>
+        <figure><img src="img/budget_learned_a005_rho70.png" alt="Budget 70%, alpha 0.05" loading="lazy"><figcaption>α = 0.05, target 70%</figcaption></figure>
+        <figure><img src="img/budget_learned_a005_rho80.png" alt="Budget 80%, alpha 0.05" loading="lazy"><figcaption>α = 0.05, target 80%</figcaption></figure>
+        <figure><img src="img/budget_learned_a01_rho60.png" alt="Budget 60%, alpha 0.1" loading="lazy"><figcaption>α = 0.1, target 60%</figcaption></figure>
+        <figure><img src="img/budget_learned_a01_rho70.png" alt="Budget 70%, alpha 0.1" loading="lazy"><figcaption>α = 0.1, target 70%</figcaption></figure>
+        <figure><img src="img/budget_learned_a01_rho80.png" alt="Budget 80%, alpha 0.1" loading="lazy"><figcaption>α = 0.1, target 80%</figcaption></figure>
+        <figure><img src="img/budget_learned_a02_rho60.png" alt="Budget 60%, alpha 0.2" loading="lazy"><figcaption>α = 0.2, target 60%</figcaption></figure>
+        <figure><img src="img/budget_learned_a02_rho70.png" alt="Budget 70%, alpha 0.2" loading="lazy"><figcaption>α = 0.2, target 70%</figcaption></figure>
+        <figure><img src="img/budget_learned_a02_rho80.png" alt="Budget 80%, alpha 0.2" loading="lazy"><figcaption>α = 0.2, target 80%</figcaption></figure>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Training figures: fixed threshold</summary>
+    <div class="inner">
+      <div class="fig-grid">
+        <figure><img src="img/fixed_q070_a005.png" alt="Fixed threshold 0.7, alpha 0.05" loading="lazy"><figcaption>α = 0.05, q = 0.7</figcaption></figure>
+        <figure><img src="img/fixed_q080_a005.png" alt="Fixed threshold 0.8, alpha 0.05" loading="lazy"><figcaption>α = 0.05, q = 0.8</figcaption></figure>
+        <figure><img src="img/fixed_q090_a005.png" alt="Fixed threshold 0.9, alpha 0.05" loading="lazy"><figcaption>α = 0.05, q = 0.9</figcaption></figure>
+        <figure><img src="img/fixed_qcal_a005.png" alt="Fixed threshold 0.991, alpha 0.05" loading="lazy"><figcaption>α = 0.05, q = 0.991 (cross-entropy's calibrated)</figcaption></figure>
+        <figure><img src="img/fixed_q070_a01.png" alt="Fixed threshold 0.7, alpha 0.1" loading="lazy"><figcaption>α = 0.1, q = 0.7</figcaption></figure>
+        <figure><img src="img/fixed_q080_a01.png" alt="Fixed threshold 0.8, alpha 0.1" loading="lazy"><figcaption>α = 0.1, q = 0.8</figcaption></figure>
+        <figure><img src="img/fixed_q090_a01.png" alt="Fixed threshold 0.9, alpha 0.1" loading="lazy"><figcaption>α = 0.1, q = 0.9</figcaption></figure>
+        <figure><img src="img/fixed_qcal_a01.png" alt="Fixed threshold 0.982, alpha 0.1" loading="lazy"><figcaption>α = 0.1, q = 0.982 (cross-entropy's calibrated)</figcaption></figure>
+        <figure><img src="img/fixed_q070_a02.png" alt="Fixed threshold 0.7, alpha 0.2" loading="lazy"><figcaption>α = 0.2, q = 0.7</figcaption></figure>
+        <figure><img src="img/fixed_q080_a02.png" alt="Fixed threshold 0.8, alpha 0.2" loading="lazy"><figcaption>α = 0.2, q = 0.8</figcaption></figure>
+        <figure><img src="img/fixed_q090_a02.png" alt="Fixed threshold 0.9, alpha 0.2" loading="lazy"><figcaption>α = 0.2, q = 0.9</figcaption></figure>
+        <figure><img src="img/fixed_qcal_a02.png" alt="Fixed threshold 0.961, alpha 0.2" loading="lazy"><figcaption>α = 0.2, q = 0.961 (cross-entropy's calibrated)</figcaption></figure>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Where the implementation departs from the work-package text</summary>
+    <div class="inner">
+      <p class="prose">The work-package specification describes Algorithm 1 as first planned. This report follows the code that produced the numbers. The differences are listed below.</p>
+      <ul class="prose">
+        <li>The set-size indicator is \(\sigma((\log \pi_t - \log(1-q))/\tau)\), with \(1-q\) clamped at 10<sup>−6</sup>. The work package uses \(\sigma((q-1+\pi_t)/\tau)\), which is kept here only as the old-loss control.</li>
+        <li>Each arm is trained and selected at its own α. The work package trains and selects at α = 0.1 and evaluates at all three.</li>
+        <li>τ ∈ {0.25, 0.5, 1}, learning rate fixed at 10<sup>−3</sup>, threshold step fixed at 0.05, one seed. The work package sweeps τ ∈ {0.05, 0.1}, two learning rates and two threshold steps, with several seeds.</li>
+        <li>The scorer has a final LayerNorm before the bias-free linear head, which the work-package equation does not show.</li>
+        <li>\(B^2\) is drawn with replacement from \(D_2\) at every step, while \(B^1\) is a shuffled pass over \(D_1\). The threshold step uses the probabilities of the training forward pass, which has dropout active.</li>
+        <li>The budget penalty and the fixed threshold are not in the work package. The fixed-threshold arm had been dropped in the previous campaign and came back here as a check.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<footer>
+  <p>Sources: test-split numbers from <code>assets/experiments/c004_set_size_loss_revision/{cp_logprob_size_loss, cp_old_loss_control, cp_trace_budget_penalty, cp_fixed_threshold}/results.json</code>. The cross-entropy reference is <code>assets/experiments/c003_conformal_training_reduced_scorer/cp_ce_select/results.json</code>, as carried in each of those files. Gradient ratios come from <code>cp_grad_ratio_new_losses/results.md</code>, and the interpretation from the campaign worklogs.</p>
+  <p>Math is typeset by MathJax from cdn.jsdelivr.net. Without a network connection the formulas show as TeX source.</p>
+</footer>
+
+</div>

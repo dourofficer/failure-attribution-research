@@ -1,0 +1,135 @@
+{
+ "qwen3_5_9b": {
+  "hp": {
+   "mode": "size_fixed",
+   "cls_splits": [
+    "train_cls"
+   ],
+   "size_splits": [
+    "train_size"
+   ],
+   "arch": "transformer",
+   "depth": 2,
+   "input": 128,
+   "width": 64,
+   "lr": 0.001,
+   "batch_size": 256,
+   "epochs": 20,
+   "weight_decay": 0.1,
+   "dropout": 0.3,
+   "size_space": "log",
+   "log_every": 25,
+   "q_fix": 0.9,
+   "alpha": 0.05,
+   "tau": 1,
+   "backbone": "qwen3_5_9b",
+   "lam": 0.3
+  },
+  "tag": "qwen3_5_9b_lam0.3",
+  "n_runs": 3,
+  "table": [
+   {
+    "tag": "qwen3_5_9b_lam0.3",
+    "hp": {
+     "mode": "size_fixed",
+     "cls_splits": [
+      "train_cls"
+     ],
+     "size_splits": [
+      "train_size"
+     ],
+     "arch": "transformer",
+     "depth": 2,
+     "input": 128,
+     "width": 64,
+     "lr": 0.001,
+     "batch_size": 256,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "size_space": "log",
+     "log_every": 25,
+     "q_fix": 0.9,
+     "alpha": 0.05,
+     "tau": 1,
+     "backbone": "qwen3_5_9b",
+     "lam": 0.3
+    },
+    "best_epoch": 15,
+    "coverage": 0.95,
+    "size": 10.82,
+    "size_rel": 0.5854690390584578,
+    "empty_rate": 0.0,
+    "top1": 0.361
+   },
+   {
+    "tag": "qwen3_5_9b_lam0.1",
+    "hp": {
+     "mode": "size_fixed",
+     "cls_splits": [
+      "train_cls"
+     ],
+     "size_splits": [
+      "train_size"
+     ],
+     "arch": "transformer",
+     "depth": 2,
+     "input": 128,
+     "width": 64,
+     "lr": 0.001,
+     "batch_size": 256,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "size_space": "log",
+     "log_every": 25,
+     "q_fix": 0.9,
+     "alpha": 0.05,
+     "tau": 1,
+     "backbone": "qwen3_5_9b",
+     "lam": 0.1
+    },
+    "best_epoch": 15,
+    "coverage": 0.951,
+    "size": 10.853000000000002,
+    "size_rel": 0.5876292594931193,
+    "empty_rate": 0.0,
+    "top1": 0.36
+   },
+   {
+    "tag": "qwen3_5_9b_lam1",
+    "hp": {
+     "mode": "size_fixed",
+     "cls_splits": [
+      "train_cls"
+     ],
+     "size_splits": [
+      "train_size"
+     ],
+     "arch": "transformer",
+     "depth": 2,
+     "input": 128,
+     "width": 64,
+     "lr": 0.001,
+     "batch_size": 256,
+     "epochs": 20,
+     "weight_decay": 0.1,
+     "dropout": 0.3,
+     "size_space": "log",
+     "log_every": 25,
+     "q_fix": 0.9,
+     "alpha": 0.05,
+     "tau": 1,
+     "backbone": "qwen3_5_9b",
+     "lam": 1
+    },
+    "best_epoch": 15,
+    "coverage": 0.953,
+    "size": 10.959,
+    "size_rel": 0.5918274161919932,
+    "empty_rate": 0.0,
+    "top1": 0.363
+   }
+  ]
+ }
+}

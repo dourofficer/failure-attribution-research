@@ -10,6 +10,7 @@ from src.utils.normalize_lrm_traces import (
     ALL_DATASETS,
     build_record,
     iter_grace,
+    iter_prm800k,
     iter_prmbench,
     iter_processbench,
     stable_task_id,
@@ -135,6 +136,30 @@ def test_iter_processbench_and_grace(tmp_path):
     assert gout[0]["task_id"] == "grace:q42"
     assert gout[0]["error_steps"] == [1]
     assert gout[0]["step_labels"] == [1, 0]
+
+
+def test_iter_prm800k_labels_the_first_bad_step_of_the_full_solution(tmp_path):
+    d = tmp_path / "prm800k" / "prm800k" / "data"
+    d.mkdir(parents=True)
+    step = lambda text, rating, alt=None: {"completions": [{"text": text, "rating": rating}] + ([{"text": alt, "rating": 1}] if alt else []), "human_completion": None, "chosen_completion": 0 if rating != -1 else None}
+    q = lambda steps: {"problem": "P?", "pre_generated_steps": steps, "ground_truth_answer": "1", "pre_generated_answer": "2", "pre_generated_verifier_score": 0.1}
+    row = lambda steps, rated, reason, **kw: {"is_quality_control_question": False, "is_initial_screening_question": False, "generation": 1, "question": q(steps), "label": {"steps": rated, "finish_reason": reason}, **kw}
+    full = ["a", "b", "c", "d"]
+    rows = [
+        row(full, [step("a", 1), step("b", 0), step("c", -1, alt="c2")], "found_error"),     # kept: error at step 2 of 4
+        row(full, [step("a", 1), step("b", 0), step("c", -1, alt="c2")], "found_error"),     # repeat
+        row(full, [step("a", 1), step("x", 1), step("c", -1)], "found_error"),               # path left the pre-generated steps
+        row(["a", "b"], [step("a", 1), step("b", 0)], "solution"),                           # kept: correct trace
+        row(full, [step("a", 1)], "give_up"),
+        row(full, [step("a", -1)], "found_error", is_quality_control_question=True),
+    ]
+    (d / "phase2_train.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    (d / "phase2_test.jsonl").write_text("")
+    skipped = Counter()
+    recs = list(iter_prm800k(tmp_path, skipped))
+    assert [(r["steps"], r["step_labels"], r["first_error_step"]) for r in recs] == [(full, [1, 1, 0, None], 2), (["a", "b"], [1, 1], None)]
+    assert recs[0]["task_id"] == recs[1]["task_id"] and recs[0]["id"] == "prm800k:train:0"
+    assert skipped == {"repeat_of_same_solution": 1, "error_not_on_pre_generated_path": 1, "finish_give_up": 1, "quality_control_or_screening": 1}
 
 
 def test_stable_task_id_whitespace_invariant():

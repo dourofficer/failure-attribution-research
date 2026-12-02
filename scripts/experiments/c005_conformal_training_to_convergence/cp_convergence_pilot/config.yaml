@@ -1,0 +1,89 @@
+# Campaign C005, cp_convergence_pilot: how many epochs each scorer needs before its training losses flatten.
+# Stage `ce`: cross-entropy from scratch, 300 epochs, per-step MLP, 1-layer Transformer and linear probe.
+# Stage `finetune`: from the last-epoch checkpoint of the MLP and the Transformer, 150 epochs each of cross-entropy
+# plus the log-probability set-size loss (weight 1, tau 0.5, alpha 0.1) with the learned threshold (half-batch
+# layout, threshold started at the exact quantile) or the in-batch quantile, and cross-entropy alone as the control.
+# Raw 4,096-wide activations of Qwen3.5-9B layer 24, standardised with the statistics of the 10,000 training traces.
+setup:
+  dataset: [actprm_first_error_16to60_v2, processbench_first_error_10plus_v1]
+  model: qwen3_5_9b_frozen_v1
+  metric: split_cp_cov_ineff_v1
+params:
+  inputs:
+    qwen3_5_9b:
+      pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/pca/qwen3_5_9b_L{layer}.npz   # the split of each trace
+      full: assets/experiments/c002_conformal_training_first_error_proxy/cp_step_embeddings/emb
+      layers: [8, 16, 24, 32]
+  full_width: 4096                # this value of `input` means raw activations, no PCA
+  stages:
+    ce: [ce_mlp, ce_transformer, ce_linear]
+    finetune: [ft_learned_mlp, ft_inbatch_mlp, ft_ce_mlp, ft_learned_transformer, ft_inbatch_transformer, ft_ce_transformer]
+  arms:
+    ce_mlp:
+      fixed: &ce
+        mode: ce
+        arch: mlp
+        depth: 2                  # layer 24
+        input: 4096
+        standardize: true
+        width: 64
+        dropout: 0.3
+        weight_decay: 0.1
+        lr: 0.001
+        batch_size: 256
+        schedule: constant
+        warmup_epochs: 2
+        epochs: 300
+        alpha: 0.1                # selection of the best epoch
+        cls_splits: [train_cls, train_size]   # all 10,000 training traces
+        size_splits: []
+        save_last: true
+    ce_transformer:
+      fixed: {<<: *ce, arch: transformer, layers: 1}
+    ce_linear:
+      fixed: {<<: *ce, arch: linear}
+    ft_learned_mlp:
+      fixed: &learned {<<: *ce, mode: dpsm_half, epochs: 150, size_space: log, tau: 0.5, lam: 1.0, gamma: 0.05, q0: exact}
+      init_from: {arm: ce_mlp}
+    ft_inbatch_mlp:
+      fixed: &inbatch {<<: *ce, mode: inbatch, epochs: 150, size_space: log, tau: 0.5, lam: 1.0, epoch_exact_q: true}
+      init_from: {arm: ce_mlp}
+    ft_ce_mlp:
+      fixed: &more {<<: *ce, epochs: 150}
+      init_from: {arm: ce_mlp}
+    ft_learned_transformer:
+      fixed: {<<: *learned, arch: transformer, layers: 1}
+      init_from: {arm: ce_transformer}
+    ft_inbatch_transformer:
+      fixed: {<<: *inbatch, arch: transformer, layers: 1}
+      init_from: {arm: ce_transformer}
+    ft_ce_transformer:
+      fixed: {<<: *more, arch: transformer, layers: 1}
+      init_from: {arm: ce_transformer}
+  labels:
+    ce_mlp: "per-step MLP, cross-entropy from scratch"
+    ce_transformer: "1-layer Transformer, cross-entropy from scratch"
+    ce_linear: "linear probe, cross-entropy from scratch"
+    ft_learned_mlp: "per-step MLP, fine-tuned: cross-entropy + set size, learned threshold"
+    ft_inbatch_mlp: "per-step MLP, fine-tuned: cross-entropy + set size, in-batch quantile"
+    ft_ce_mlp: "per-step MLP, cross-entropy continued (control)"
+    ft_learned_transformer: "1-layer Transformer, fine-tuned: cross-entropy + set size, learned threshold"
+    ft_inbatch_transformer: "1-layer Transformer, fine-tuned: cross-entropy + set size, in-batch quantile"
+    ft_ce_transformer: "1-layer Transformer, cross-entropy continued (control)"
+  seeds: [0]
+  eval_splits: [val, cal, test, external]
+  smoke:                          # SMOKE=1: the 96 smoke traces of C003 (16 per split), batch 8, 2 epochs per stage
+    inputs:
+      qwen3_5_9b:
+        pca: assets/experiments/c003_conformal_training_reduced_scorer/cp_pca_inputs/smoke/pca/qwen3_5_9b_L{layer}.npz
+    arms:
+      ce_mlp: &sm {fixed: {batch_size: 8}}
+      ce_transformer: *sm
+      ce_linear: *sm
+      ft_learned_mlp: *sm
+      ft_inbatch_mlp: *sm
+      ft_ce_mlp: *sm
+      ft_learned_transformer: *sm
+      ft_inbatch_transformer: *sm
+      ft_ce_transformer: *sm
+    epochs: 2
